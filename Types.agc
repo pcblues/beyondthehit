@@ -4,16 +4,12 @@
 #constant true  1
 #constant false 0
 
+#constant boardWidth 9
+#constant boardHeight 7
 
-
-type Game
-	showHints as Integer
-	board as Board
-	
-endtype
 
 type Board
-	spaces as BoardSpace [9,7] // x,y 1-based arrays
+	spaces as BoardSpace [boardWidth,boardHeight] // x,y 1-based arrays
 endtype
 
 type BoardSpace
@@ -117,9 +113,6 @@ type UIClock
 	clock as Clock
 endtype
 
-type UIScreen
-	board as Board
-endtype
 
 type UIShowHints
 	showHints as Integer

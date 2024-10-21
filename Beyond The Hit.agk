@@ -54,13 +54,18 @@ FILE_1=Game.agc;-1
 FILE_2=Types.agc;-1
 FILE_3=Board.agc;-1
 FILE_4=Screen.agc;-1
+FILE_5=Player.agc;-1
+FILE_6=Patient.agc;-1
 
 [files]
-FILE_NAME_0=0;main.agc;16;0
-FILE_NAME_1=0;Game.agc;3;1
-FILE_NAME_2=0;Types.agc;114;2
-FILE_NAME_3=0;Board.agc;0;3
-FILE_NAME_4=0;Screen.agc;25;4
+FILE_NAME_0=0;main.agc;5;0
+FILE_NAME_1=0;Game.agc;22;1
+FILE_NAME_2=0;Types.agc;16;2
+FILE_NAME_3=0;Board.agc;13;3
+FILE_NAME_4=0;Screen.agc;16;4
+FILE_NAME_5=0;Player.agc;7;5
+FILE_NAME_6=1;Patient.agc;0;6
 
 [watchvariables]
+watch_variable=@Version;
 

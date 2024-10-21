@@ -3,6 +3,9 @@
 #option_explicit
 
 // includes only needed once
+#include "Board.agc"
+#include "Player.agc"
+#include "Patient.agc"
 #include "Types.agc"
 #include "Game.agc"
 #include "Screen.agc"
@@ -17,9 +20,12 @@ SetErrorMode(1)
 global game as Game
 initGame()
 initScreen()
+input as Integer
+lastInput as Integer
 
 do
-	
+	game.input = getInput()
+	processBoard(game.board)
 	drawScreen(game)
 	Sync()
 loop

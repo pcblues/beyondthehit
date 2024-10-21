@@ -9,9 +9,9 @@ function drawScreen(pgame as game)
 	endif
 	Print( "FPS: "+Str(ScreenFPS()) )
 	Print( "Update Time: "+Str(GetUpdateTime()))
-	Print("")
-	
-	drawBoard(game.board)
+	Print("Player Position: "+Str(game.player.spacex)+","+Str(game.player.spacey)+" - "+getSpaceType(game.board.spaces[game.player.spacex,game.player.spacey].spacetype))
+	Print("Player Facing: "+Str(game.player.targetx)+","+Str(game.player.targety)+" - "+getSpaceType(game.board.spaces[game.player.targetx,game.player.targety].spacetype))
+	drawBoard(pgame.board)
 	
 endfunction
 

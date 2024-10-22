@@ -1,7 +1,7 @@
 // File: Board.agc
 // Created: 24-10-21
 
-#constant boardWidth 10
+#constant boardWidth 11
 #constant boardHeight 8
 
 #constant sinkx = 2

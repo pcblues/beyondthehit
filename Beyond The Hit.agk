@@ -58,14 +58,16 @@ FILE_5=Player.agc;-1
 FILE_6=Patient.agc;-1
 
 [files]
-FILE_NAME_0=0;main.agc;5;0
-FILE_NAME_1=0;Game.agc;22;1
-FILE_NAME_2=0;Types.agc;16;2
-FILE_NAME_3=0;Board.agc;13;3
-FILE_NAME_4=0;Screen.agc;16;4
-FILE_NAME_5=0;Player.agc;7;5
-FILE_NAME_6=1;Patient.agc;0;6
+FILE_NAME_0=0;main.agc;26;0
+FILE_NAME_1=0;Game.agc;48;1
+FILE_NAME_2=0;Types.agc;0;2
+FILE_NAME_3=1;Board.agc;131;3
+FILE_NAME_4=0;Screen.agc;11;4
+FILE_NAME_5=0;Player.agc;20;5
+FILE_NAME_6=0;Patient.agc;17;6
 
 [watchvariables]
 watch_variable=@Version;
+watch_variable=game;
+watch_variable=game.board;
 

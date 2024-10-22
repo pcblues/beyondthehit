@@ -53,7 +53,7 @@ function getInput()
 			if game.lastInput <> moveDown then thisInput = moveDown
 		elseif GetRawKeyPressed(KEY_W)
 			if game.lastInput <> moveUp then thisInput = moveUp
-		elseif GetRawKeyPressed(KEY_ENTER)
+		elseif GetRawKeyPressed(KEY_SPACE)
 			if game.lastInput <> doAction then thisInput = doAction
 		endif		
 		

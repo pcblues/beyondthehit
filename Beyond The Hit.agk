@@ -49,22 +49,22 @@ dynamic_memory=0
 output_path=
 
 [projectfiles]
-FILE_0=main.agc;-1
+FILE_0=Board.agc;-1
 FILE_1=Game.agc;-1
-FILE_2=Types.agc;-1
-FILE_3=Board.agc;-1
-FILE_4=Screen.agc;-1
-FILE_5=Player.agc;-1
-FILE_6=Patient.agc;-1
+FILE_2=main.agc;-1
+FILE_3=Patient.agc;-1
+FILE_4=Player.agc;-1
+FILE_5=Screen.agc;-1
+FILE_6=Types.agc;-1
 
 [files]
-FILE_NAME_0=0;main.agc;26;0
-FILE_NAME_1=0;Game.agc;48;1
-FILE_NAME_2=0;Types.agc;0;2
-FILE_NAME_3=1;Board.agc;131;3
-FILE_NAME_4=0;Screen.agc;11;4
-FILE_NAME_5=0;Player.agc;20;5
-FILE_NAME_6=0;Patient.agc;17;6
+FILE_NAME_0=1;Board.agc;109;0
+FILE_NAME_1=0;Game.agc;54;1
+FILE_NAME_2=0;main.agc;26;2
+FILE_NAME_3=0;Patient.agc;17;3
+FILE_NAME_4=0;Player.agc;20;4
+FILE_NAME_5=0;Screen.agc;104;5
+FILE_NAME_6=0;Types.agc;15;6
 
 [watchvariables]
 watch_variable=@Version;

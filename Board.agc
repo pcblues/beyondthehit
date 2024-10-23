@@ -6,10 +6,8 @@
 
 #constant sinkx = 2
 #constant sinky = 4
-#constant benchLeftx = 2
-#constant benchLefty = 5
-#constant benchRightx = 10
-#constant benchRighty = 4
+#constant benchx = 2
+#constant benchy = 5
 #constant microwavex = 2
 #constant microwavey = 6
 #constant chairx = 2
@@ -25,11 +23,13 @@
 #constant stomachx = 7
 #constant stomachy = 5
 #constant treatment1x = 10
-#constant treatment1y = 5
+#constant treatment1y = 4
 #constant treatment2x = 10
-#constant treatment2y = 6
+#constant treatment2y = 5
 #constant treatment3x = 10
-#constant treatment3y = 7
+#constant treatment3y = 6
+#constant treatment4x = 10
+#constant treatment4y = 7
 
 
 #constant stplayer = 1
@@ -41,8 +41,8 @@
 #constant sttreatment1 =7
 #constant sttreatment2 =8
 #constant sttreatment3 =9
-#constant stbenchLeft =10
-#constant stbenchRight =11
+#constant sttreatment4 =10
+#constant stbench =11
 #constant stchair =12
 #constant stmicrowave =13
 #constant stsink =14
@@ -70,9 +70,9 @@ function getSpaceType(st as integer)
 		endcase
 		case sttreatment3: stype = "Treatment 3"
 		endcase
-		case stbenchLeft: stype = "Left Bench"
+		case sttreatment4: stype = "Treatment 4"
 		endcase
-		case stbenchRight: stype = "Right Bench"
+		case stbench: stype = "Bench"
 		endcase
 		case stchair: stype = "Chair"
 		endcase
@@ -107,8 +107,8 @@ function initBoard()
 	pboard.spaces[treatment1x,treatment1y].spaceType = sttreatment1
 	pboard.spaces[treatment1x,treatment2y].spaceType = sttreatment2
 	pboard.spaces[treatment1x,treatment3y].spaceType = sttreatment3
-	pboard.spaces[benchLeftx,benchLefty].spaceType = stbenchLeft
-	pboard.spaces[benchRightx,benchRighty].spaceType = stbenchRight
+	pboard.spaces[treatment4x,treatment4y].spaceType = sttreatment4
+	pboard.spaces[benchx,benchy].spaceType = stbench
 	pboard.spaces[chairx,chairy].spaceType = stchair
 	pboard.spaces[microwavex,microwavey].spaceType = stmicrowave
 	pboard.spaces[sinkx,sinky].spaceType = stsink

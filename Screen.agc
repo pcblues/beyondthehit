@@ -13,13 +13,13 @@
 #constant tcchair       = "h"
 #constant tcmicrowave   = "m"
 #constant tcsink        = "s"
-#constant tcbenchleft   = "="
-#constant tcbenchright  = "="
+#constant tcbench   = "="
 #constant tcfloor       = " "
 #constant tcblocked     = "."
 #constant tctreatment1  = "1"
 #constant tctreatment2  = "2"
 #constant tctreatment3  = "3"
+#constant tctreatment4  = "4"
 #constant tcblank       = " "
 
 function drawScreen(pgame as game)
@@ -98,11 +98,11 @@ function drawBoard(pboard as Board)
 	dboard [7,4] = tcarmright
 	dboard [8,4] = tcfloor
 	dboard [9,4] = tcfloor
-	dboard [10,4]= tcbenchright
+	dboard [10,4]= tctreatment1
 	dboard [11,4]= tcblocked
 
 	dboard [1,5] = tcblocked
-	dboard [2,5] = tcbenchleft
+	dboard [2,5] = tcbench
 	dboard [3,5] = tcfloor
 	dboard [4,5] = tcfloor
 	dboard [5,5] = tcblocked 
@@ -110,7 +110,7 @@ function drawBoard(pboard as Board)
 	dboard [7,5] = tcstomach
 	dboard [8,5] = tcfloor
 	dboard [9,5] = tcfloor
-	dboard [10,5]= tctreatment1
+	dboard [10,5]= tctreatment2
 	dboard [11,5]= tcblocked
 
 	dboard [1,6] = tcblocked 
@@ -122,7 +122,7 @@ function drawBoard(pboard as Board)
 	dboard [7,6] = tclegright
 	dboard [8,6] = tcfloor
 	dboard [9,6] = tcfloor
-	dboard [10,6]= tctreatment2
+	dboard [10,6]= tctreatment3
 	dboard [11,6]= tcblocked
 
 	dboard [1,7] = tcblocked
@@ -134,7 +134,7 @@ function drawBoard(pboard as Board)
 	dboard [7,7] = tcfloor
 	dboard [8,7] = tcfloor
 	dboard [9,7] = tcfloor
-	dboard [10,7]= tctreatment3
+	dboard [10,7]= tctreatment4
 	dboard [11,7]= tcblocked
 
 	dboard [1,8] = tcblocked

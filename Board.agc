@@ -49,6 +49,8 @@
 #constant stblock =15
 #constant stempty =16
 
+
+
 function getSpaceType(st as integer)
 	stype as string = "Unknown"
 	select st
@@ -96,7 +98,7 @@ type BoardSpace
 	isPlayerTarget as Integer
 endtype
 
-function initBoard()
+function initBoard(level as integer)
 	pboard as Board
 	pboard.spaces[chairx,chairy].spaceType = stchair
 	pboard.spaces[armLeftx,armLefty].spaceType = starmLeft
@@ -106,8 +108,13 @@ function initBoard()
 	pboard.spaces[stomachx,stomachy].spaceType = ststomach
 	pboard.spaces[treatment1x,treatment1y].spaceType = sttreatment1
 	pboard.spaces[treatment1x,treatment2y].spaceType = sttreatment2
-	pboard.spaces[treatment1x,treatment3y].spaceType = sttreatment3
-	pboard.spaces[treatment4x,treatment4y].spaceType = sttreatment4
+	if game.currentlevel = level1
+		pboard.spaces[treatment1x,treatment3y].spaceType = sttreatment3
+		pboard.spaces[treatment4x,treatment4y].spaceType = sttreatment4
+	else
+		pboard.spaces[treatment1x,treatment3y].spaceType = stblock
+		pboard.spaces[treatment4x,treatment4y].spaceType = stblock
+	endif		
 	pboard.spaces[benchx,benchy].spaceType = stbench
 	pboard.spaces[chairx,chairy].spaceType = stchair
 	pboard.spaces[microwavex,microwavey].spaceType = stmicrowave

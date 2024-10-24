@@ -22,6 +22,12 @@
 #constant tctreatment4  = "4"
 #constant tcblank       = " "
 
+#constant tcbandage = "B"
+#constant tcgauze = "G"
+#constant tctorniquet = "T"
+#constant tcantibiotics = "A"
+#constant tcantiseptic = "S"
+
 function drawScreen(pgame as game)
 	
 	if pgame.uiscreen.isProtoType = true // it knows true = 1

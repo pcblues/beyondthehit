@@ -58,12 +58,12 @@ FILE_5=Screen.agc;-1
 FILE_6=Types.agc;-1
 
 [files]
-FILE_NAME_0=1;Board.agc;109;0
-FILE_NAME_1=0;Game.agc;54;1
+FILE_NAME_0=1;Board.agc;51;0
+FILE_NAME_1=0;Game.agc;41;1
 FILE_NAME_2=0;main.agc;26;2
 FILE_NAME_3=0;Patient.agc;17;3
 FILE_NAME_4=0;Player.agc;20;4
-FILE_NAME_5=0;Screen.agc;104;5
+FILE_NAME_5=0;Screen.agc;28;5
 FILE_NAME_6=0;Types.agc;15;6
 
 [watchvariables]

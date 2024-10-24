@@ -8,6 +8,8 @@
 #constant moveRight 5
 #constant doAction  6
 
+#constant level1 1
+#constant level2 2
 
 type UIScreen
 	isProtoType as integer
@@ -17,6 +19,8 @@ type Game
 	showHints as Integer
 	uiscreen as UIScreen
 	board as Board
+	currentlevel as integer
+	
 	input as Integer
 	lastInput as Integer
 	
@@ -34,9 +38,11 @@ type Game
 endtype
 
 function initGame()
+	game.currentlevel = level1
+	// maybe have a save structure to remember details like this
 	game.showHints = true
 	game.uiscreen.isProtoType=true
-	game.board = initBoard()
+	game.board = initBoard(game.currentlevel)
 	initPlayer()
 endfunction
 

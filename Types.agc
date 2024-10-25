@@ -4,29 +4,32 @@
 #constant true  1
 #constant false 0
 
+// level constants
+#constant foBloodPressure = 1
+#constant foBodyTemperature = 2
 
 
 type Level
 	title as String
-	timeSpeed as Integer // set clock speed at start of level
+	description as string
+	timeMultiplier as Integer // set clock speed at start of level
+	focusOn as Integer
 endtype
 
 
-type Treatment
-	treatmentType as Integer 
-	
-endtype
 
 type Microwave
 	timeLeft as Integer
+	usedBy as Integer [treatmentCount]
 endtype
 
 type Sink
 	timeLeft as Integer
+	useBy as Integer [treatmentCount]
 endtype
 
 type Bench
-	contains
+	holding as Treatment
 endtype
 
 type Chair
@@ -43,17 +46,40 @@ type Clock
 	speedMultiplier as Integer
 endtype
 
+
+// ping machine
+
+#constant pmvHeartRate =1
+#constant pmvBloodPressure = 2
+#constant pmvBodyTemperature = 3
+
 type PingMachine
-	value1 as Integer // heartrate
-	value2 as Integer // blood pressure or body temperature
+	value1 as integer
+	value2 as integer
 endtype
+
+function initPingMachine(level as integer)
+	// heartrate, blood pressure for level 1
+	// heartrate, body temperature for level 2
+endfunction
+
+
 
 type UIPingMachine
 	pingMachine as PingMachine
 endtype
 
+
+// status UI
+#constant edOK 1
+#constant edSweating 2
+#constant edSuffering 3
+#constant edKnackered 4
+
 type UIPlayerStatus
-	player as Player
+	exhaustionDisplay as integer
+	exhaustionLevelDisplay as integer
+	
 endtype
 
 type UIPlayer

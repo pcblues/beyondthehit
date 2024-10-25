@@ -9,6 +9,7 @@
 #include "Types.agc"
 #include "Game.agc"
 #include "Screen.agc"
+#include "Treatment.agc"
 
 
 

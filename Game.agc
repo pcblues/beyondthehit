@@ -11,6 +11,10 @@
 #constant level1 1
 #constant level2 2
 
+#constant bodyPartCount = 5
+#constant treatmentCount = 5
+
+
 type UIScreen
 	isProtoType as integer
 endtype
@@ -26,14 +30,12 @@ type Game
 	
 	player as Player
 	patient as Patient
-	treatment1 as Treatment
-	treatment2 as Treatment
-	treatment3 as Treatment
 	benchLeft as Bench
 	benchRight as Bench
 	chair as Chair
 	microwave as Microwave
 	sink as Sink
+	treatments as Treatment[treatmentCount]
 	
 endtype
 

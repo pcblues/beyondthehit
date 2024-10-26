@@ -45,7 +45,7 @@ function initGame()
 	game.showHints = true
 	game.uiscreen.isProtoType=true
 	initPlayer()
-	initBoardspaces()
+	initBoardSpaces()
 endfunction
 
 

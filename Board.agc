@@ -183,11 +183,17 @@ type BoardPiece
 endtype
 
 
-
-
-
-
 function initBoardPieces()
+if game.currentlevel=level1 
+	
+else
+
+endif
+endfunction
+
+
+
+function initBoardSpaces()
 	// static board items
 	
 	

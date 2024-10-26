@@ -95,82 +95,85 @@ type BoardSpace
 endtype
 
 // will allocation be kept while in game?
-
-
-bpArmLeft as BoardSpace
+global bpArmLeft as BoardSpace
 bpArmLeft.spacetype = starmLeft
 bpArmLeft.character = tcarmleft
 bpArmLeft.description = "Left Arm"
 
-bpArmRight as BoardSpace
+global bpArmRight as BoardSpace
 bpArmRight.spacetype = starmRight
 bpArmRight.character = tcarmRight
 bpArmRight.description = "Right Arm"
 
-bpLegLeft as BoardSpace
+global bpLegLeft as BoardSpace
 bpLegLeft.spacetype = stlegleft
 bpLegLeft.character = tclegleft
 bpLegLeft.description = "Left Leg"
 
-bpLegRight as BoardSpace
+global bpLegRight as BoardSpace
 bpLegRight.spacetype = stlegRight
 bpLegRight.character = tclegRight
 bpLegRight.description = "Right Leg"
 
-bpStomach as BoardSpace
+global bpStomach as BoardSpace
 bpStomach.spacetype = ststomach
 bpStomach.character = tcstomach
 bpStomach.description = "Stomach"
 
-bpTreatment1 as BoardSpace
+global bpTreatment1 as BoardSpace
 bpTreatment1.spacetype = sttreatment1
 bpTreatment1.character = tctreatment1
 bpTreatment1.description = "Treatment 1"
 
-bpTreatment2 as BoardSpace
+global bpTreatment2 as BoardSpace
 bpTreatment2.spacetype = sttreatment2
 bpTreatment2.character = tctreatment2
 bpTreatment2.description = "Treatment 2"
 
-bpTreatment3 as BoardSpace
+global bpTreatment3 as BoardSpace
 bpTreatment3.spacetype = sttreatment3
 bpTreatment3.character = tctreatment3
 bpTreatment3.description = "Treatment 3"
 
-bpTreatment4 as BoardSpace
+global bpTreatment4 as BoardSpace
 bpTreatment4.spacetype = sttreatment4
 bpTreatment4.character = tctreatment4
 bpTreatment4.description = "Treatment 4"
 
-bpBench as BoardSpace
+global bpBench as BoardSpace
 bpBench.spacetype = stbench
 bpBench.character = tcbench
 bpBench.description = "Bench"
 
-bpChair as BoardSpace
+global bpChair as BoardSpace
 bpChair.spacetype = stchair
 bpChair.character = tcchair
 bpChair.description = "Chair"
 
-bpMicrowave as BoardSpace
+global bpMicrowave as BoardSpace
 bpMicrowave.spacetype = stmicrowave
 bpMicrowave.character = tcmicrowave
 bpMicrowave.description = "Microwave"
 
-bpSink as BoardSpace
+global bpSink as BoardSpace
 bpSink.spaceType = stsink
 bpSink.character = tcsink
 bpSink.description = "Sink"
 
-bpBlock as Boardspace
+global bpBlock as Boardspace
 bpBlock.spaceType = stblock
 bpBlock.character = tcblocked
-bpBlock.description = "Wall"
+bpBlock.description = "Block"
 
-bpEmpty as Boardspace
+global bpEmpty as Boardspace
 bpEmpty.spaceType = stempty
 bpEmpty.character = tcblank
 bpEmpty.description = ""
+
+global bpHead as Boardspace
+bpHead.spaceType = stempty
+bpHead.character = tchead
+bpHead.description = "Head"
 
 type BoardPiece
 	pieceType as integer
@@ -182,212 +185,119 @@ endtype
 
 
 
-function getSpaceType(st as integer)
-	stype as string = "Unknown"
-	select st
-		case stplayer: stype = "Player" 
-		endcase
-		case starmLeft: stype = "Left Arm"
-		endcase
-		case starmRight: stype = "Right Arm"
-		endcase
-		case stlegLeft: stype = "Left Leg"
-		endcase
-		case stlegRight: stype = "Right Leg"
-		endcase
-		case ststomach: stype = "Stomach"
-		endcase
-		case sttreatment1: stype = "Treatment 1"
-		endcase
-		case sttreatment2: stype = "Treatment 2"
-		endcase
-		case sttreatment3: stype = "Treatment 3"
-		endcase
-		case sttreatment4: stype = "Treatment 4"
-		endcase
-		case stbench: stype = "Bench"
-		endcase
-		case stchair: stype = "Chair"
-		endcase
-		case stmicrowave: stype = "Microwave"
-		endcase
-		case stsink: stype = "Sink"
-		endcase
-		case stblock: stype = "Blocked"
-		endcase
-		case stempty: stype = "Empty"
-		endcase
-	endselect
-endfunction stype
-
 
 
 function initBoardPieces()
 	// static board items
-	dboard as string [ boardwidth,boardheight ]
-	dboard [1,1] = tcblank
-	dboard [2,1] = tcblank
-	dboard [3,1] = tcblank
-	dboard [4,1] = tcblank
-	dboard [5,1] = tcblank
-	dboard [6,1] = tcblank
-	dboard [7,1] = tcblank
-	dboard [8,1] = tcblank
-	dboard [9,1] = tcblank
-	dboard [10,1]= tcblank
-	dboard [11,1]= tcblank
 	
-	dboard [1,1] = tcblank
-	dboard [2,2] = tcblank
-	dboard [3,2] = tcblank
-	dboard [4,2] = tcblank
-	dboard [5,2] = tcblank
-	dboard [6,2] = tcblank
-	dboard [7,2] = tcblank
-	dboard [8,2] = tcblank
-	dboard [9,2] = tcblank
-	dboard [10,2]= tcblank
-	dboard [11,2]= tcblank
+	
+	game.board.spaces [1,1] = bpEmpty
+	game.board.spaces [2,1] = bpEmpty
+	game.board.spaces [3,1] = bpEmpty
+	game.board.spaces [4,1] = bpEmpty
+	game.board.spaces [5,1] = bpEmpty
+	game.board.spaces [6,1] = bpEmpty
+	game.board.spaces [7,1] = bpEmpty
+	game.board.spaces [8,1] = bpEmpty
+	game.board.spaces [9,1] = bpEmpty
+	game.board.spaces [10,1]= bpEmpty
+	game.board.spaces [11,1]= bpEmpty
+	
+	game.board.spaces [1,1] = bpEmpty
+	game.board.spaces [2,2] = bpEmpty
+	game.board.spaces [3,2] = bpEmpty
+	game.board.spaces [4,2] = bpEmpty
+	game.board.spaces [5,2] = bpEmpty
+	game.board.spaces [6,2] = bpEmpty
+	game.board.spaces [7,2] = bpEmpty
+	game.board.spaces [8,2] = bpEmpty
+	game.board.spaces [9,2] = bpEmpty
+	game.board.spaces [10,2]= bpEmpty
+	game.board.spaces [11,2]= bpEmpty
 
-	dboard [1,3] = tcblocked
-	dboard [2,3] = tcblocked
-	dboard [3,3] = tcblocked
-	dboard [4,3] = tcblocked
-	dboard [5,3] = tcblocked
-	dboard [6,3] = tchead
-	dboard [7,3] = tcblocked
-	dboard [8,3] = tcblocked
-	dboard [9,3] = tcblocked
-	dboard [10,3]= tcblocked
-	dboard [11,3]= tcblocked
+	game.board.spaces [1,3] = bpBlock
+	game.board.spaces [2,3] = bpBlock
+	game.board.spaces [3,3] = bpBlock
+	game.board.spaces [4,3] = bpBlock
+	game.board.spaces [5,3] = bpBlock
+	game.board.spaces [6,3] = bphead
+	game.board.spaces [7,3] = bpBlock
+	game.board.spaces [8,3] = bpBlock
+	game.board.spaces [9,3] = bpBlock
+	game.board.spaces [10,3]= bpBlock
+	game.board.spaces [11,3]= bpBlock
 
-	dboard [1,4] = tcblocked
-	dboard [2,4] = tcsink
-	dboard [3,4] = tcfloor
-	dboard [4,4] = tcfloor  
-	dboard [5,4] = tcarmleft
-	dboard [6,4] = tcblank
-	dboard [7,4] = tcarmright
-	dboard [8,4] = tcfloor
-	dboard [9,4] = tcfloor
-	dboard [10,4]= tctreatment1
-	dboard [11,4]= tcblocked
+	game.board.spaces [1,4] = bpBlock
+	game.board.spaces [2,4] = bpsink
+	game.board.spaces [3,4] = bpEmpty
+	game.board.spaces [4,4] = bpEmpty  
+	game.board.spaces [5,4] = bparmleft
+	game.board.spaces [6,4] = bpEmpty
+	game.board.spaces [7,4] = bparmright
+	game.board.spaces [8,4] = bpEmpty
+	game.board.spaces [9,4] = bpEmpty
+	game.board.spaces [10,4]= bptreatment1
+	game.board.spaces [11,4]= bpBlock
 
-	dboard [1,5] = tcblocked
-	dboard [2,5] = tcbench
-	dboard [3,5] = tcfloor
-	dboard [4,5] = tcfloor
-	dboard [5,5] = tcblocked 
-	dboard [6,5] = tcblank
-	dboard [7,5] = tcstomach
-	dboard [8,5] = tcfloor
-	dboard [9,5] = tcfloor
-	dboard [10,5]= tctreatment2
-	dboard [11,5]= tcblocked
+	game.board.spaces [1,5] = bpBlock
+	game.board.spaces [2,5] = bpbench
+	game.board.spaces [3,5] = bpEmpty
+	game.board.spaces [4,5] = bpEmpty
+	game.board.spaces [5,5] = bpBlock 
+	game.board.spaces [6,5] = bpEmpty
+	game.board.spaces [7,5] = bpstomach
+	game.board.spaces [8,5] = bpEmpty
+	game.board.spaces [9,5] = bpEmpty
+	game.board.spaces [10,5]= bptreatment2
+	game.board.spaces [11,5]= bpBlock
 
-	dboard [1,6] = tcblocked 
-	dboard [2,6] = tcmicrowave
-	dboard [3,6] = tcfloor
-	dboard [4,6] = tcfloor
-	dboard [5,6] = tclegleft
-	dboard [6,6] = tcblocked
-	dboard [7,6] = tclegright
-	dboard [8,6] = tcfloor
-	dboard [9,6] = tcfloor
-	dboard [10,6]= tctreatment3
-	dboard [11,6]= tcblocked
+	game.board.spaces [1,6] = bpBlock 
+	game.board.spaces [2,6] = bpmicrowave
+	game.board.spaces [3,6] = bpEmpty
+	game.board.spaces [4,6] = bpEmpty
+	game.board.spaces [5,6] = bplegleft
+	game.board.spaces [6,6] = bpBlock
+	game.board.spaces [7,6] = bplegright
+	game.board.spaces [8,6] = bpEmpty
+	game.board.spaces [9,6] = bpEmpty
+	if game.currentlevel = level1
+		game.board.spaces [10,6]= bptreatment3
+	else
+		game.board.spaces [10,6] = bpBlock
+	endif		
+	game.board.spaces [11,6]= bpBlock
 
-	dboard [1,7] = tcblocked
-	dboard [2,7] = tcchair
-	dboard [3,7] = tcfloor
-	dboard [4,7] = tcfloor
-	dboard [5,7] = tcfloor
-	dboard [6,7] = tcfloor
-	dboard [7,7] = tcfloor
-	dboard [8,7] = tcfloor
-	dboard [9,7] = tcfloor
-	dboard [10,7]= tctreatment4
-	dboard [11,7]= tcblocked
+	game.board.spaces [1,7] = bpBlock
+	game.board.spaces [2,7] = bpchair
+	game.board.spaces [3,7] = bpEmpty
+	game.board.spaces [4,7] = bpEmpty
+	game.board.spaces [5,7] = bpEmpty
+	game.board.spaces [6,7] = bpEmpty
+	game.board.spaces [7,7] = bpEmpty
+	game.board.spaces [8,7] = bpEmpty
+	game.board.spaces [9,7] = bpEmpty
+	if game.currentlevel = level1
+		game.board.spaces [10,7]= bptreatment4
+	else
+		game.board.spaces [10,7] = bpBlock
+	endif		
+	game.board.spaces [11,7]= bpBlock
 
-	dboard [1,8] = tcblocked
-	dboard [2,8] = tcblocked
-	dboard [3,8] = tcblocked
-	dboard [4,8] = tcblocked
-	dboard [5,8] = tcblocked
-	dboard [6,8] = tcblocked
-	dboard [7,8] = tcblocked
-	dboard [8,8] = tcblocked
-	dboard [9,8] = tcblocked
-	dboard [10,8]= tcblocked
-	dboard [11,8]= tcblocked
+	game.board.spaces [1,8] = bpBlock
+	game.board.spaces [2,8] = bpBlock
+	game.board.spaces [3,8] = bpBlock
+	game.board.spaces [4,8] = bpBlock
+	game.board.spaces [5,8] = bpBlock
+	game.board.spaces [6,8] = bpBlock
+	game.board.spaces [7,8] = bpBlock
+	game.board.spaces [8,8] = bpBlock
+	game.board.spaces [9,8] = bpBlock
+	game.board.spaces [10,8]= bpBlock
+	game.board.spaces [11,8]= bpBlock
 
 
 endfunction
 
-function initBoard(level as integer)
-	pboard as Board
-	pboard.spaces[chairx,chairy].spaceType = stchair
-	pboard.spaces[armLeftx,armLefty].spaceType = starmLeft
-	pboard.spaces[armRightx,armRighty].spaceType = starmRight
-	pboard.spaces[legLeftx,legLefty].spaceType = stlegLeft
-	pboard.spaces[legRightx,legRighty].spaceType = stlegRight
-	pboard.spaces[stomachx,stomachy].spaceType = ststomach
-	pboard.spaces[treatment1x,treatment1y].spaceType = sttreatment1
-	pboard.spaces[treatment1x,treatment2y].spaceType = sttreatment2
-	if game.currentlevel = level1
-		pboard.spaces[treatment1x,treatment3y].spaceType = sttreatment3
-		pboard.spaces[treatment4x,treatment4y].spaceType = sttreatment4
-	else
-		pboard.spaces[treatment1x,treatment3y].spaceType = stblock
-		pboard.spaces[treatment4x,treatment4y].spaceType = stblock
-	endif		
-	pboard.spaces[benchx,benchy].spaceType = stbench
-	pboard.spaces[chairx,chairy].spaceType = stchair
-	pboard.spaces[microwavex,microwavey].spaceType = stmicrowave
-	pboard.spaces[sinkx,sinky].spaceType = stsink
-	x as integer
-	y as integer
-	for y = 1 to boardHeight
-		pboard.spaces[1,y].spaceType = stblock
-	next
-	for x = 1 to boardWidth
-		pboard.spaces[x,boardHeight].spaceType = stblock
-	next
-	pboard.spaces[2,3].spaceType = stblock
-	pboard.spaces[3,3].spaceType = stblock
-	pboard.spaces[4,3].spaceType = stblock
-	pboard.spaces[5,3].spaceType = stblock
-	pboard.spaces[7,3].spaceType = stblock
-	pboard.spaces[8,3].spaceType = stblock
-	pboard.spaces[9,3].spaceType = stblock
-	pboard.spaces[10,3].spaceType = stblock
-	pboard.spaces[5,5].spaceType = stblock
-	pboard.spaces[6,6].spaceType = stblock
-
-	
-			
-	pboard.spaces[3,4].spaceType = stempty
-	pboard.spaces[4,4].spaceType = stempty
-	pboard.spaces[8,4].spaceType = stempty
-	pboard.spaces[9,4].spaceType = stempty
-	pboard.spaces[3,5].spaceType = stempty
-	pboard.spaces[4,5].spaceType = stempty
-	pboard.spaces[8,5].spaceType = stempty
-	pboard.spaces[9,5].spaceType = stempty
-	pboard.spaces[3,6].spaceType = stempty
-	pboard.spaces[4,6].spaceType = stempty
-	pboard.spaces[8,6].spaceType = stempty
-	pboard.spaces[9,6].spaceType = stempty
-	pboard.spaces[3,7].spaceType = stempty
-	pboard.spaces[4,7].spaceType = stempty
-	pboard.spaces[5,7].spaceType = stempty
-	pboard.spaces[6,7].spaceType = stempty
-	pboard.spaces[7,7].spaceType = stempty
-	pboard.spaces[8,7].spaceType = stempty
-	pboard.spaces[9,7].spaceType = stempty
-	
-	
-endfunction pboard
 
 function processBoard(pboard as Board)
 	movePlayer()

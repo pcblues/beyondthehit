@@ -20,6 +20,7 @@ SetErrorMode(1)
 
 global game as Game
 initGame()
+initBoardPieces()
 initScreen()
 input as Integer
 lastInput as Integer

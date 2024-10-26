@@ -44,8 +44,8 @@ function initGame()
 	// maybe have a save structure to remember details like this
 	game.showHints = true
 	game.uiscreen.isProtoType=true
-	game.board = initBoard(game.currentlevel)
 	initPlayer()
+	initBoardspaces()
 endfunction
 
 

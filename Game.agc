@@ -32,11 +32,6 @@ type Game
 	
 	player as Player
 	patient as Patient
-	benchLeft as Bench
-	benchRight as Bench
-	chair as Chair
-	microwave as Microwave
-	sink as Sink
 	treatments as Treatment[treatmentCount]
 	
 endtype

@@ -18,27 +18,6 @@ endtype
 
 
 
-type Microwave
-	timeLeft as Integer
-	usedBy as Integer [treatmentCount]
-endtype
-
-type Sink
-	timeLeft as Integer
-	useBy as Integer [treatmentCount]
-endtype
-
-type Bench
-	holding as Treatment
-endtype
-
-type Chair
-	full as Integer 
-endtype
-
-type TreatmentTable
-	contains as Treatment
-endtype
 
 type Clock
 	hour as Integer
@@ -99,7 +78,8 @@ type UITreatmentTablePosition
 endtype
 
 type UIChair
-	chair as Chair
+	//chair as Chair
+	chair as integer
 endtype
 
 type UIClock

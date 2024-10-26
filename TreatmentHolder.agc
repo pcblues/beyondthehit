@@ -45,6 +45,31 @@ function initTreatmentHolders(level as integer)
 	
 	th as TreatmentHolder
 	
+	th.thType = thHeart
+
+/*
+type Microwave
+	timeLeft as Integer
+	usedBy as Integer [treatmentCount]
+endtype
+
+type Sink
+	timeLeft as Integer
+	useBy as Integer [treatmentCount]
+endtype
+
+type Bench
+	holding as Treatment
+endtype
+
+type Chair
+	full as Integer 
+endtype
+
+type TreatmentTable
+	contains as Treatment
+endtype	
+*/
 	
 endfunction treatmentHolders
 

@@ -13,6 +13,8 @@
 
 #constant bodyPartCount = 5
 #constant treatmentCount = 5
+#constant treatmentHolderCount = 50
+
 
 
 type UIScreen

@@ -4,6 +4,8 @@
 #constant boardWidth 11
 #constant boardHeight 8
 
+
+
 #constant sinkx = 2
 #constant sinky = 4
 #constant benchx = 2
@@ -86,7 +88,7 @@ type Board
 	pieces as Boardpiece [50]
 endtype
 
-
+// Board Space
 type BoardSpace
 	spaceType as Integer
 	character as string
@@ -174,23 +176,6 @@ global bpHead as Boardspace
 bpHead.spaceType = stempty
 bpHead.character = tchead
 bpHead.description = "Head"
-
-type BoardPiece
-	pieceType as integer
-	piecex as integer
-	piecey as integer
-	description as string
-endtype
-
-
-function initBoardPieces()
-if game.currentlevel=level1 
-	
-else
-
-endif
-endfunction
-
 
 
 function initBoardSpaces()
@@ -362,3 +347,21 @@ function movePlayer()
 	endif 
 	
 endfunction
+
+// Board Pieces - they move
+type BoardPiece
+	pieceType as integer
+	piecex as integer
+	piecey as integer
+	description as string
+endtype
+
+
+function initBoardPieces()
+if game.currentlevel=level1
+
+else
+
+endif
+endfunction
+

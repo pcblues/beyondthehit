@@ -94,12 +94,6 @@ type UIPatient
 	patient as Patient
 endtype
 
-type UITreatmentTable
-	position1 as Treatment
-	position2 as Treatment 
-	position3 as Treatment
-endtype
-
 type UITreatmentTablePosition
 	treatment as Treatment
 endtype

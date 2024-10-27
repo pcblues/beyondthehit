@@ -15,14 +15,16 @@
 #constant thLegLeft     13
 #constant thLegRight    14
 #constant thStomach     15
-#constant thBench       11
-#constant thMicrowave   13
-#constant thSink        14
-#constant thTourniquet  15
-#constant thBandage     16
-#constant thGauze       17
-#constant thAntiseptic  18
-#constant thAntibiotics 19
+
+#constant thBench       21
+#constant thMicrowave   23
+#constant thSink        24
+
+#constant thTourniquet  35
+#constant thBandage     36
+#constant thGauze       37
+#constant thAntiseptic  38
+#constant thAntibiotics 39
 
 
 type TreatmentHolder
@@ -39,6 +41,10 @@ type TreatmentHolder
 	canReceive as integer
 endtype
 
+
+Heart as TreatmentHolder
+	thType = thHeart
+endtype
 
 function initTreatmentHolders(level as integer)
 	treatmentHolders as Treatment [treatmentHolderCount]

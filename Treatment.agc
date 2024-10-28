@@ -1,12 +1,15 @@
 // File: Treatment.agc
 // Created: 24-10-25
 
+#constant treatmentTypeCount 6
+
 // Treatment Type - tt
 #constant ttTourniquet   21
 #constant ttBandage      22
 #constant ttGauze        23
 #constant ttAntiseptic   24
 #constant ttAntibiotic   25
+#constant ttCPR          26
 
 type TreatmentType
 	ttype as integer
@@ -15,6 +18,7 @@ type TreatmentType
 endtype
 
 type Treatment
+	space as BoardSpace
 	treatmentType as integer
 	title as string
 endtype
@@ -50,4 +54,5 @@ endfunction
 
 function initTreatments()
 // initialise array of treatments for game
-endfunction
+	treatments as Treatment[treatmentCount]
+endfunction treatments

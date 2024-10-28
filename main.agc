@@ -10,24 +10,24 @@
 #include "Game.agc"
 #include "Screen.agc"
 #include "Treatment.agc"
+#include "TreatmentHolder.agc"
 
 
 
 // show all errors
-
 SetErrorMode(1)
 
 
 global game as Game
 initGame()
-initBoardPieces()
 initScreen()
+
 input as Integer
 lastInput as Integer
 
 do
 	game.input = getInput()
-	processBoard(game.board)
-	drawScreen(game)
+	processBoard()
+	drawScreen()
 	Sync()
 loop

@@ -5,9 +5,9 @@
 #constant tcplayerleft  = "<"
 #constant tcplayerright = ">"
 
-function drawScreen(pgame as game)
+function drawScreen()
 	
-	if pgame.uiscreen.isProtoType = true // it knows true = 1
+	if game.uiscreen.isProtoType = true // it knows true = 1
 		Print("Prototype UI")
 	endif
 	Print( "FPS: "+Str(ScreenFPS()) )
@@ -43,34 +43,29 @@ function drawBoard()
 	if (game.player.spacex-game.player.targetx>0) then p = tcplayerleft
 	if (game.player.spacey-game.player.targety<0) then p = tcplayerdown
     	if (game.player.spacey-game.player.targety>0) then p = tcplayerup
-    	
+
+
+
 	x as integer
 	y as integer
  
-    	// draw board
+    // draw board
 	for y = 1 to boardheight
 		for x = 1 to boardwidth
 			boardspace as BoardSpace 
-			boardspace = game.board.spaces[x,y]
-			
+			boardspace = game.board.spaces[x,y]			
 			dboard[x,y] = boardspace.character
 		next
 	next
 		
     	    	
+	// place treatmentholders
+
     // place treatments
     
     	
-    	// place player char
-    	dboard [game.player.spacex,game.player.spacey] = p
-
-	for y = 1 to boardheight
-		line=""
-		for x = 1 to boardWidth
-			line=line+dboard[x,y]
-		next
-		Print(line)
-	next
+	// place player char
+    dboard [game.player.spacex,game.player.spacey] = p
 	
 	// draw board
 	for y = 1 to boardheight

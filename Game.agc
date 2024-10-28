@@ -11,9 +11,7 @@
 #constant level1 1
 #constant level2 2
 
-#constant bodyPartCount = 5
-#constant treatmentCount = 5
-#constant treatmentHolderCount = 50
+
 
 
 
@@ -29,11 +27,14 @@ type Game
 	
 	input as Integer
 	lastInput as Integer
-	
+
+
 	player as Player
 	patient as Patient
 	treatments as Treatment[treatmentCount]
-	
+	treatmentHolders as TreatmentHolder[treatmentHolderCount]
+	bodyParts as BodyPart[bodyPartCount]
+
 endtype
 
 function initGame()
@@ -41,8 +42,12 @@ function initGame()
 	// maybe have a save structure to remember details like this
 	game.showHints = true
 	game.uiscreen.isProtoType=true
-	initPlayer()
-	initBoardSpaces()
+	game.player = initPlayer()
+	game.patient = initPatient()
+	game.treatments = initTreatments()
+	game.treatmentHolders = initTreatmentHolders()
+	game.board = initBoardSpaces()
+	
 endfunction
 
 

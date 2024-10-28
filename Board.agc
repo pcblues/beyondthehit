@@ -5,34 +5,6 @@
 #constant boardHeight 8
 
 
-
-#constant sinkx = 2
-#constant sinky = 4
-#constant benchx = 2
-#constant benchy = 5
-#constant microwavex = 2
-#constant microwavey = 6
-#constant chairx = 2
-#constant chairy =7
-#constant armLeftx = 5
-#constant armLefty = 4
-#constant legLeftx = 5
-#constant legLefty = 6
-#constant armRightx = 7
-#constant armRighty = 4
-#constant legRightx = 7
-#constant legRighty = 6
-#constant stomachx = 7
-#constant stomachy = 5
-#constant treatment1x = 10
-#constant treatment1y = 4
-#constant treatment2x = 10
-#constant treatment2y = 5
-#constant treatment3x = 10
-#constant treatment3y = 6
-#constant treatment4x = 10
-#constant treatment4y = 7
-
 // spacetype - st
 #constant stplayer = 1
 #constant starmLeft =2
@@ -85,7 +57,7 @@
 
 type Board
 	spaces as BoardSpace [boardWidth,boardHeight] // x,y 1-based arrays
-	pieces as Boardpiece [50]
+
 endtype
 
 // Board Space
@@ -93,216 +65,148 @@ type BoardSpace
 	spaceType as Integer
 	character as string
 	description as string
-	isPlayerTarget as Integer
 endtype
 
-// will allocation be kept while in game?
-global bpArmLeft as BoardSpace
-bpArmLeft.spacetype = starmLeft
-bpArmLeft.character = tcarmleft
-bpArmLeft.description = "Left Arm"
 
-global bpArmRight as BoardSpace
-bpArmRight.spacetype = starmRight
-bpArmRight.character = tcarmRight
-bpArmRight.description = "Right Arm"
+global bsBlock as Boardspace
+bsBlock.spaceType = stblock
+bsBlock.character = tcblocked
+bsBlock.description = "Block"
 
-global bpLegLeft as BoardSpace
-bpLegLeft.spacetype = stlegleft
-bpLegLeft.character = tclegleft
-bpLegLeft.description = "Left Leg"
+global bsEmpty as Boardspace
+bsEmpty.spaceType = stempty
+bsEmpty.character = tcblank
+bsEmpty.description = ""
 
-global bpLegRight as BoardSpace
-bpLegRight.spacetype = stlegRight
-bpLegRight.character = tclegRight
-bpLegRight.description = "Right Leg"
 
-global bpStomach as BoardSpace
-bpStomach.spacetype = ststomach
-bpStomach.character = tcstomach
-bpStomach.description = "Stomach"
 
-global bpTreatment1 as BoardSpace
-bpTreatment1.spacetype = sttreatment1
-bpTreatment1.character = tctreatment1
-bpTreatment1.description = "Treatment 1"
 
-global bpTreatment2 as BoardSpace
-bpTreatment2.spacetype = sttreatment2
-bpTreatment2.character = tctreatment2
-bpTreatment2.description = "Treatment 2"
 
-global bpTreatment3 as BoardSpace
-bpTreatment3.spacetype = sttreatment3
-bpTreatment3.character = tctreatment3
-bpTreatment3.description = "Treatment 3"
-
-global bpTreatment4 as BoardSpace
-bpTreatment4.spacetype = sttreatment4
-bpTreatment4.character = tctreatment4
-bpTreatment4.description = "Treatment 4"
-
-global bpBench as BoardSpace
-bpBench.spacetype = stbench
-bpBench.character = tcbench
-bpBench.description = "Bench"
-
-global bpChair as BoardSpace
-bpChair.spacetype = stchair
-bpChair.character = tcchair
-bpChair.description = "Chair"
-
-global bpMicrowave as BoardSpace
-bpMicrowave.spacetype = stmicrowave
-bpMicrowave.character = tcmicrowave
-bpMicrowave.description = "Microwave"
-
-global bpSink as BoardSpace
-bpSink.spaceType = stsink
-bpSink.character = tcsink
-bpSink.description = "Sink"
-
-global bpBlock as Boardspace
-bpBlock.spaceType = stblock
-bpBlock.character = tcblocked
-bpBlock.description = "Block"
-
-global bpEmpty as Boardspace
-bpEmpty.spaceType = stempty
-bpEmpty.character = tcblank
-bpEmpty.description = ""
-
-global bpHead as Boardspace
-bpHead.spaceType = stempty
-bpHead.character = tchead
-bpHead.description = "Head"
 
 
 function initBoardSpaces()
 	// static board items
+	board as Board
 	
+	board.spaces [1,1] = bsEmpty
+	board.spaces [2,1] = bsEmpty
+	board.spaces [3,1] = bsEmpty
+	board.spaces [4,1] = bsEmpty
+	board.spaces [5,1] = bsEmpty
+	board.spaces [6,1] = bsEmpty
+	board.spaces [7,1] = bsEmpty
+	board.spaces [8,1] = bsEmpty
+	board.spaces [9,1] = bsEmpty
+	board.spaces [10,1]= bsEmpty
+	board.spaces [11,1]= bsEmpty
 	
-	game.board.spaces [1,1] = bpEmpty
-	game.board.spaces [2,1] = bpEmpty
-	game.board.spaces [3,1] = bpEmpty
-	game.board.spaces [4,1] = bpEmpty
-	game.board.spaces [5,1] = bpEmpty
-	game.board.spaces [6,1] = bpEmpty
-	game.board.spaces [7,1] = bpEmpty
-	game.board.spaces [8,1] = bpEmpty
-	game.board.spaces [9,1] = bpEmpty
-	game.board.spaces [10,1]= bpEmpty
-	game.board.spaces [11,1]= bpEmpty
-	
-	game.board.spaces [1,1] = bpEmpty
-	game.board.spaces [2,2] = bpEmpty
-	game.board.spaces [3,2] = bpEmpty
-	game.board.spaces [4,2] = bpEmpty
-	game.board.spaces [5,2] = bpEmpty
-	game.board.spaces [6,2] = bpEmpty
-	game.board.spaces [7,2] = bpEmpty
-	game.board.spaces [8,2] = bpEmpty
-	game.board.spaces [9,2] = bpEmpty
-	game.board.spaces [10,2]= bpEmpty
-	game.board.spaces [11,2]= bpEmpty
+	board.spaces [1,1] = bsEmpty
+	board.spaces [2,2] = bsEmpty
+	board.spaces [3,2] = bsEmpty
+	board.spaces [4,2] = bsEmpty
+	board.spaces [5,2] = bsEmpty
+	board.spaces [6,2] = bsEmpty
+	board.spaces [7,2] = bsEmpty
+	board.spaces [8,2] = bsEmpty
+	board.spaces [9,2] = bsEmpty
+	board.spaces [10,2]= bsEmpty
+	board.spaces [11,2]= bsEmpty
 
-	game.board.spaces [1,3] = bpBlock
-	game.board.spaces [2,3] = bpBlock
-	game.board.spaces [3,3] = bpBlock
-	game.board.spaces [4,3] = bpBlock
-	game.board.spaces [5,3] = bpBlock
-	game.board.spaces [6,3] = bphead
-	game.board.spaces [7,3] = bpBlock
-	game.board.spaces [8,3] = bpBlock
-	game.board.spaces [9,3] = bpBlock
-	game.board.spaces [10,3]= bpBlock
-	game.board.spaces [11,3]= bpBlock
+	board.spaces [1,3] = bsBlock
+	board.spaces [2,3] = bsBlock
+	board.spaces [3,3] = bsBlock
+	board.spaces [4,3] = bsBlock
+	board.spaces [5,3] = bsBlock
+	board.spaces [6,3] = bsEmpty
+	board.spaces [7,3] = bsBlock
+	board.spaces [8,3] = bsBlock
+	board.spaces [9,3] = bsBlock
+	board.spaces [10,3]= bsBlock
+	board.spaces [11,3]= bsBlock
 
-	game.board.spaces [1,4] = bpBlock
-	game.board.spaces [2,4] = bpsink
-	game.board.spaces [3,4] = bpEmpty
-	game.board.spaces [4,4] = bpEmpty  
-	game.board.spaces [5,4] = bparmleft
-	game.board.spaces [6,4] = bpEmpty
-	game.board.spaces [7,4] = bparmright
-	game.board.spaces [8,4] = bpEmpty
-	game.board.spaces [9,4] = bpEmpty
-	game.board.spaces [10,4]= bptreatment1
-	game.board.spaces [11,4]= bpBlock
+	board.spaces [1,4] = bsBlock
+	board.spaces [2,4] = bsEmpty
+	board.spaces [3,4] = bsEmpty
+	board.spaces [4,4] = bsEmpty  
+	board.spaces [5,4] = bsEmpty
+	board.spaces [6,4] = bsEmpty
+	board.spaces [7,4] = bsEmpty
+	board.spaces [8,4] = bsEmpty
+	board.spaces [9,4] = bsEmpty
+	board.spaces [10,4]= bsEmpty
+	board.spaces [11,4]= bsBlock
 
-	game.board.spaces [1,5] = bpBlock
-	game.board.spaces [2,5] = bpbench
-	game.board.spaces [3,5] = bpEmpty
-	game.board.spaces [4,5] = bpEmpty
-	game.board.spaces [5,5] = bpBlock 
-	game.board.spaces [6,5] = bpEmpty
-	game.board.spaces [7,5] = bpstomach
-	game.board.spaces [8,5] = bpEmpty
-	game.board.spaces [9,5] = bpEmpty
-	game.board.spaces [10,5]= bptreatment2
-	game.board.spaces [11,5]= bpBlock
+	board.spaces [1,5] = bsBlock
+	board.spaces [2,5] = bsEmpty
+	board.spaces [3,5] = bsEmpty
+	board.spaces [4,5] = bsEmpty
+	board.spaces [5,5] = bsBlock 
+	board.spaces [6,5] = bsEmpty
+	board.spaces [7,5] = bsEmpty
+	board.spaces [8,5] = bsEmpty
+	board.spaces [9,5] = bsEmpty
+	board.spaces [10,5]= bsEmpty
+	board.spaces [11,5]= bsBlock
 
-	game.board.spaces [1,6] = bpBlock 
-	game.board.spaces [2,6] = bpmicrowave
-	game.board.spaces [3,6] = bpEmpty
-	game.board.spaces [4,6] = bpEmpty
-	game.board.spaces [5,6] = bplegleft
-	game.board.spaces [6,6] = bpBlock
-	game.board.spaces [7,6] = bplegright
-	game.board.spaces [8,6] = bpEmpty
-	game.board.spaces [9,6] = bpEmpty
+	board.spaces [1,6] = bsBlock 
+	board.spaces [2,6] = bsEmpty
+	board.spaces [3,6] = bsEmpty
+	board.spaces [4,6] = bsEmpty
+	board.spaces [5,6] = bsEmpty
+	board.spaces [6,6] = bsBlock
+	board.spaces [7,6] = bsEmpty
+	board.spaces [8,6] = bsEmpty
+	board.spaces [9,6] = bsEmpty
 	if game.currentlevel = level1
-		game.board.spaces [10,6]= bptreatment3
+		board.spaces [10,6]= bsEmpty
 	else
-		game.board.spaces [10,6] = bpBlock
+		board.spaces [10,6] = bsBlock
 	endif		
-	game.board.spaces [11,6]= bpBlock
+	board.spaces [11,6]= bsBlock
 
-	game.board.spaces [1,7] = bpBlock
-	game.board.spaces [2,7] = bpchair
-	game.board.spaces [3,7] = bpEmpty
-	game.board.spaces [4,7] = bpEmpty
-	game.board.spaces [5,7] = bpEmpty
-	game.board.spaces [6,7] = bpEmpty
-	game.board.spaces [7,7] = bpEmpty
-	game.board.spaces [8,7] = bpEmpty
-	game.board.spaces [9,7] = bpEmpty
+	board.spaces [1,7] = bsBlock
+	board.spaces [2,7] = bsEmpty
+	board.spaces [3,7] = bsEmpty
+	board.spaces [4,7] = bsEmpty
+	board.spaces [5,7] = bsEmpty
+	board.spaces [6,7] = bsEmpty
+	board.spaces [7,7] = bsEmpty
+	board.spaces [8,7] = bsEmpty
+	board.spaces [9,7] = bsEmpty
 	if game.currentlevel = level1
-		game.board.spaces [10,7]= bptreatment4
+		board.spaces [10,7]= bsEmpty
 	else
-		game.board.spaces [10,7] = bpBlock
+		board.spaces [10,7] = bsBlock
 	endif		
-	game.board.spaces [11,7]= bpBlock
+	board.spaces [11,7]= bsBlock
 
-	game.board.spaces [1,8] = bpBlock
-	game.board.spaces [2,8] = bpBlock
-	game.board.spaces [3,8] = bpBlock
-	game.board.spaces [4,8] = bpBlock
-	game.board.spaces [5,8] = bpBlock
-	game.board.spaces [6,8] = bpBlock
-	game.board.spaces [7,8] = bpBlock
-	game.board.spaces [8,8] = bpBlock
-	game.board.spaces [9,8] = bpBlock
-	game.board.spaces [10,8]= bpBlock
-	game.board.spaces [11,8]= bpBlock
+	board.spaces [1,8] = bsBlock
+	board.spaces [2,8] = bsBlock
+	board.spaces [3,8] = bsBlock
+	board.spaces [4,8] = bsBlock
+	board.spaces [5,8] = bsBlock
+	board.spaces [6,8] = bsBlock
+	board.spaces [7,8] = bsBlock
+	board.spaces [8,8] = bsBlock
+	board.spaces [9,8] = bsBlock
+	board.spaces [10,8]= bsBlock
+	board.spaces [11,8]= bsBlock
 
 
+endfunction board
+
+
+function processBoard()
+	processPlayer()
+	processGame()
 endfunction
 
-
-function processBoard(pboard as Board)
-	movePlayer()
-	
-	// will update game.player from copy of board
-	if game.player.spacex = chairx and game.player.spacey=chairy
-		game.player.isSitting = true
-	endif
-endfunction
-
-function movePlayer()
+// move or process action
+function processPlayer()
 	if game.input <> noInput
 		if game.input = doAction
-			// base action on facing square and currently holding
+			// base action on contents of facing square and currently holding
+			processAction()
 		else
 			// get possible move
 			mightmove as integer = false
@@ -348,20 +252,15 @@ function movePlayer()
 	
 endfunction
 
-// Board Pieces - they move
-type BoardPiece
-	pieceType as integer
-	piecex as integer
-	piecey as integer
-	description as string
-endtype
+function processAction()
 
+endfunction
 
-function initBoardPieces()
-if game.currentlevel=level1
-
-else
-
-endif
+// update values, etc.
+function processGame()
+	// will update game.player from copy of board
+	if game.player.spacex = spChairx and game.player.spacey=spChairy
+		game.player.isSitting = true
+	endif
 endfunction
 

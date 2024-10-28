@@ -13,10 +13,11 @@ endtype
 
 
 function initPlayer()
+	player as Player
 	// begin sitting on chair facing right
-	game.player.spacex = chairx
-	game.player.spacey = chairy
-	game.player.targetx = game.player.spacex + 1
-	game.player.targety = game.player.spacey
-endfunction
+	player.spacex = spChairx
+	player.spacey = spChairy
+	player.targetx = player.spacex + 1
+	player.targety = player.spacey
+endfunction player
 

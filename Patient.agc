@@ -102,5 +102,5 @@ function initPatient()
 endfunction patient
 
 function initBodyParts()
-	bodyParts as BodyPart [bodyPartCount]
+	bodyParts as BodyPart[bodyPartCount]
 endfunction bodyParts

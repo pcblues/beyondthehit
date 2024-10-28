@@ -25,6 +25,7 @@ initScreen()
 input as Integer
 lastInput as Integer
 
+
 do
 	game.input = getInput()
 	processBoard()

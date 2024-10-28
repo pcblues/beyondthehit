@@ -42,7 +42,7 @@
 #constant tcsink        = "s"
 #constant tcbench   = "="
 #constant tcfloor       = " "
-#constant tcblocked     = "."
+#constant tcblocked     = "o"
 #constant tctreatment1  = "1"
 #constant tctreatment2  = "2"
 #constant tctreatment3  = "3"
@@ -56,7 +56,7 @@
 #constant tcantiseptic = "S"
 
 type Board
-	spaces as BoardSpace [boardWidth,boardHeight] // x,y 1-based arrays
+	bspaces as BoardSpace [boardWidth,boardHeight] // x,y 1-based arrays
 
 endtype
 
@@ -68,15 +68,6 @@ type BoardSpace
 endtype
 
 
-global bsBlock as Boardspace
-bsBlock.spaceType = stblock
-bsBlock.character = tcblocked
-bsBlock.description = "Block"
-
-global bsEmpty as Boardspace
-bsEmpty.spaceType = stempty
-bsEmpty.character = tcblank
-bsEmpty.description = ""
 
 
 
@@ -85,112 +76,121 @@ bsEmpty.description = ""
 
 
 function initBoardSpaces()
-	// static board items
 	board as Board
+	// static board items
+	bsBlock as Boardspace
+	bsBlock.spaceType = stblock
+	bsBlock.character = tcblocked
+	bsBlock.description = "Block"
 	
-	board.spaces [1,1] = bsEmpty
-	board.spaces [2,1] = bsEmpty
-	board.spaces [3,1] = bsEmpty
-	board.spaces [4,1] = bsEmpty
-	board.spaces [5,1] = bsEmpty
-	board.spaces [6,1] = bsEmpty
-	board.spaces [7,1] = bsEmpty
-	board.spaces [8,1] = bsEmpty
-	board.spaces [9,1] = bsEmpty
-	board.spaces [10,1]= bsEmpty
-	board.spaces [11,1]= bsEmpty
+	bsEmpty as Boardspace
+	bsEmpty.spaceType = stempty
+	bsEmpty.character = tcblank
+	bsEmpty.description = "Blank"
 	
-	board.spaces [1,1] = bsEmpty
-	board.spaces [2,2] = bsEmpty
-	board.spaces [3,2] = bsEmpty
-	board.spaces [4,2] = bsEmpty
-	board.spaces [5,2] = bsEmpty
-	board.spaces [6,2] = bsEmpty
-	board.spaces [7,2] = bsEmpty
-	board.spaces [8,2] = bsEmpty
-	board.spaces [9,2] = bsEmpty
-	board.spaces [10,2]= bsEmpty
-	board.spaces [11,2]= bsEmpty
+	board.bspaces [1,1] = bsEmpty
+	board.bspaces [2,1] = bsEmpty
+	board.bspaces [3,1] = bsEmpty
+	board.bspaces [4,1] = bsEmpty
+	board.bspaces [5,1] = bsEmpty
+	board.bspaces [6,1] = bsEmpty
+	board.bspaces [7,1] = bsEmpty
+	board.bspaces [8,1] = bsEmpty
+	board.bspaces [9,1] = bsEmpty
+	board.bspaces [10,1]= bsEmpty
+	board.bspaces [11,1]= bsEmpty
+	
+	board.bspaces [1,1] = bsEmpty
+	board.bspaces [2,2] = bsEmpty
+	board.bspaces [3,2] = bsEmpty
+	board.bspaces [4,2] = bsEmpty
+	board.bspaces [5,2] = bsEmpty
+	board.bspaces [6,2] = bsEmpty
+	board.bspaces [7,2] = bsEmpty
+	board.bspaces [8,2] = bsEmpty
+	board.bspaces [9,2] = bsEmpty
+	board.bspaces [10,2]= bsEmpty
+	board.bspaces [11,2]= bsEmpty
 
-	board.spaces [1,3] = bsBlock
-	board.spaces [2,3] = bsBlock
-	board.spaces [3,3] = bsBlock
-	board.spaces [4,3] = bsBlock
-	board.spaces [5,3] = bsBlock
-	board.spaces [6,3] = bsEmpty
-	board.spaces [7,3] = bsBlock
-	board.spaces [8,3] = bsBlock
-	board.spaces [9,3] = bsBlock
-	board.spaces [10,3]= bsBlock
-	board.spaces [11,3]= bsBlock
+	board.bspaces [1,3] = bsBlock
+	board.bspaces [2,3] = bsBlock
+	board.bspaces [3,3] = bsBlock
+	board.bspaces [4,3] = bsBlock
+	board.bspaces [5,3] = bsBlock
+	board.bspaces [6,3] = bsEmpty
+	board.bspaces [7,3] = bsBlock
+	board.bspaces [8,3] = bsBlock
+	board.bspaces [9,3] = bsBlock
+	board.bspaces [10,3]= bsBlock
+	board.bspaces [11,3]= bsBlock
 
-	board.spaces [1,4] = bsBlock
-	board.spaces [2,4] = bsEmpty
-	board.spaces [3,4] = bsEmpty
-	board.spaces [4,4] = bsEmpty  
-	board.spaces [5,4] = bsEmpty
-	board.spaces [6,4] = bsEmpty
-	board.spaces [7,4] = bsEmpty
-	board.spaces [8,4] = bsEmpty
-	board.spaces [9,4] = bsEmpty
-	board.spaces [10,4]= bsEmpty
-	board.spaces [11,4]= bsBlock
+	board.bspaces [1,4] = bsBlock
+	board.bspaces [2,4] = bsEmpty
+	board.bspaces [3,4] = bsEmpty
+	board.bspaces [4,4] = bsEmpty  
+	board.bspaces [5,4] = bsEmpty
+	board.bspaces [6,4] = bsEmpty
+	board.bspaces [7,4] = bsEmpty
+	board.bspaces [8,4] = bsEmpty
+	board.bspaces [9,4] = bsEmpty
+	board.bspaces [10,4]= bsEmpty
+	board.bspaces [11,4]= bsBlock
 
-	board.spaces [1,5] = bsBlock
-	board.spaces [2,5] = bsEmpty
-	board.spaces [3,5] = bsEmpty
-	board.spaces [4,5] = bsEmpty
-	board.spaces [5,5] = bsBlock 
-	board.spaces [6,5] = bsEmpty
-	board.spaces [7,5] = bsEmpty
-	board.spaces [8,5] = bsEmpty
-	board.spaces [9,5] = bsEmpty
-	board.spaces [10,5]= bsEmpty
-	board.spaces [11,5]= bsBlock
+	board.bspaces [1,5] = bsBlock
+	board.bspaces [2,5] = bsEmpty
+	board.bspaces [3,5] = bsEmpty
+	board.bspaces [4,5] = bsEmpty
+	board.bspaces [5,5] = bsBlock 
+	board.bspaces [6,5] = bsEmpty
+	board.bspaces [7,5] = bsEmpty
+	board.bspaces [8,5] = bsEmpty
+	board.bspaces [9,5] = bsEmpty
+	board.bspaces [10,5]= bsEmpty
+	board.bspaces [11,5]= bsBlock
 
-	board.spaces [1,6] = bsBlock 
-	board.spaces [2,6] = bsEmpty
-	board.spaces [3,6] = bsEmpty
-	board.spaces [4,6] = bsEmpty
-	board.spaces [5,6] = bsEmpty
-	board.spaces [6,6] = bsBlock
-	board.spaces [7,6] = bsEmpty
-	board.spaces [8,6] = bsEmpty
-	board.spaces [9,6] = bsEmpty
+	board.bspaces [1,6] = bsBlock 
+	board.bspaces [2,6] = bsEmpty
+	board.bspaces [3,6] = bsEmpty
+	board.bspaces [4,6] = bsEmpty
+	board.bspaces [5,6] = bsEmpty
+	board.bspaces [6,6] = bsBlock
+	board.bspaces [7,6] = bsEmpty
+	board.bspaces [8,6] = bsEmpty
+	board.bspaces [9,6] = bsEmpty
 	if game.currentlevel = level1
-		board.spaces [10,6]= bsEmpty
+		board.bspaces [10,6]= bsEmpty
 	else
-		board.spaces [10,6] = bsBlock
+		board.bspaces [10,6] = bsBlock
 	endif		
-	board.spaces [11,6]= bsBlock
+	board.bspaces [11,6]= bsBlock
 
-	board.spaces [1,7] = bsBlock
-	board.spaces [2,7] = bsEmpty
-	board.spaces [3,7] = bsEmpty
-	board.spaces [4,7] = bsEmpty
-	board.spaces [5,7] = bsEmpty
-	board.spaces [6,7] = bsEmpty
-	board.spaces [7,7] = bsEmpty
-	board.spaces [8,7] = bsEmpty
-	board.spaces [9,7] = bsEmpty
+	board.bspaces [1,7] = bsBlock
+	board.bspaces [2,7] = bsEmpty
+	board.bspaces [3,7] = bsEmpty
+	board.bspaces [4,7] = bsEmpty
+	board.bspaces [5,7] = bsEmpty
+	board.bspaces [6,7] = bsEmpty
+	board.bspaces [7,7] = bsEmpty
+	board.bspaces [8,7] = bsEmpty
+	board.bspaces [9,7] = bsEmpty
 	if game.currentlevel = level1
-		board.spaces [10,7]= bsEmpty
+		board.bspaces [10,7]= bsEmpty
 	else
-		board.spaces [10,7] = bsBlock
+		board.bspaces [10,7] = bsBlock
 	endif		
-	board.spaces [11,7]= bsBlock
+	board.bspaces [11,7]= bsBlock
 
-	board.spaces [1,8] = bsBlock
-	board.spaces [2,8] = bsBlock
-	board.spaces [3,8] = bsBlock
-	board.spaces [4,8] = bsBlock
-	board.spaces [5,8] = bsBlock
-	board.spaces [6,8] = bsBlock
-	board.spaces [7,8] = bsBlock
-	board.spaces [8,8] = bsBlock
-	board.spaces [9,8] = bsBlock
-	board.spaces [10,8]= bsBlock
-	board.spaces [11,8]= bsBlock
+	board.bspaces [1,8] = bsBlock
+	board.bspaces [2,8] = bsBlock
+	board.bspaces [3,8] = bsBlock
+	board.bspaces [4,8] = bsBlock
+	board.bspaces [5,8] = bsBlock
+	board.bspaces [6,8] = bsBlock
+	board.bspaces [7,8] = bsBlock
+	board.bspaces [8,8] = bsBlock
+	board.bspaces [9,8] = bsBlock
+	board.bspaces [10,8]= bsBlock
+	board.bspaces [11,8]= bsBlock
 
 
 endfunction board
@@ -237,7 +237,7 @@ function processPlayer()
 			endselect
 			if mightmove
 				// check if legal
-				if game.board.spaces[game.player.spacex+possiblex,game.player.spacey+possibley].spaceType=stempty 
+				if game.board.bspaces[game.player.spacex+possiblex,game.player.spacey+possibley].spaceType=stempty 
 				game.player.spacex = game.player.spacex+possiblex
 				game.player.spacey = game.player.spacey+possibley
 				endif

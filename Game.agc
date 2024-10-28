@@ -34,6 +34,8 @@ type Game
 	treatments as Treatment[treatmentCount]
 	treatmentHolders as TreatmentHolder[treatmentHolderCount]
 	bodyParts as BodyPart[bodyPartCount]
+	
+	debugMsg as string
 
 endtype
 
@@ -47,7 +49,6 @@ function initGame()
 	game.treatments = initTreatments()
 	game.treatmentHolders = initTreatmentHolders()
 	game.board = initBoardSpaces()
-	
 endfunction
 
 

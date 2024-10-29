@@ -49,6 +49,9 @@ function initGame()
 	game.treatments = initTreatments()
 	game.treatmentHolders = initTreatmentHolders()
 	game.board = initBoardSpaces()
+
+	initPatientHealth()
+
 endfunction
 
 
@@ -56,19 +59,24 @@ function getInput()
 	// allow UI input for mobile devices later
 	thisInput as Integer = noInput
 	if GetKeyboardExists() = 1
-		if GetRawKeyPressed(KEY_A)
+		if GetRawKeyPressed(KEY_A) or GetRawKeyPressed(KEY_LEFT)
 			if game.lastInput <> moveLeft then thisInput = moveLeft
-		elseif GetRawKeyPressed(KEY_D)
+		elseif GetRawKeyPressed(KEY_D) or GetRawKeyPressed(KEY_RIGHT)
 			if game.lastInput <> moveRight then thisInput = moveRight
-		elseif GetRawKeyPressed(KEY_S)
+		elseif GetRawKeyPressed(KEY_S) or GetRawKeyPressed(KEY_DOWN)
 			if game.lastInput <> moveDown then thisInput = moveDown
-		elseif GetRawKeyPressed(KEY_W)
+		elseif GetRawKeyPressed(KEY_W) or GetRawKeyPressed(KEY_UP)
 			if game.lastInput <> moveUp then thisInput = moveUp
-		elseif GetRawKeyPressed(KEY_SPACE)
+		elseif GetRawKeyPressed(KEY_SPACE) or GetRawKeyPressed(KEY_ENTER)
 			if game.lastInput <> doAction then thisInput = doAction
-		endif		
+		endif
 		
 			
 	endif 
 	
 endfunction thisInput
+
+// set initial health of patient and body parts
+function 	initPatientHealth()
+
+endfunction

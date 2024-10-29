@@ -12,16 +12,17 @@
 #constant stlegLeft =4
 #constant stlegRight =5
 #constant ststomach =6
-#constant sttreatment1 =7
-#constant sttreatment2 =8
-#constant sttreatment3 =9
-#constant sttreatment4 =10
-#constant stbench =11
-#constant stchair =12
-#constant stmicrowave =13
-#constant stsink =14
-#constant stblock =15
-#constant stempty =16
+#constant stheart = 7
+#constant sttreatment1 =8
+#constant sttreatment2 =9
+#constant sttreatment3 =10
+#constant sttreatment4 =11
+#constant stbench =12
+#constant stchair =13
+#constant stmicrowave =14
+#constant stsink =15
+#constant stblock =16
+#constant stempty =17
 
 // piecetype - pt
 #constant ptTourniquet 1
@@ -36,18 +37,19 @@
 #constant tcstomach     = "o"
 #constant tcarmright    = "-"
 #constant tcarmleft     = "-"
-#constant tchead        = "@"
+#constant tcheart       = "&"
 #constant tcchair       = "h"
 #constant tcmicrowave   = "m"
 #constant tcsink        = "s"
 #constant tcbench   = "="
 #constant tcfloor       = " "
-#constant tcblocked     = "o"
+#constant tcblocked     = "."
 #constant tctreatment1  = "1"
 #constant tctreatment2  = "2"
 #constant tctreatment3  = "3"
 #constant tctreatment4  = "4"
 #constant tcblank       = " "
+#constant tchead        = "@"
 
 #constant tcbandage = "B"
 #constant tcgauze = "G"
@@ -87,7 +89,12 @@ function initBoardSpaces()
 	bsEmpty.spaceType = stempty
 	bsEmpty.character = tcblank
 	bsEmpty.description = "Blank"
-	
+
+	bsHead as Boardspace
+	bsHead.spaceType = stempty
+	bsHead.character = tchead
+	bsHead.description = "Head"
+
 	board.bspaces [1,1] = bsEmpty
 	board.bspaces [2,1] = bsEmpty
 	board.bspaces [3,1] = bsEmpty
@@ -117,7 +124,7 @@ function initBoardSpaces()
 	board.bspaces [3,3] = bsBlock
 	board.bspaces [4,3] = bsBlock
 	board.bspaces [5,3] = bsBlock
-	board.bspaces [6,3] = bsEmpty
+	board.bspaces [6,3] = bsHead
 	board.bspaces [7,3] = bsBlock
 	board.bspaces [8,3] = bsBlock
 	board.bspaces [9,3] = bsBlock
@@ -125,43 +132,39 @@ function initBoardSpaces()
 	board.bspaces [11,3]= bsBlock
 
 	board.bspaces [1,4] = bsBlock
-	board.bspaces [2,4] = bsEmpty
+	board.bspaces [2,4] = bsBlock
 	board.bspaces [3,4] = bsEmpty
 	board.bspaces [4,4] = bsEmpty  
-	board.bspaces [5,4] = bsEmpty
-	board.bspaces [6,4] = bsEmpty
-	board.bspaces [7,4] = bsEmpty
+	board.bspaces [5,4] = bsBlock
+	board.bspaces [6,4] = bsBlock
+	board.bspaces [7,4] = bsBlock
 	board.bspaces [8,4] = bsEmpty
 	board.bspaces [9,4] = bsEmpty
-	board.bspaces [10,4]= bsEmpty
+	board.bspaces [10,4]= bsBlock
 	board.bspaces [11,4]= bsBlock
 
 	board.bspaces [1,5] = bsBlock
-	board.bspaces [2,5] = bsEmpty
+	board.bspaces [2,5] = bsBlock
 	board.bspaces [3,5] = bsEmpty
 	board.bspaces [4,5] = bsEmpty
 	board.bspaces [5,5] = bsBlock 
-	board.bspaces [6,5] = bsEmpty
-	board.bspaces [7,5] = bsEmpty
+	board.bspaces [6,5] = bsBlock
+	board.bspaces [7,5] = bsBlock
 	board.bspaces [8,5] = bsEmpty
 	board.bspaces [9,5] = bsEmpty
-	board.bspaces [10,5]= bsEmpty
+	board.bspaces [10,5]= bsBlock
 	board.bspaces [11,5]= bsBlock
 
 	board.bspaces [1,6] = bsBlock 
-	board.bspaces [2,6] = bsEmpty
+	board.bspaces [2,6] = bsBlock
 	board.bspaces [3,6] = bsEmpty
 	board.bspaces [4,6] = bsEmpty
-	board.bspaces [5,6] = bsEmpty
+	board.bspaces [5,6] = bsBlock
 	board.bspaces [6,6] = bsBlock
-	board.bspaces [7,6] = bsEmpty
+	board.bspaces [7,6] = bsBlock
 	board.bspaces [8,6] = bsEmpty
 	board.bspaces [9,6] = bsEmpty
-	if game.currentlevel = level1
-		board.bspaces [10,6]= bsEmpty
-	else
-		board.bspaces [10,6] = bsBlock
-	endif		
+	board.bspaces [10,6]= bsBlock
 	board.bspaces [11,6]= bsBlock
 
 	board.bspaces [1,7] = bsBlock
@@ -173,11 +176,7 @@ function initBoardSpaces()
 	board.bspaces [7,7] = bsEmpty
 	board.bspaces [8,7] = bsEmpty
 	board.bspaces [9,7] = bsEmpty
-	if game.currentlevel = level1
-		board.bspaces [10,7]= bsEmpty
-	else
-		board.bspaces [10,7] = bsBlock
-	endif		
+	board.bspaces [10,7] =bsBlock
 	board.bspaces [11,7]= bsBlock
 
 	board.bspaces [1,8] = bsBlock

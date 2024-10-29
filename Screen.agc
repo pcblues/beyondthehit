@@ -12,12 +12,31 @@ function drawScreen()
 	endif
 	Print( "FPS: "+Str(ScreenFPS()) )
 	Print( "Update Time: "+Str(GetUpdateTime()))
-	Print("Player Position: "+Str(game.player.spacex)+","+Str(game.player.spacey)+" - "+game.board.bspaces[game.player.spacex,game.player.spacey].description)
-	Print("Player Facing: "+Str(game.player.targetx)+","+Str(game.player.targety)+" - "+game.board.bspaces[game.player.targetx,game.player.targety].description)
+	Print("Player Position: "+Str(game.player.spacex)+","+Str(game.player.spacey)+" - "+getSpaceDescription(game.player.spacex,game.player.spacey))
+	Print("Player Facing: "+Str(game.player.targetx)+","+Str(game.player.targety)+" - "+getSpaceDescription(game.player.targetx,game.player.targety))
 	Print("Debug Message: "+game.debugMsg)
 	drawBoard()
-	
+
 endfunction
+
+function getSpaceDescription(x, y)
+	desc as string
+	// check if treatment
+	// check if treatmentholder
+	// check if bodypart
+	z as integer
+	for z = 1 to bodyPartCount
+		if game.patient.bodyParts[z].startx = x and game.patient.bodyParts[z].starty=y
+			desc = desc + game.patient.bodyParts[z].space.description
+		endif
+	next
+
+	// check board space
+	desc = desc + " ("+game.board.bspaces[x,y].description+")"
+
+
+
+endfunction desc
 
 function initScreen()
 	// set window properties
@@ -49,17 +68,21 @@ function drawBoard()
 
 	x as integer
 	y as integer
- 
-    // draw board
+	boardspace as BoardSpace
+
+	// draw board
 	for y = 1 to boardheight
 		for x = 1 to boardwidth
-			boardspace as BoardSpace 
-			boardspace = game.board.bspaces[x,y]			
+			boardspace = game.board.bspaces[x,y]
 			dboard[x,y] = boardspace.character
 		next
 	next
-		
-    	    	
+
+    // place body parts
+	for x = 1 to bodyPartCount
+		dboard[game.patient.bodyParts[x].startx, game.patient.bodyParts[x].starty] = game.patient.bodyParts[x].space.character
+	next
+
 	// place treatmentholders
 
     // place treatments

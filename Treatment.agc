@@ -18,9 +18,10 @@ type TreatmentType
 endtype
 
 type Treatment
-	space as BoardSpace
 	treatmentType as integer
-	title as string
+	space as BoardSpace
+	x as integer
+	y as integer
 endtype
 
 global tourniquetType as TreatmentType

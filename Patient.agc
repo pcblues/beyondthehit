@@ -29,44 +29,6 @@
 #constant spHearty       5
 
 // will allocation be kept while in game?
-/*
-global bpArmLeft as BoardSpace
-bpArmLeft.spacetype = starmLeft
-bpArmLeft.character = tcarmleft
-bpArmLeft.description = "Left Arm"
-
-global bpArmRight as BoardSpace
-bpArmRight.spacetype = starmRight
-bpArmRight.character = tcarmRight
-bpArmRight.description = "Right Arm"
-
-global bpLegLeft as BoardSpace
-bpLegLeft.spacetype = stlegleft
-bpLegLeft.character = tclegleft
-bpLegLeft.description = "Left Leg"
-
-global bpLegRight as BoardSpace
-bpLegRight.spacetype = stlegRight
-bpLegRight.character = tclegRight
-bpLegRight.description = "Right Leg"
-
-global bpStomach as BoardSpace
-bpStomach.spacetype = ststomach
-bpStomach.character = tcstomach
-bpStomach.description = "Stomach"
-
-
-global bpHead as Boardspace
-bpHead.spaceType = sthead
-bpHead.character = tchead
-bpHead.description = "Head"
-
-
-global bpHead as Boardspace
-bpHead.spaceType = stheart
-bpHead.character = tcheart
-bpHead.description = "Heart"
-*/
 
 type BodyPart
 	space as BoardSpace

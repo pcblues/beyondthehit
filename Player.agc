@@ -1,6 +1,12 @@
 // File: Player.agc
 // Created: 24-10-21
 
+// pc - player character
+#constant pcplayerup    = "^"
+#constant pcplayerdown  = "v"
+#constant pcplayerleft  = "<"
+#constant pcplayerright = ">"
+
 type Player
 	spacex as Integer
 	spacey as Integer

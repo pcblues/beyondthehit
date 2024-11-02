@@ -11,6 +11,10 @@
 #constant treatmentCount = 50
 #constant treatmentHolderCount = 50
 
+// thc - TreatmentHolder character
+
+#constant thcBench = "="
+
 // TreatmentHolder positions
 #constant spSinkx = 2
 #constant spSinky = 4
@@ -29,23 +33,17 @@
 #constant spTreatment4x = 10
 #constant spTreatment4y = 7
 
+
 // TreatmentHolderType - th
-#constant thHeart       10
-#constant thArmLeft     11
-#constant thArmRight    12
-#constant thLegLeft     13
-#constant thLegRight    14
-#constant thStomach     15
+#constant thtBench       21
+#constant thtMicrowave   23
+#constant thtSink        24
 
-#constant thBench       21
-#constant thMicrowave   23
-#constant thSink        24
-
-#constant thTourniquet  35
-#constant thBandage     36
-#constant thGauze       37
-#constant thAntiseptic  38
-#constant thAntibiotics 39
+#constant thtTourniquet  35
+#constant thtBandage     36
+#constant thtGauze       37
+#constant thtAntiseptic  38
+#constant thtAntibiotics 39
 
 
 type TreatmentHolder
@@ -72,10 +70,22 @@ endtype
 
 function initTreatmentHolders()
 	treatmentHolders as TreatmentHolder [treatmentHolderCount]
+
+				
+	idx as integer = 1
 	
-	th as TreatmentHolder
+	thBench as TreatmentHolder
 	
-	th.thType = thHeart
+	thBench.space.description = "Bench"
+	thBench.space.spaceType = stBench
+	thBench.space.character = thcBench
+	thBench.startx = spBenchx
+	thBench.starty = spBenchy
+	
+	treatmentHolders[idx]=thBench
+	idx = idx+1
+	
+	
 /*
 global bpChair as BoardSpace
 bpChair.spacetype = stchair

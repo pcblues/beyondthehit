@@ -1,9 +1,6 @@
 // File: Screen.agc
 // Created: 24-10-21
-#constant tcplayerup    = "^"
-#constant tcplayerdown  = "v"
-#constant tcplayerleft  = "<"
-#constant tcplayerright = ">"
+
 
 function drawScreen()
 	
@@ -59,10 +56,10 @@ function drawBoard()
 	
 	// select player char
 	p as string = "X"
-	if (game.player.spacex-game.player.targetx<0) then p = tcplayerright
-	if (game.player.spacex-game.player.targetx>0) then p = tcplayerleft
-	if (game.player.spacey-game.player.targety<0) then p = tcplayerdown
-    	if (game.player.spacey-game.player.targety>0) then p = tcplayerup
+	if (game.player.spacex-game.player.targetx<0) then p = pcplayerright
+	if (game.player.spacex-game.player.targetx>0) then p = pcplayerleft
+	if (game.player.spacey-game.player.targety<0) then p = pcplayerdown
+    	if (game.player.spacey-game.player.targety>0) then p = pcplayerup
 
 
 
@@ -84,6 +81,9 @@ function drawBoard()
 	next
 
 	// place treatmentholders
+	for x = 1 to treatmentHolderCount
+		dboard[game.treatmentHolders[x].startx, game.treatmentHolders[x].starty] = game.treatmentHolders[x].space.character
+	next
 
     // place treatments
     

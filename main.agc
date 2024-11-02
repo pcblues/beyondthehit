@@ -25,8 +25,10 @@ initScreen()
 input as Integer
 lastInput as Integer
 
+game.startTime = Timer()
 
 do
+	game.timeElapsed = timer() - game.startTime
 	game.input = getInput()
 	processBoard()
 	drawScreen()

@@ -13,13 +13,14 @@
 
 
 
-
-
 type UIScreen
 	isProtoType as integer
 endtype
 
 type Game
+	startTime as float
+	timeElapsed as integer
+
 	showHints as Integer
 	uiscreen as UIScreen
 	board as Board
@@ -48,6 +49,7 @@ function initGame()
 	game.patient = initPatient()
 	game.treatments = initTreatments()
 	game.treatmentHolders = initTreatmentHolders()
+	generateTreatments()
 	game.board = initBoardSpaces()
 
 	initPatientHealth()

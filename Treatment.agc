@@ -18,7 +18,7 @@ type TreatmentType
 endtype
 
 type Treatment
-	treatmentType as integer
+	treatmentType as TreatmentType
 	space as BoardSpace
 	x as integer
 	y as integer
@@ -57,3 +57,5 @@ function initTreatments()
 // initialise array of treatments for game
 	treatments as Treatment[treatmentCount]
 endfunction treatments
+
+

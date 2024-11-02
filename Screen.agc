@@ -12,16 +12,31 @@ function drawScreen()
 	Print("Player Position: "+Str(game.player.spacex)+","+Str(game.player.spacey)+" - "+getSpaceDescription(game.player.spacex,game.player.spacey))
 	Print("Player Facing: "+Str(game.player.targetx)+","+Str(game.player.targety)+" - "+getSpaceDescription(game.player.targetx,game.player.targety))
 	Print("Debug Message: "+game.debugMsg)
+	Print("Time elapsed: "+ Str(game.timeElapsed))
 	drawBoard()
 
 endfunction
 
 function getSpaceDescription(x, y)
 	desc as string
-	// check if treatment
-	// check if treatmentholder
-	// check if bodypart
 	z as integer
+	
+	// check if treatment here
+	for z = 1 to treatmentCount
+		if game.treatments[z].x = x and game.treatments[z].y=y 
+			desc = desc + " - " + game.treatments[z].treatmentType.title 
+		endif
+	next
+
+	// check if treatmentholder here
+	for z = 1 to treatmentHolderCount
+		if game.treatmentHolders[z].startx = x and game.treatmentHolders[z].starty = y and game.treatmentHolders[z].isEmpty = false
+			desc = desc + " - " + game.treatmentHolders[z].title 
+		endif
+	next
+	
+	
+	// check if bodypart here
 	for z = 1 to bodyPartCount
 		if game.patient.bodyParts[z].startx = x and game.patient.bodyParts[z].starty=y
 			desc = desc + game.patient.bodyParts[z].space.description
@@ -75,17 +90,21 @@ function drawBoard()
 		next
 	next
 
-    // place body parts
+    // show body parts
 	for x = 1 to bodyPartCount
 		dboard[game.patient.bodyParts[x].startx, game.patient.bodyParts[x].starty] = game.patient.bodyParts[x].space.character
 	next
 
-	// place treatmentholders
+	// show treatmentholders
 	for x = 1 to treatmentHolderCount
 		dboard[game.treatmentHolders[x].startx, game.treatmentHolders[x].starty] = game.treatmentHolders[x].space.character
 	next
 
-    // place treatments
+    // show treatments
+    for x = 1 to treatmentCount
+    		dboard[game.treatments[x].x, game.treatments[x].y] = game.treatments[x].space.character
+    	next
+    	
     
     	
 	// place player char

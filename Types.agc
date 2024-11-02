@@ -3,6 +3,7 @@
 
 #constant true  1
 #constant false 0
+#constant nil 0
 
 // level constants
 #constant foBloodPressure = 1

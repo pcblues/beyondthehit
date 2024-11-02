@@ -53,12 +53,17 @@ type TreatmentHolder
 	starty as integer
 	title as string
 	description as string
+	isEmpty as integer
 	holding as Treatment
 	timeLeft as integer
 	replaceTime as integer
-	accepts as TreatmentType[treatmentTypeCount]
-	canGive as integer
-	canReceive as integer
+	holds as TreatmentType[treatmentTypeCount]
+	// do as functions, isholding, right type, etc.
+	// canGive as integer
+	// canReceive as integer
+	
+	// assume only one of this type?
+	totalTreatments as integer
 endtype
 
 /*
@@ -81,6 +86,7 @@ function initTreatmentHolders()
 	thBench.space.character = thcBench
 	thBench.startx = spBenchx
 	thBench.starty = spBenchy
+	thBench.isEmpty = true
 	
 	treatmentHolders[idx]=thBench
 	idx = idx+1
@@ -154,7 +160,13 @@ endtype
 	
 endfunction treatmentHolders
 
-function processTime()
+// generate treatments 
+function generateTreatments()
+	// check if ready to generate
+	// check if more treatments to give
+	// check holder if empty
+	// add new treatment
+	
 	
 
 endfunction
@@ -168,9 +180,4 @@ function give()
 	received as integer = false
 	
 endfunction received
-
-
-function generateTreatment()
-
-endfunction
 

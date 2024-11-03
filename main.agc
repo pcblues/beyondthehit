@@ -18,6 +18,9 @@
 SetErrorMode(1)
 
 
+
+showIntro as integer = true
+
 global game as Game
 initGame()
 initScreen()
@@ -26,6 +29,10 @@ input as Integer
 lastInput as Integer
 
 game.startTime = Timer()
+if showIntro = true 
+	showTheIntro()
+endif
+	
 
 do
 	game.timeElapsed = timer() - game.startTime
@@ -34,3 +41,17 @@ do
 	drawScreen()
 	Sync()
 loop
+
+function showTheIntro()
+	exitNow as Integer = false
+	// based on timer, show the frames
+	do
+		exitNow = true
+		if exitNow = true
+			exit
+	endif
+	
+	Sync()	
+	loop
+	
+endfunction

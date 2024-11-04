@@ -13,7 +13,14 @@
 
 // thc - TreatmentHolder character
 
-#constant thcBench = "="
+#constant thcBench      "="
+#constant thcMicrowave  "m"
+#constant thcSink       "s"
+#constant thcTreatment1 "1"
+#constant thcTreatment2 "2"
+#constant thcTreatment3 "3"
+#constant thcTreatment4 "4"
+
 
 // TreatmentHolder positions
 #constant spSinkx = 2
@@ -22,8 +29,6 @@
 #constant spBenchy = 5
 #constant spMicrowavex = 2
 #constant spMicrowavey = 6
-#constant spChairx = 2
-#constant spChairy =7
 #constant spTreatment1x = 10
 #constant spTreatment1y = 4
 #constant spTreatment2x = 10
@@ -38,7 +43,6 @@
 #constant thtBench       21
 #constant thtMicrowave   23
 #constant thtSink        24
-
 #constant thtTourniquet  35
 #constant thtBandage     36
 #constant thtGauze       37
@@ -66,12 +70,6 @@ type TreatmentHolder
 	totalTreatments as integer
 endtype
 
-/*
-Heart as TreatmentHolder
-	thType = thHeart
-	startx = 1
-endtype
-*/
 
 function initTreatmentHolders()
 	treatmentHolders as TreatmentHolder [treatmentHolderCount]
@@ -81,7 +79,8 @@ function initTreatmentHolders()
 	
 	thBench as TreatmentHolder
 	
-	thBench.space.description = "Bench"
+	thBench.title = "Bench"
+	thBench.description = "Store treatments here"
 	thBench.space.spaceType = stBench
 	thBench.space.character = thcBench
 	thBench.startx = spBenchx
@@ -91,7 +90,99 @@ function initTreatmentHolders()
 	treatmentHolders[idx]=thBench
 	idx = idx+1
 	
+
+	thMicrowave as TreatmentHolder
 	
+	thMicrowave.title = "Microwave"
+	thMicrowave.description = "Disinfect gauze and bandages"
+	thMicrowave.space.spaceType = stMicrowave
+	thMicrowave.space.character = thcMicrowave
+	thMicrowave.startx = spMicrowavex
+	thMicrowave.starty = spMicrowavey
+	thMicrowave.isEmpty = true
+	
+	treatmentHolders[idx]=thMicrowave
+	idx = idx+1
+
+	
+	
+	thSink as TreatmentHolder
+	
+	thSink.title = "Sink"
+	thSink.description = "Clean Gauze and Bandages here"
+	thSink.space.spaceType = stSink
+	thSink.space.character = thcSink
+	thSink.startx = spSinkx
+	thSink.starty = spSinky
+	thSink.isEmpty = true
+	
+	treatmentHolders[idx]=thSink
+	idx = idx+1
+	
+	
+
+	
+	thTreatment1 as TreatmentHolder
+	
+	thTreatment1.title = "Treatment1"
+	thTreatment1.description = "Holder for treatment"
+	thTreatment1.space.spaceType = stTreatment1
+	thTreatment1.space.character = thcTreatment1
+	thTreatment1.startx = spTreatment1x
+	thTreatment1.starty = spTreatment1y
+	thTreatment1.isEmpty = true
+	
+	treatmentHolders[idx]=thTreatment1
+	idx = idx+1
+	
+	
+	
+	thTreatment2 as TreatmentHolder
+	
+	thTreatment2.title = "Treatment2"
+	thTreatment2.description = "Holder for treatment"
+	thTreatment2.space.spaceType = stTreatment2
+	thTreatment2.space.character = thcTreatment2
+	thTreatment2.startx = spTreatment2x
+	thTreatment2.starty = spTreatment2y
+	thTreatment2.isEmpty = true
+	
+	treatmentHolders[idx]=thTreatment2
+	idx = idx+1
+	
+	
+	
+	thTreatment3 as TreatmentHolder
+	
+	thTreatment3.title = "Treatment3"
+	thTreatment3.description = "Holder for treatment"
+	thTreatment3.space.spaceType = stTreatment3
+	thTreatment3.space.character = thcTreatment3
+	thTreatment3.startx = spTreatment3x
+	thTreatment3.starty = spTreatment3y
+	thTreatment3.isEmpty = true
+	
+	treatmentHolders[idx]=thTreatment3
+	idx = idx+1
+	
+	
+	
+	thTreatment4 as TreatmentHolder
+	
+	thTreatment4.title = "Treatment4"
+	thTreatment4.description = "Holder for treatment"
+	thTreatment4.space.spaceType = stTreatment4
+	thTreatment4.space.character = thcTreatment4
+	thTreatment4.startx = spTreatment4x
+	thTreatment4.starty = spTreatment4y
+	thTreatment4.isEmpty = true
+	
+	treatmentHolders[idx]=thTreatment4
+	idx = idx+1
+	
+	
+
+
 /*
 global bpChair as BoardSpace
 bpChair.spacetype = stchair

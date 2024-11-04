@@ -21,6 +21,11 @@ function getSpaceDescription(x, y)
 	desc as string
 	z as integer
 	
+	// check if chair
+	if game.chair.startx=x and game.chair.starty = y 
+		desc = desc + " - " + game.chair.title
+	endif
+	
 	// check if treatment here
 	for z = 1 to treatmentCount
 		if game.treatments[z].x = x and game.treatments[z].y=y 
@@ -39,7 +44,7 @@ function getSpaceDescription(x, y)
 	// check if bodypart here
 	for z = 1 to bodyPartCount
 		if game.patient.bodyParts[z].startx = x and game.patient.bodyParts[z].starty=y
-			desc = desc + game.patient.bodyParts[z].space.description
+			desc = desc + " - " + game.patient.bodyParts[z].space.description
 		endif
 	next
 
@@ -104,7 +109,10 @@ function drawBoard()
     for x = 1 to treatmentCount
     		dboard[game.treatments[x].x, game.treatments[x].y] = game.treatments[x].space.character
     	next
-    	
+
+    	// show chair
+    	dboard[game.chair.startx,game.chair.starty] = game.chair.space.character
+    	    	
     
     	
 	// place player char

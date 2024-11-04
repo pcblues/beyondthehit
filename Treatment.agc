@@ -9,7 +9,7 @@
 #constant ttGauze        23
 #constant ttAntiseptic   24
 #constant ttAntibiotic   25
-#constant ttCPR          26
+#constant ttDefib        26
 
 type TreatmentType
 	ttype as integer
@@ -29,27 +29,32 @@ global bandageType as TreatmentType
 global gauzeType as TreatmentType
 global antisepticType as TreatmentType
 global antibioticType as TreatmentType
+global defibType as TreatmentType
 
 function initTreatmentTypes()
 	tourniquetType.ttype = ttTourniquet
 	tourniquetType.title = "Tourniquet"
-	tourniquetType.description = "Apply to limbs to staunch blood loss."
+	tourniquetType.description = "Apply to limbs to cut blood supply."
 	
 	bandageType.ttype = ttbandage
-	bandageType.title = "bandage"
-	bandageType.description = "Apply to limbs to staunch blood loss."
+	bandageType.title = "Bandage"
+	bandageType.description = "Apply to limbs (not compound fractures) to prevent blood loss."
 
 	gauzeType.ttype = ttgauze
-	gauzeType.title = "gauze"
-	gauzeType.description = "Apply to limbs to staunch blood loss."
+	gauzeType.title = "Gauze and Bandage"
+	gauzeType.description = "Apply to stomach and compound fractures to prevent blood loss."
 
 	antisepticType.ttype = ttantiseptic
-	antisepticType.title = "antiseptic"
-	antisepticType.description = "Apply to limbs to staunch blood loss."
+	antisepticType.title = "Antiseptic"
+	antisepticType.description = "Apply to limbs to staunch infection."
 
 	antibioticType.ttype = ttantibiotic
-	antibioticType.title = "antibiotic"
-	antibioticType.description = "Apply to limbs to staunch blood loss."
+	antibioticType.title = "Antibiotic"
+	antibioticType.description = "Apply to stomach to stop infection of whole body."
+
+	defibType.ttype = ttantibiotic
+	defibType.title = "Defibrillator"
+	defibType.description = "Apply to heart to restart it."
 endfunction
 
 

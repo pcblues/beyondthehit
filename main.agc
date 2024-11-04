@@ -11,6 +11,7 @@
 #include "Screen.agc"
 #include "Treatment.agc"
 #include "TreatmentHolder.agc"
+#include "Chair.agc"
 
 
 

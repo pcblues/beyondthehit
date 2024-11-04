@@ -58,15 +58,19 @@ FILE_5=Screen.agc;-1
 FILE_6=Treatment.agc;-1
 FILE_7=TreatmentHolder.agc;-1
 FILE_8=Types.agc;-1
+FILE_9=Chair.agc;-1
 
 [files]
-FILE_NAME_0=0;Game.agc;0;0
-FILE_NAME_1=0;Patient.agc;75;1
-FILE_NAME_2=0;Player.agc;8;2
-FILE_NAME_3=0;Screen.agc;84;3
-FILE_NAME_4=0;Treatment.agc;11;4
-FILE_NAME_5=1;TreatmentHolder.agc;82;5
-FILE_NAME_6=0;Types.agc;0;6
+FILE_NAME_0=0;Board.agc;67;0
+FILE_NAME_1=0;Game.agc;52;1
+FILE_NAME_2=0;main.agc;13;2
+FILE_NAME_3=0;Patient.agc;75;3
+FILE_NAME_4=0;Player.agc;23;4
+FILE_NAME_5=0;Screen.agc;38;5
+FILE_NAME_6=0;Treatment.agc;6;6
+FILE_NAME_7=1;TreatmentHolder.agc;66;7
+FILE_NAME_8=0;Types.agc;5;8
+FILE_NAME_9=0;Chair.agc;26;9
 
 [watchvariables]
 watch_variable=@Version;

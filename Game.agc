@@ -35,6 +35,7 @@ type Game
 	treatments as Treatment[treatmentCount]
 	treatmentHolders as TreatmentHolder[treatmentHolderCount]
 	bodyParts as BodyPart[bodyPartCount]
+	chair as Chair
 	
 	debugMsg as string
 
@@ -49,6 +50,7 @@ function initGame()
 	game.patient = initPatient()
 	game.treatments = initTreatments()
 	game.treatmentHolders = initTreatmentHolders()
+	game.chair = initChair()
 	generateTreatments()
 	game.board = initBoardSpaces()
 

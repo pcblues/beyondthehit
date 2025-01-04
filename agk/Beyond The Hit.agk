@@ -1,0 +1,8 @@
+
+[files]
+
+[watchvariables]
+watch_variable=@Version;
+watch_variable=boardspace.character;
+watch_variable=boardspace.description;
+

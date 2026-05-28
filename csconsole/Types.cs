@@ -1,6 +1,9 @@
-// File: objects.agc
-// Created: 24-10-21
+// File:  	Types.cs
+// Author: 	Mark Osborne
+namespace btw;
 
+class Types()
+{
 #constant true  1
 #constant false 0
 #constant nil 0
@@ -166,3 +169,4 @@ endtype
 #constant    KEY_S10          221
 #constant    KEY_S11          222
 #constant    KEY_S12          223
+}

@@ -1,7 +1,9 @@
-// File: TreatmentHolder.agc
-// Created: 24-10-27
+// File: 	TreatmentHolder.cs
+// Author: 	Mark Osborne
+namespace btw;
 
-
+class TreatmentHolder()
+{
 /* Treatment Holders 
 	- receive/provide treatments
 	- don't move
@@ -272,3 +274,5 @@ function give()
 	
 endfunction received
 
+	
+}

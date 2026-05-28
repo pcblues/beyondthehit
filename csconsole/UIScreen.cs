@@ -1,8 +1,11 @@
-// File: UIScreen.agc
-// Created: 24-10-21
+// File: UIScreen.cs
+// Author: 	Mark Osborne
+namespace btw;
 
-#include "Game.agc"
-
+class UIScreen()
+{
+    
+}
 
 
 

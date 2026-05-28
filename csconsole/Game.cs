@@ -1,5 +1,11 @@
-// File: game.agc
-// Created: 24-10-21
+// File: 	Game.cs
+// Author: 	Mark Osborne
+namespace btw;
+
+class Game()
+{
+	
+}
 
 #constant noInput   1
 #constant moveUp    2

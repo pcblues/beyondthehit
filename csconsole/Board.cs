@@ -1,6 +1,9 @@
-// File: Board.agc
-// Created: 24-10-21
+// File: Board.cs
+// Author: 	Mark Osborne
+namespace btw;
 
+class Board()
+{
 #constant boardWidth 11
 #constant boardHeight 8
 
@@ -69,6 +72,8 @@ type BoardSpace
 	description as string
 endtype
 
+	
+}
 
 
 

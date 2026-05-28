@@ -1,6 +1,11 @@
-// File: Player.agc
-// Created: 24-10-21
+// File: Player.cs
+// Author: 	Mark Osborne
+namespace btw;
 
+class Player()
+{
+
+}
 // pc - player character
 #constant pcplayerup    = "^"
 #constant pcplayerdown  = "v"

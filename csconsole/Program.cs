@@ -1,4 +1,7 @@
-﻿// See https://aka.ms/new-console-template for more information
+﻿// File:    Program.cs
+// Author: 	Mark Osborne
+namespace btw;
+// See https://aka.ms/new-console-template for more information
 Console.WriteLine("Beyond The Hit");
 Console.WriteLine("--------------");
 Console.WriteLine("In some country town, some kid is crossing the road...");

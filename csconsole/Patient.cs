@@ -1,6 +1,9 @@
-// File: Patient.agc
-// Created: 24-10-21
+// File: Patient.cs
+// Author: 	Mark Osborne
+namespace btw;
 
+class Patient()
+{
 #constant bodyPartCount 6
 
 // body parts - bpt
@@ -132,3 +135,4 @@ function initBodyParts()
 
 
 endfunction bodyParts
+}

@@ -1,37 +1,39 @@
-// File: Chair.agc
-// Created: 24-11-04
+// Chair.cs
+// Author: 	Mark Osborne
+namespace btw;
 
-// cc - Chair character
 
-#constant ccChair = "h"
+namespace btw;
+
+internal class Chair
+{
+
+public static const string ccChair = "h";
 
 // Chair position
-#constant spChairx = 2
-#constant spChairy =7
+public static const string spChairx = 2;
+public static const string  spChairy =7;
 
+public BoardSpace space;
+public int	startx;
+public int starty; 
+public string title; 
+public string description;
+public int isEmpty;
 
+public Chair()
+	{
+	title = "Chair";
+	description = "Sit here to rest";
+	space.spaceType = stChair;
+	space.character = ccChair;
+	startx = spChairx;
+	starty = spChairy;
+	isEmpty = 1;
+		
+	}
 
-type Chair
-	space as BoardSpace
-	startx as integer
-	starty as integer
-	title as string
-	description as string
-	isEmpty as integer
-endtype
-
-
-function initChair()
-	chair as Chair
-	chair.title = "Chair"
-	chair.description = "Sit here to rest"
-	chair.space.spaceType = stChair
-	chair.space.character = ccChair
-	chair.startx = spChairx
-	chair.starty = spChairy
-	chair.isEmpty = true
 	
-endfunction chair
-
+}
 
 

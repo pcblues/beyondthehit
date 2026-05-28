@@ -1,7 +1,9 @@
-// File: Screen.agc
-// Created: 24-10-21
+// File: Screen.cs
+// Author: 	Mark Osborne
+namespace btw;
 
-
+class Screen()
+{
 function drawScreen()
 	
 	if game.uiscreen.isProtoType = true // it knows true = 1
@@ -128,4 +130,5 @@ function drawBoard()
 	next
 
 		
-endfunction
+endfunction	
+}

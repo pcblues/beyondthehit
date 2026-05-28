@@ -1,6 +1,9 @@
-// File: Treatment.agc
-// Created: 24-10-25
+// File: 	Treatment.cs
+// Author: 	Mark Osborne
+namespace btw;
 
+class Treatment()
+{
 #constant treatmentTypeCount 6
 
 // Treatment Type - tt
@@ -63,4 +66,6 @@ function initTreatments()
 	treatments as Treatment[treatmentCount]
 endfunction treatments
 
+	
+}
 

@@ -1,6 +1,7 @@
 ﻿// File:    Program.cs
 // Author: 	Mark Osborne
-namespace btw;
+namespace BTH;
+
 // See https://aka.ms/new-console-template for more information
 Console.WriteLine("Beyond The Hit");
 Console.WriteLine("--------------");

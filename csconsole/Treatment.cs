@@ -1,6 +1,6 @@
 // File: 	Treatment.cs
 // Author: 	Mark Osborne
-namespace btw;
+namespace BTH;
 
 class Treatment()
 {

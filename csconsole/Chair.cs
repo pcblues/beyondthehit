@@ -1,9 +1,8 @@
 // Chair.cs
 // Author: 	Mark Osborne
-namespace btw;
+namespace BTH;
 
 
-namespace btw;
 
 internal class Chair
 {

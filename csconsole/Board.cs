@@ -1,217 +1,224 @@
 // File: Board.cs
 // Author: 	Mark Osborne
-namespace btw;
-
-class Board()
-{
-#constant boardWidth 11
-#constant boardHeight 8
-
-
-// spacetype - st
-#constant stplayer = 1
-#constant starmLeft =2
-#constant starmRight =3
-#constant stlegLeft =4
-#constant stlegRight =5
-#constant ststomach =6
-#constant stheart = 7
-#constant sttreatment1 =8
-#constant sttreatment2 =9
-#constant sttreatment3 =10
-#constant sttreatment4 =11
-#constant stbench =12
-#constant stchair =13
-#constant stmicrowave =14
-#constant stsink =15
-#constant stblock =16
-#constant stempty =17
-
-// piecetype - pt
-#constant ptTourniquet 1
-#constant ptBandage 2
-#constant ptGauze 3
-#constant ptAntiseptic 4
-#constant ptAntibiotics 5
-
-// piece and space characters tc - text character
-#constant tclegright    = "\"
-#constant tclegleft     = "/"
-#constant tcstomach     = "o"
-#constant tcarmright    = "-"
-#constant tcarmleft     = "-"
-#constant tcheart       = "&"
-//#constant tcchair       = "h"
-//#constant tcmicrowave   = "m"
-//#constant tcsink        = "s"
-//#constant tcbench   = "="
-#constant tcfloor       = " "
-#constant tcblocked     = "."
-//#constant tctreatment1  = "1"
-//#constant tctreatment2  = "2"
-//#constant tctreatment3  = "3"
-//#constant tctreatment4  = "4"
-#constant tcblank       = " "
-#constant tchead        = "@"
-
-#constant tcbandage = "B"
-#constant tcgauze = "G"
-#constant tctorniquet = "T"
-#constant tcantibiotics = "A"
-#constant tcantiseptic = "S"
-
-type Board
-	bspaces as BoardSpace [boardWidth,boardHeight] // x,y 1-based arrays
-
-endtype
+namespace BTH;
 
 // Board Space
-type BoardSpace
-	spaceType as Integer
-	character as string
-	description as string
-endtype
-
+class BoardSpace
+{
+	internal int spaceType;
+	internal string character;
+	internal string description;
+}
 	
+
+class Board
+{
+const int boardWidth=11;
+const int boardHeight=8;
+
+// spacetype - st
+const int stplayer = 1;
+const int starmLeft =2;
+const int starmRight =3;
+const int stlegLeft =4;
+const int stlegRight =5;
+const int ststomach =6;
+const int stheart = 7;
+const int sttreatment1 =8;
+const int sttreatment2 =9;
+const int sttreatment3 =10;
+const int sttreatment4 =11;
+const int stbench =12;
+const int stchair =13;
+const int stmicrowave =14;
+const int stsink =15;
+const int stblock =16;
+const int stempty =17;
+
+// piecetype - pt
+const int ptTourniquet = 1;
+const int ptBandage = 2;
+const int ptGauze = 3;
+const int ptAntiseptic = 4;
+const int ptAntibiotics = 5;
+
+// piece and space characters tc - text character
+const string tclegright    = "\\";
+const string tclegleft     = "/";
+const string tcstomach     = "o";
+const string tcarmright    = "-";
+const string tcarmleft     = "-";
+const string tcheart       = "&";
+//const string tcchair       = "h";
+//const string tcmicrowave   = "m";
+//const string tcsink        = "s";
+//const string tcbench   = "=";
+const string tcfloor       = " ";
+const string tcblocked     = ".";
+//const string tctreatment1  = "1";
+//const string tctreatment2  = "2";
+//const string tctreatment3  = "3";
+//const string tctreatment4  = "4";
+const string tcblank       = " ";
+const string tchead        = "@";
+
+const string tcbandage = "B";
+const string tcgauze = "G";
+const string tctorniquet = "T";
+const string tcantibiotics = "A";
+const string tcantiseptic = "S";
+
+
+BoardSpace[,] bspaces= new BoardSpace[boardWidth, boardHeight]; // x, y
+
+
+
+// static board items
+BoardSpace bsBlock = new BoardSpace {
+	spaceType = stblock;
+	character = tcblocked;
+	description = "Block";
+};
+
+BoardSpace bsEmpty = new BoardSpace {
+	spaceType = stempty;
+	character = tcblank;
+	description = "Blank";
+};
+
+BoardSpace bsHead = new BoardSpace {
+	spaceType = stempty;
+	character = tchead;
+	description = "Head";
+};
+
+
+Board() {
+
+	bspaces [1,1] = bsEmpty;
+	bspaces [2,1] = bsEmpty;
+	bspaces [3,1] = bsEmpty;
+	bspaces [4,1] = bsEmpty;
+	bspaces [5,1] = bsEmpty;
+	bspaces [6,1] = bsEmpty;
+	bspaces [7,1] = bsEmpty;
+	bspaces [8,1] = bsEmpty;
+	bspaces [9,1] = bsEmpty;
+	bspaces [10,1]= bsEmpty;
+	bspaces [11,1]= bsEmpty;
+	
+	bspaces [1,1] = bsEmpty;
+	bspaces [2,2] = bsEmpty;
+	bspaces [3,2] = bsEmpty;
+	bspaces [4,2] = bsEmpty;
+	bspaces [5,2] = bsEmpty;
+	bspaces [6,2] = bsEmpty;
+	bspaces [7,2] = bsEmpty;
+	bspaces [8,2] = bsEmpty;
+	bspaces [9,2] = bsEmpty;
+	bspaces [10,2]= bsEmpty;
+	bspaces [11,2]= bsEmpty;
+
+	bspaces [1,3] = bsBlock;
+	bspaces [2,3] = bsBlock;
+	bspaces [3,3] = bsBlock;
+	bspaces [4,3] = bsBlock;
+	bspaces [5,3] = bsBlock;
+	bspaces [6,3] = bsHead;
+	bspaces [7,3] = bsBlock;
+	bspaces [8,3] = bsBlock;
+	bspaces [9,3] = bsBlock;
+	bspaces [10,3]= bsBlock;
+	bspaces [11,3]= bsBlock;
+
+	bspaces [1,4] = bsBlock;
+	bspaces [2,4] = bsBlock;
+	bspaces [3,4] = bsEmpty;
+	bspaces [4,4] = bsEmpty; 
+	bspaces [5,4] = bsBlock;
+	bspaces [6,4] = bsBlock;
+	bspaces [7,4] = bsBlock;
+	bspaces [8,4] = bsEmpty;
+	bspaces [9,4] = bsEmpty;
+	bspaces [10,4]= bsBlock;
+	bspaces [11,4]= bsBlock;
+
+	bspaces [1,5] = bsBlock;
+	bspaces [2,5] = bsBlock;
+	bspaces [3,5] = bsEmpty;
+	bspaces [4,5] = bsEmpty;
+	bspaces [5,5] = bsBlock;
+	bspaces [6,5] = bsBlock;
+	bspaces [7,5] = bsBlock;
+	bspaces [8,5] = bsEmpty;
+	bspaces [9,5] = bsEmpty;
+	bspaces [10,5]= bsBlock;
+	bspaces [11,5]= bsBlock;
+
+	bspaces [1,6] = bsBlock;
+	bspaces [2,6] = bsBlock;
+	bspaces [3,6] = bsEmpty;
+	bspaces [4,6] = bsEmpty;
+	bspaces [5,6] = bsBlock;
+	bspaces [6,6] = bsBlock;
+	bspaces [7,6] = bsBlock;
+	bspaces [8,6] = bsEmpty;
+	bspaces [9,6] = bsEmpty;
+	bspaces [10,6]= bsBlock;
+	bspaces [11,6]= bsBlock;
+
+	bspaces [1,7] = bsBlock;
+	bspaces [2,7] = bsEmpty;
+	bspaces [3,7] = bsEmpty;
+	bspaces [4,7] = bsEmpty;
+	bspaces [5,7] = bsEmpty;
+	bspaces [6,7] = bsEmpty;
+	bspaces [7,7] = bsEmpty;
+	bspaces [8,7] = bsEmpty;
+	bspaces [9,7] = bsEmpty;
+	bspaces [10,7] =bsBlock;
+	bspaces [11,7]= bsBlock;
+
+	bspaces [1,8] = bsBlock;
+	bspaces [2,8] = bsBlock;
+	bspaces [3,8] = bsBlock;
+	bspaces [4,8] = bsBlock;
+	bspaces [5,8] = bsBlock;
+	bspaces [6,8] = bsBlock;
+	bspaces [7,8] = bsBlock;
+	bspaces [8,8] = bsBlock;
+	bspaces [9,8] = bsBlock;
+	bspaces [10,8]= bsBlock;
+	bspaces [11,8]= bsBlock;
+
+}
+void processAction() {
+
 }
 
 
-
-
-
-
-
-
-function initBoardSpaces()
-	board as Board
-	// static board items
-	bsBlock as Boardspace
-	bsBlock.spaceType = stblock
-	bsBlock.character = tcblocked
-	bsBlock.description = "Block"
+// update values, etc.
+void processGame() {
+	// will update game.player from copy of board
+	if ((game.player.spacex == spChairx) && (game.player.spacey==spChairy) {
+		game.player.isSitting = true;
 	
-	bsEmpty as Boardspace
-	bsEmpty.spaceType = stempty
-	bsEmpty.character = tcblank
-	bsEmpty.description = "Blank"
+	}
+}
 
-	bsHead as Boardspace
-	bsHead.spaceType = stempty
-	bsHead.character = tchead
-	bsHead.description = "Head"
-
-	board.bspaces [1,1] = bsEmpty
-	board.bspaces [2,1] = bsEmpty
-	board.bspaces [3,1] = bsEmpty
-	board.bspaces [4,1] = bsEmpty
-	board.bspaces [5,1] = bsEmpty
-	board.bspaces [6,1] = bsEmpty
-	board.bspaces [7,1] = bsEmpty
-	board.bspaces [8,1] = bsEmpty
-	board.bspaces [9,1] = bsEmpty
-	board.bspaces [10,1]= bsEmpty
-	board.bspaces [11,1]= bsEmpty
-	
-	board.bspaces [1,1] = bsEmpty
-	board.bspaces [2,2] = bsEmpty
-	board.bspaces [3,2] = bsEmpty
-	board.bspaces [4,2] = bsEmpty
-	board.bspaces [5,2] = bsEmpty
-	board.bspaces [6,2] = bsEmpty
-	board.bspaces [7,2] = bsEmpty
-	board.bspaces [8,2] = bsEmpty
-	board.bspaces [9,2] = bsEmpty
-	board.bspaces [10,2]= bsEmpty
-	board.bspaces [11,2]= bsEmpty
-
-	board.bspaces [1,3] = bsBlock
-	board.bspaces [2,3] = bsBlock
-	board.bspaces [3,3] = bsBlock
-	board.bspaces [4,3] = bsBlock
-	board.bspaces [5,3] = bsBlock
-	board.bspaces [6,3] = bsHead
-	board.bspaces [7,3] = bsBlock
-	board.bspaces [8,3] = bsBlock
-	board.bspaces [9,3] = bsBlock
-	board.bspaces [10,3]= bsBlock
-	board.bspaces [11,3]= bsBlock
-
-	board.bspaces [1,4] = bsBlock
-	board.bspaces [2,4] = bsBlock
-	board.bspaces [3,4] = bsEmpty
-	board.bspaces [4,4] = bsEmpty  
-	board.bspaces [5,4] = bsBlock
-	board.bspaces [6,4] = bsBlock
-	board.bspaces [7,4] = bsBlock
-	board.bspaces [8,4] = bsEmpty
-	board.bspaces [9,4] = bsEmpty
-	board.bspaces [10,4]= bsBlock
-	board.bspaces [11,4]= bsBlock
-
-	board.bspaces [1,5] = bsBlock
-	board.bspaces [2,5] = bsBlock
-	board.bspaces [3,5] = bsEmpty
-	board.bspaces [4,5] = bsEmpty
-	board.bspaces [5,5] = bsBlock 
-	board.bspaces [6,5] = bsBlock
-	board.bspaces [7,5] = bsBlock
-	board.bspaces [8,5] = bsEmpty
-	board.bspaces [9,5] = bsEmpty
-	board.bspaces [10,5]= bsBlock
-	board.bspaces [11,5]= bsBlock
-
-	board.bspaces [1,6] = bsBlock 
-	board.bspaces [2,6] = bsBlock
-	board.bspaces [3,6] = bsEmpty
-	board.bspaces [4,6] = bsEmpty
-	board.bspaces [5,6] = bsBlock
-	board.bspaces [6,6] = bsBlock
-	board.bspaces [7,6] = bsBlock
-	board.bspaces [8,6] = bsEmpty
-	board.bspaces [9,6] = bsEmpty
-	board.bspaces [10,6]= bsBlock
-	board.bspaces [11,6]= bsBlock
-
-	board.bspaces [1,7] = bsBlock
-	board.bspaces [2,7] = bsEmpty
-	board.bspaces [3,7] = bsEmpty
-	board.bspaces [4,7] = bsEmpty
-	board.bspaces [5,7] = bsEmpty
-	board.bspaces [6,7] = bsEmpty
-	board.bspaces [7,7] = bsEmpty
-	board.bspaces [8,7] = bsEmpty
-	board.bspaces [9,7] = bsEmpty
-	board.bspaces [10,7] =bsBlock
-	board.bspaces [11,7]= bsBlock
-
-	board.bspaces [1,8] = bsBlock
-	board.bspaces [2,8] = bsBlock
-	board.bspaces [3,8] = bsBlock
-	board.bspaces [4,8] = bsBlock
-	board.bspaces [5,8] = bsBlock
-	board.bspaces [6,8] = bsBlock
-	board.bspaces [7,8] = bsBlock
-	board.bspaces [8,8] = bsBlock
-	board.bspaces [9,8] = bsBlock
-	board.bspaces [10,8]= bsBlock
-	board.bspaces [11,8]= bsBlock
-
-
-endfunction board
-
-
-function processBoard()
-	processPlayer()
-	processGame()
-endfunction
-
+void processBoard(){
+	processPlayer();
+	processGame();
+}
 // move or process action
-function processPlayer()
-	if game.input <> noInput
-		if game.input = doAction
-			// base action on contents of facing square and currently holding
-			processAction()
+void processPlayer(){
+	if (game.input != noInput) {
+		// base action on contents of facing square and currently holding
+		if (game.input = doAction) {
+			processAction();
+		}
 		else
+		{
 			// get possible move
 			mightmove as integer = false
 			possiblex as integer = 0
@@ -249,22 +256,12 @@ function processPlayer()
 			// change facing anyway				
 			game.player.targetx = game.player.spacex+possiblex
 			game.player.targety = game.player.spacey+possibley
-		endif
 
-		
-	endif 
-	
-endfunction
+		}
 
-function processAction()
+	}
 
-endfunction
+}
 
-// update values, etc.
-function processGame()
-	// will update game.player from copy of board
-	if game.player.spacex = spChairx and game.player.spacey=spChairy
-		game.player.isSitting = true
-	endif
-endfunction
+
 

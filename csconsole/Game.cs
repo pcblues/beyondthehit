@@ -1,74 +1,78 @@
 // File: 	Game.cs
 // Author: 	Mark Osborne
-namespace btw;
+using System.Reflection.Metadata;
+
+namespace BTH;
+
+
+// use struct or record?
+class UIScreen()
+{
+	int isProtoType;
+}
+
 
 class Game()
 {
+	const int noInput   =1;
+	const int moveUp    =2;
+	const int moveDown  =3;
+	const int moveLeft  =4;
+	const int moveRight =5;
+	const int doAction  =6;
+
+	const int level1 =1;
+	const int level2 =2;
+
+	float startTime;
+	int timeElapsed; 
+
+	int showHints;
+	UIScreen uiscreen;
+
+	Board board;
+	int currentlevel;
 	
+	int input;
+	int lastInput;
+
+
+	Player player;
+	Patient patient;
+	Treatment[] treatments = new Treatment[treatmentCount];
+	TreatmentHolder[] treatmentHolders = new TreatmentHolder [treatmentHolderCount];
+	BodyPart[] bodyParts = new  BodyPart[bodyPartCount];
+	Chair chair;
+	
+	string debugMsg ;
+
+void  initGame(){
+	currentlevel = level1;
+	// maybe have a save structure to remember details like this
+	showHints = true;
+	uiscreen.isProtoType=true;
+	player = initPlayer();
+	patient = initPatient();
+	treatments = initTreatments();
+	treatmentHolders = initTreatmentHolders();
+	chair = initChair();
+	generateTreatments();
+	board = initBoardSpaces();
+	initPatientHealth();
+
 }
 
-#constant noInput   1
-#constant moveUp    2
-#constant moveDown  3
-#constant moveLeft  4
-#constant moveRight 5
-#constant doAction  6
-
-#constant level1 1
-#constant level2 2
 
 
 
-type UIScreen
-	isProtoType as integer
-endtype
-
-type Game
-	startTime as float
-	timeElapsed as integer
-
-	showHints as Integer
-	uiscreen as UIScreen
-	board as Board
-	currentlevel as integer
-	
-	input as Integer
-	lastInput as Integer
 
 
-	player as Player
-	patient as Patient
-	treatments as Treatment[treatmentCount]
-	treatmentHolders as TreatmentHolder[treatmentHolderCount]
-	bodyParts as BodyPart[bodyPartCount]
-	chair as Chair
-	
-	debugMsg as string
-
-endtype
-
-function initGame()
-	game.currentlevel = level1
-	// maybe have a save structure to remember details like this
-	game.showHints = true
-	game.uiscreen.isProtoType=true
-	game.player = initPlayer()
-	game.patient = initPatient()
-	game.treatments = initTreatments()
-	game.treatmentHolders = initTreatmentHolders()
-	game.chair = initChair()
-	generateTreatments()
-	game.board = initBoardSpaces()
-
-	initPatientHealth()
-
-endfunction
-
-
-function getInput()
+void getInput() {
 	// allow UI input for mobile devices later
-	thisInput as Integer = noInput
-	if GetKeyboardExists() = 1
+
+	int thisInput = noInput;
+
+	if (GetKeyboardExists() == 1)
 		if GetRawKeyPressed(KEY_A) or GetRawKeyPressed(KEY_LEFT)
 			if game.lastInput <> moveLeft then thisInput = moveLeft
 		elseif GetRawKeyPressed(KEY_D) or GetRawKeyPressed(KEY_RIGHT)
@@ -83,10 +87,17 @@ function getInput()
 		
 			
 	endif 
-	
-endfunction thisInput
+}
 
 // set initial health of patient and body parts
-function 	initPatientHealth()
+void 	initPatientHealth(){
 
-endfunction
+}
+
+
+
+}
+
+
+
+

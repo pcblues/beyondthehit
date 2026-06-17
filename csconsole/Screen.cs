@@ -1,6 +1,6 @@
 // File: Screen.cs
 // Author: 	Mark Osborne
-namespace btw;
+namespace BTH;
 
 class Screen()
 {

@@ -5,44 +5,38 @@ using System.Reflection.Metadata;
 namespace BTH;
 
 
-// use struct or record?
-class UIScreen()
-{
-	int isProtoType;
-}
-
-
 class Game()
 {
-	const int noInput   =1;
-	const int moveUp    =2;
-	const int moveDown  =3;
-	const int moveLeft  =4;
-	const int moveRight =5;
-	const int doAction  =6;
+	const int noInput   = 1;
+	const int moveUp    = 2;
+	const int moveDown  = 3;
+	const int moveLeft  = 4;
+	const int moveRight = 5;
+	const int doAction  = 6;
 
-	const int level1 =1;
-	const int level2 =2;
+	const int level1 = 1;
+	const int level2 = 2;
 
 	float startTime;
 	int timeElapsed; 
 
 	int showHints;
-	UIScreen uiscreen;
+	UIScreen uiscreen= new UIScreen();
 
-	Board board;
+	Board board = new Board();
+
 	int currentlevel;
 	
 	int input;
 	int lastInput;
 
 
-	Player player;
-	Patient patient;
+	Player player = new Player();
+	Patient patient = new Patient();
 	Treatment[] treatments = new Treatment[treatmentCount];
 	TreatmentHolder[] treatmentHolders = new TreatmentHolder [treatmentHolderCount];
 	BodyPart[] bodyParts = new  BodyPart[bodyPartCount];
-	Chair chair;
+	Chair chair = new Chair();
 	
 	string debugMsg ;
 

@@ -13,64 +13,65 @@ class BoardSpace
 
 class Board
 {
-const int boardWidth=11;
-const int boardHeight=8;
+	const int boardWidth=11;
+	const int boardHeight=8;
 
-// spacetype - st
-const int stplayer = 1;
-const int starmLeft =2;
-const int starmRight =3;
-const int stlegLeft =4;
-const int stlegRight =5;
-const int ststomach =6;
-const int stheart = 7;
-const int sttreatment1 =8;
-const int sttreatment2 =9;
-const int sttreatment3 =10;
-const int sttreatment4 =11;
-const int stbench =12;
-const int stchair =13;
-const int stmicrowave =14;
-const int stsink =15;
-const int stblock =16;
-const int stempty =17;
+	// spacetype - st
+	const int stplayer = 1;
+	const int starmLeft =2;
+	const int starmRight =3;
+	const int stlegLeft =4;
+	const int stlegRight =5;
+	const int ststomach =6;
+	const int stheart = 7;
+	const int sttreatment1 =8;
+	const int sttreatment2 =9;
+	const int sttreatment3 =10;
+	const int sttreatment4 =11;
+	const int stbench =12;
+	const int stchair =13;
+	const int stmicrowave =14;
+	const int stsink =15;
+	const int stblock =16;
+	const int stempty =17;
 
-// piecetype - pt
-const int ptTourniquet = 1;
-const int ptBandage = 2;
-const int ptGauze = 3;
-const int ptAntiseptic = 4;
-const int ptAntibiotics = 5;
+	// piecetype - pt
+	const int ptTourniquet = 1;
+	const int ptBandage = 2;
+	const int ptGauze = 3;
+	const int ptAntiseptic = 4;
+	const int ptAntibiotics = 5;
 
-// piece and space characters tc - text character
-const string tclegright    = "\\";
-const string tclegleft     = "/";
-const string tcstomach     = "o";
-const string tcarmright    = "-";
-const string tcarmleft     = "-";
-const string tcheart       = "&";
-//const string tcchair       = "h";
-//const string tcmicrowave   = "m";
-//const string tcsink        = "s";
-//const string tcbench   = "=";
-const string tcfloor       = " ";
-const string tcblocked     = ".";
-//const string tctreatment1  = "1";
-//const string tctreatment2  = "2";
-//const string tctreatment3  = "3";
-//const string tctreatment4  = "4";
-const string tcblank       = " ";
-const string tchead        = "@";
+	// piece and space characters tc - text character
+	const string tclegright    = "\\";
+	const string tclegleft     = "/";
+	const string tcstomach     = "o";
+	const string tcarmright    = "-";
+	const string tcarmleft     = "-";
+	const string tcheart       = "&";
+	//const string tcchair       = "h";
+	//const string tcmicrowave   = "m";
+	//const string tcsink        = "s";
+	//const string tcbench   = "=";
+	const string tcfloor       = " ";
+	const string tcblocked     = ".";
+	//const string tctreatment1  = "1";
+	//const string tctreatment2  = "2";
+	//const string tctreatment3  = "3";
+	//const string tctreatment4  = "4";
+	const string tcblank       = " ";
+	const string tchead        = "@";
 
-const string tcbandage = "B";
-const string tcgauze = "G";
-const string tctorniquet = "T";
-const string tcantibiotics = "A";
-const string tcantiseptic = "S";
+	const string tcbandage = "B";
+	const string tcgauze = "G";
+	const string tctorniquet = "T";
+	const string tcantibiotics = "A";
+	const string tcantiseptic = "S";
 
 
-BoardSpace[,] bspaces= new BoardSpace[boardWidth, boardHeight]; // x, y
+	BoardSpace[,] bspaces= new BoardSpace[boardWidth, boardHeight]; // x, y
 
+};
 
 
 // static board items
@@ -93,7 +94,7 @@ BoardSpace bsHead = new BoardSpace {
 };
 
 
-Board() {
+Board board = new Board{
 
 	bspaces [1,1] = bsEmpty;
 	bspaces [2,1] = bsEmpty;

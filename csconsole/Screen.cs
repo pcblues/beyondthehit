@@ -4,24 +4,30 @@ namespace BTH;
 
 class Screen()
 {
-function drawScreen()
+
+
+void drawScreen()
+{
 	
-	if game.uiscreen.isProtoType = true // it knows true = 1
-		Print("Prototype UI")
-	endif
-	Print( "FPS: "+Str(ScreenFPS()) )
-	Print( "Update Time: "+Str(GetUpdateTime()))
-	Print("Player Position: "+Str(game.player.spacex)+","+Str(game.player.spacey)+" - "+getSpaceDescription(game.player.spacex,game.player.spacey))
-	Print("Player Facing: "+Str(game.player.targetx)+","+Str(game.player.targety)+" - "+getSpaceDescription(game.player.targetx,game.player.targety))
-	Print("Debug Message: "+game.debugMsg)
-	Print("Time elapsed: "+ Str(game.timeElapsed))
-	drawBoard()
+	if (game.uiscreen.isProtoType = true) { // it knows true = 1
+		Console.WriteLine("Prototype UI");
+	}
 
-endfunction
+	
+	//Console.WriteLine( "FPS: "+Str(ScreenFPS()) )
+	//Console.WriteLine( "Update Time: "+Str(GetUpdateTime()))
+	Console.WriteLine("Player Position: "+Str(game.player.spacex)+","+Str(game.player.spacey)+" - "+getSpaceDescription(game.player.spacex,game.player.spacey))
+	Console.WriteLine("Player Facing: "+Str(game.player.targetx)+","+Str(game.player.targety)+" - "+getSpaceDescription(game.player.targetx,game.player.targety))
+	Console.WriteLine("Debug Message: "+game.debugMsg)
+	Console.WriteLine("Time elapsed: "+ Str(game.timeElapsed))
+	drawBoard();
 
-function getSpaceDescription(x, y)
-	desc as string
-	z as integer
+}
+
+void getSpaceDescription(int x, int y)
+{
+	string desc;
+	int z;
 	
 	// check if chair
 	if game.chair.startx=x and game.chair.starty = y 
@@ -52,12 +58,11 @@ function getSpaceDescription(x, y)
 
 	// check board space
 	desc = desc + " ("+game.board.bspaces[x,y].description+")"
+}
 
-
-
-endfunction desc
 
 function initScreen()
+{
 	// set window properties
 	SetWindowTitle( "Beyond The Hit" )
 	SetWindowSize( 1024, 768, 0 )
@@ -69,10 +74,11 @@ function initScreen()
 	SetSyncRate( 30, 0 ) // 30fps instead of 60 to save battery
 	SetScissor( 0,0,0,0 ) // use the maximum available screen space, no black borders
 	UseNewDefaultFonts( 0 )
-endfunction
+}
 
 function drawBoard()
-	line as String
+{
+	line as String;
 	
 	dboard as string [boardwidth, boardheight]
 	
@@ -126,9 +132,10 @@ function drawBoard()
 		for x = 1 to boardWidth
 			line=line+dboard[x,y]
 		next
-		Print(line)
+		Console.WriteLine(line)
 	next
 
 		
-endfunction	
 }
+
+

@@ -1,26 +1,33 @@
 // Chair.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
+internal static class ChairConstants
+{
+	internal const string ccChair = "h";
+
+	// Chair position
+	internal const int spChairx = 2;
+	internal const int  spChairy =7;
+
+	
+}
 
 
 internal class Chair
 {
+	public BoardSpace space;
+	public int	startx;
+	public int starty; 
+	public string title; 
+	public string description;
+	public int isEmpty;
 
-public static const string ccChair = "h";
+}
 
-// Chair position
-public static const string spChairx = 2;
-public static const string  spChairy =7;
 
-public BoardSpace space;
-public int	startx;
-public int starty; 
-public string title; 
-public string description;
-public int isEmpty;
 
-public Chair()
+internal static chair = new Chair()
 	{
 	title = "Chair";
 	description = "Sit here to rest";

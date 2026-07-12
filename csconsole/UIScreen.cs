@@ -1,6 +1,6 @@
 // File: UIScreen.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
 
 // use struct or record?

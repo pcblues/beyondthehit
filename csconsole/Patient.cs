@@ -1,6 +1,6 @@
 // File: Patient.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
 class Patient()
 {

@@ -1,6 +1,6 @@
 // File: Player.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
 class Player()
 {

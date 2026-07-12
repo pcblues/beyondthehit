@@ -1,6 +1,6 @@
 // File: 	TreatmentHolder.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
 class TreatmentHolder()
 {

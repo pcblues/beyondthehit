@@ -1,6 +1,6 @@
 // File:  	Types.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
 class Types()
 {

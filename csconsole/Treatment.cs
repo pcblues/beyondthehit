@@ -1,6 +1,6 @@
 // File: 	Treatment.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
 class Treatment()
 {

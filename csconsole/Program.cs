@@ -1,6 +1,6 @@
 ﻿// File:    Program.cs
 // Author: 	Mark Osborne
-namespace BTH;
+namespace beyondthehit;
 
 
 internal class Program 

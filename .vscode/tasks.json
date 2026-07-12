@@ -7,7 +7,7 @@
             "type": "process",
             "args": [
                 "build",
-                "${workspaceFolder}/csconsole/bth.csproj",
+                "${workspaceFolder}/csconsole/csconsole.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
@@ -19,7 +19,7 @@
             "type": "process",
             "args": [
                 "publish",
-                "${workspaceFolder}/csconsole/bth.csproj",
+                "${workspaceFolder}/csconsole/csconsole.csproj",
                 "/property:GenerateFullPaths=true",
                 "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
@@ -33,7 +33,7 @@
                 "watch",
                 "run",
                 "--project",
-                "${workspaceFolder}/csconsole/bth.csproj"
+                "${workspaceFolder}/csconsole/csconsole.csproj"
             ],
             "problemMatcher": "$msCompile"
         }

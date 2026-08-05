@@ -4,12 +4,6 @@ namespace beyondthehit;
 
 internal class Player
 {
-	// pc - player character
-	internal string pcplayerup    = "^";
-	internal string pcplayerdown  = "v";
-	internal string pcplayerleft  = "<";
-	internal string pcplayerright = ">";
-
 	internal int spacex;
 	internal int spacey;
 	internal int targetx;
@@ -18,7 +12,7 @@ internal class Player
 	internal int exhaustion;
 	internal bool isSitting;
 
-	Player() {
+	internal Player() {
 		// begin sitting on chair facing right
 		spacex = ChairConstants.spChairx;
 		spacey = ChairConstants.spChairy;

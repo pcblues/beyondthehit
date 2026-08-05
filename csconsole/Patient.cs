@@ -45,20 +45,22 @@ class Patient
 	int antibioticTimer;
 	bool hasCPR;
 	int heartAttackProbability;
-	BodyPart[] bodyParts;
+	internal BodyPart[] bodyParts;
 
-	Patient(){
+	internal Patient(){
 		bodyParts = new BodyPart [PatientConstants.bodyPartCount] ;
 		
 
 	}
 }
 
-class BodyPart
+internal class BodyPart
 {
-	BoardSpace space;
-	int startx;
-	int starty;
+	internal BoardSpace space;
+	
+	int bodyParttype;
+	internal int startx;
+	internal int starty;
 	int health;
 	bool isAlive;
 	bool isBleeding;
@@ -73,71 +75,77 @@ class BodyPart
 	// define the treatments that a body part accepts
 	Treatment[] accepts;
 
-	BodyPart(){
-		accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+	BodyPart(int bpType){
+
+		if (bpType == PatientConstants.bptStomach) {
+			bodyParttype = bpType;
+			space.character = BoardConstants.tcstomach;
+			space.description = "Stomach";
+			space.spaceType = BoardConstants.ststomach;
+			startx = PatientConstants.spStomachx;
+			starty = PatientConstants.spStomachy;
+
+			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+			// add treatments body part accepts
+
+		} else 	if (bpType == PatientConstants.bptHeart) {
+			bodyParttype = bpType;
+			space.character = BoardConstants.tcheart;
+			space.description = "Heart";
+			space.spaceType = BoardConstants.stheart;
+			startx = PatientConstants.spHeartx;
+			starty = PatientConstants.spHearty;
+
+			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+			// add treatments body part accepts
+
+		} else 	if (bpType == PatientConstants.bptArmLeft) {
+			bodyParttype = bpType;
+			space.character = BoardConstants.tcarmleft;
+			space.description = "ArmLeft";
+			space.spaceType = BoardConstants.starmLeft;
+			startx = PatientConstants.spArmLeftx;
+			starty = PatientConstants.spArmLefty;
+
+			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+			// add treatments body part accepts
+
+		} else 	if (bpType == PatientConstants.bptArmRight) {
+			bodyParttype = bpType;
+			space.character = BoardConstants.tcarmright;
+			space.description = "ArmRight";
+			space.spaceType = BoardConstants.starmRight;
+
+			startx = PatientConstants.spArmRightx;
+			starty = PatientConstants.spArmRighty;
+
+			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+			// add treatments body part accepts
+
+		} else 	if (bpType == PatientConstants.bptLegLeft) {
+			bodyParttype = bpType;
+			space.character = BoardConstants.tclegleft;
+			space.description = "LegLeft";
+			space.spaceType = BoardConstants.stlegLeft;
+			startx = PatientConstants.spLegLeftx;
+			starty = PatientConstants.spLegLefty;
+
+			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+			// add treatments body part accepts
+
+		} else 	if (bpType == PatientConstants.bptLegRight) {
+			bodyParttype = bpType;
+			space.character = BoardConstants.tclegright;
+			space.description = "StomLegRightach";
+			space.spaceType = BoardConstants.stlegRight;
+			startx = PatientConstants.spLegRightx;
+			starty = PatientConstants.spLegRighty;
+
+			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+			// add treatments body part accepts
+		}
+		
 	}
 }
 
 
-void initBodyParts()
-{
-	BodyPart[bodyPartCount] bodyParts= new BodyPart();
-	int idx =1;
-	
-	BodyPart bpStomach = new BodyPart();
-	bpStomach.space.character = tcStomach;
-	bpStomach.space.description = "Stomach";
-	bpStomach.space.spaceType = stStomach;
-	bpStomach.startx = spStomachx;
-	bpStomach.starty = spStomachy;
-	bodyParts[idx]=bpStomach;
-	idx = idx+1;
-
-
-	BodyPart bpHeart= new BodyPart();
-	bpHeart.space.character = tcheart;
-	bpHeart.space.description = "Heart";
-	bpHeart.space.spaceType = stheart;
-	bpHeart.startx = spHeartx;
-	bpHeart.starty = spHearty;
-	bodyParts[idx]=bpHeart;
-	idx = idx+1;
-
-	BodyPart bpArmLeft= new BodyPart();
-	bpArmLeft.space.character = tcArmLeft;
-	bpArmLeft.space.description = "ArmLeft";
-	bpArmLeft.space.spaceType = stArmLeft;
-	bpArmLeft.startx = spArmLeftx;
-	bpArmLeft.starty = spArmLefty;
-	bodyParts[idx]=bpArmLeft;
-	idx = idx+1;
-
-	BodyPart bpArmRight= new BodyPart();
-	bpArmRight.space.character = tcArmRight;
-	bpArmRight.space.description = "ArmRight"
-	bpArmRight.space.spaceType = stArmRight;
-	bpArmRight.startx = spArmRightx;
-	bpArmRight.starty = spArmRighty;
-	bodyParts[idx]=bpArmRight;
-	idx = idx+1;
-
-	BodyPart bpLegLeft= new BodyPart();
-	bpLegLeft.space.character = tcLegLeft;
-	bpLegLeft.space.description = "LegLeft";
-	bpLegLeft.space.spaceType = stLegLeft;
-	bpLegLeft.startx = spLegLeftx;
-	bpLegLeft.starty = spLegLefty;
-	bodyParts[idx]=bpLegLeft;
-	idx = idx+1;
-
-	BodyPart bpLegRight= new BodyPart();
-	bpLegRight.space.character = tcLegRight;
-	bpLegRight.space.description = "LegRight";
-	bpLegRight.space.spaceType = stLegRight;
-	bpLegRight.startx = spLegRightx;
-	bpLegRight.starty = spLegRighty;
-	bodyParts[idx]=bpLegRight;
-	idx = idx+1;
-
-
-}

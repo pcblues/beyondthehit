@@ -60,6 +60,13 @@ internal static class BoardConstants
 	internal const string tcantibiotics = "A";
 	internal const string tcantiseptic = "S";
 
+	// pc - player character
+	internal const string pcplayerup    = "^";
+	internal const string pcplayerdown  = "v";
+	internal const string pcplayerleft  = "<";
+	internal const string pcplayerright = ">";
+
+
 	// static board items
 	readonly static BoardSpace bsBlock = new BoardSpace {
 		spaceType = BoardConstants.stblock,
@@ -92,58 +99,25 @@ internal class BoardSpace
 internal class Board
 {
 
-	BoardSpace[,] bspaces= new BoardSpace[BoardConstants.boardWidth, BoardConstants.boardHeight]; // x, y
-
-	// piecetype - pt
-	const int ptTourniquet = 1;
-	const int ptBandage = 2;
-	const int ptGauze = 3;
-	const int ptAntiseptic = 4;
-	const int ptAntibiotics = 5;
-
-	// piece and space characters tc - text character
-	const string tclegright    = "\\";
-	const string tclegleft     = "/";
-	const string tcstomach     = "o";
-	const string tcarmright    = "-";
-	const string tcarmleft     = "-";
-	const string tcheart       = "&";
-	//const string tcchair       = "h";
-	//const string tcmicrowave   = "m";
-	//const string tcsink        = "s";
-	//const string tcbench   = "=";
-	const string tcfloor       = " ";
-	const string tcblocked     = ".";
-	//const string tctreatment1  = "1";
-	//const string tctreatment2  = "2";
-	//const string tctreatment3  = "3";
-	//const string tctreatment4  = "4";
-	const string tcblank       = " ";
-	const string tchead        = "@";
-
-	const string tcbandage = "B";
-	const string tcgauze = "G";
-	const string tctorniquet = "T";
-	const string tcantibiotics = "A";
-	const string tcantiseptic = "S";
+	internal BoardSpace[,] bspaces= new BoardSpace[BoardConstants.boardWidth, BoardConstants.boardHeight]; // x, y
 
 
 	// static board items
 	BoardSpace bsBlock = new BoardSpace {
 		spaceType = BoardConstants.stblock,
-		character = tcblocked,
+		character = BoardConstants.tcblocked,
 		description = "Block"
 	};
 
 	BoardSpace bsEmpty = new BoardSpace {
 		spaceType = BoardConstants.stempty,
-		character = tcblank,
+		character = BoardConstants.tcblank,
 		description = "Blank"
 	};
 
 	BoardSpace bsHead = new BoardSpace {
 		spaceType = BoardConstants.stempty,
-		character = tchead,
+		character = BoardConstants.tchead,
 		description = "Head"
 	};
 

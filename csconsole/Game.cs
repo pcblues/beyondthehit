@@ -18,7 +18,7 @@ internal class Game
 	const int level2 = 2;
 
 	float startTime;
-	int timeElapsed; 
+	internal int timeElapsed; 
 
 	bool showHints;
 
@@ -26,7 +26,7 @@ internal class Game
 
 	Screen screen;
 
-	Board board;
+	internal Board board;
 
 	int currentlevel;
 	
@@ -34,14 +34,14 @@ internal class Game
 	int lastInput;
 
 
-	Player player = new Player();
-	Patient patient = new Patient();
-	Treatment[] treatments = new Treatment[TreatmentConstants.treatmentCount];
-	TreatmentHolder[] treatmentHolders = new TreatmentHolder [TreatmentConstants.treatmentHolderCount];
-	BodyPart[] bodyParts = new  BodyPart[PatientConstants.bodyPartCount];
-	Chair chair = new Chair();
+	internal Player player = new Player();
+	internal Patient patient = new Patient();
+	internal Treatment[] treatments = new Treatment[TreatmentConstants.treatmentCount];
+	internal TreatmentHolder[] treatmentHolders = new TreatmentHolder [TreatmentConstants.treatmentHolderCount];
+	internal BodyPart[] bodyParts = new  BodyPart[PatientConstants.bodyPartCount];
+	internal Chair chair = new Chair();
 	
-	string debugMsg ;
+	internal string debugMsg ;
 
 	internal Game()
 	{
@@ -49,7 +49,7 @@ internal class Game
 		// maybe have a save structure to remember details like this
 		showHints = true;
 		uiscreen = new UIScreen(true);
-		screen = new Screen(uiscreen.isProtoType);
+		screen = new Screen(uiscreen.isProtoType, this);
 		board = new Board();
 
 		initPatientHealth();
@@ -66,58 +66,64 @@ internal class Game
 	// update values, etc.
 	internal void ProcessGame() {
 		// will update game.player from copy of board
-		if ((player.spacex == spChairx) && (player.spacey==spChairy) {
+		if ((player.spacex == ChairConstants.spChairx) && (player.spacey== ChairConstants.spChairy)) {
 			player.isSitting = true;
 		}
 	}
 
+	internal void ProcessAction() {
+
+	}
+
 	// move or process action
-	void ProcessPlayer(){
-		if (game.input != noInput) {
+	internal void ProcessPlayer(){
+		if (input != noInput) {
 			// base action on contents of facing square and currently holding
-			if (game.input = doAction) {
-				processAction();
+			if (input == doAction) {
+				ProcessAction();
 			}
 			else
 			{
 				// get possible move
-				mightmove as integer = false
-				possiblex as integer = 0
-				possibley as integer = 0
-				select game.input
-					
+				bool mightmove  = false;
+				int possiblex  = 0;
+				int possibley  = 0;
+				
+				switch(input)
+				{
 					case moveUp:
-						possiblex = 0
-						possibley = -1
-						mightmove = true
-					endcase
+						possiblex = 0;
+						possibley = -1;
+						mightmove = true;
+						break;
 					case moveDown:
-						possiblex = 0
-						possibley = 1
-						mightmove = true
-					endcase
+						possiblex = 0;
+						possibley = 1;
+						mightmove = true;
+						break;
 					case moveLeft:
-						possiblex = -1
-						possibley = 0
-						mightmove = true
-					endcase
+						possiblex = -1;
+						possibley = 0;
+						mightmove = true;
+						break;
 					case moveRight:
-						possiblex = 1
-						possibley = 0
-						mightmove = true
-					endcase
-				endselect
-				if mightmove
-					// check if legal
-					if game.board.bspaces[game.player.spacex+possiblex,game.player.spacey+possibley].spaceType=stempty 
-					game.player.spacex = game.player.spacex+possiblex
-					game.player.spacey = game.player.spacey+possibley
-					endif
-				endif
-				// change facing anyway				
-				game.player.targetx = game.player.spacex+possiblex
-				game.player.targety = game.player.spacey+possibley
+						possiblex = 1;
+						possibley = 0;
+						mightmove = true;
+						break;
+				}
 
+				if (mightmove){
+					// check if legal
+					if (board.bspaces[player.spacex+possiblex,player.spacey+possibley].spaceType== BoardConstants.stempty) {
+						player.spacex = player.spacex+possiblex;
+						player.spacey = player.spacey+possibley;
+
+					}
+				}
+				// change facing anyway				
+				player.targetx = player.spacex+possiblex;
+				player.targety = player.spacey+possibley;
 			}
 
 		}

@@ -1,5 +1,7 @@
 // File: Patient.cs
 // Author: 	Mark Osborne
+using System.Xml;
+
 namespace beyondthehit;
 
 internal static class PatientConstants{
@@ -56,8 +58,12 @@ class Patient
 
 internal class BodyPart
 {
-	internal BoardSpace space;
-	
+	internal BoardSpace space = new BoardSpace(){
+		spaceType = BoardConstants.stempty,
+		character = BoardConstants.tcblank,
+		description = "Blank"
+	};
+
 	int bodyParttype;
 	internal int startx;
 	internal int starty;
@@ -76,6 +82,9 @@ internal class BodyPart
 	Treatment[] accepts;
 
 	BodyPart(int bpType){
+		accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+
+
 
 		if (bpType == PatientConstants.bptStomach) {
 			bodyParttype = bpType;
@@ -85,7 +94,6 @@ internal class BodyPart
 			startx = PatientConstants.spStomachx;
 			starty = PatientConstants.spStomachy;
 
-			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
 			// add treatments body part accepts
 
 		} else 	if (bpType == PatientConstants.bptHeart) {
@@ -96,7 +104,6 @@ internal class BodyPart
 			startx = PatientConstants.spHeartx;
 			starty = PatientConstants.spHearty;
 
-			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
 			// add treatments body part accepts
 
 		} else 	if (bpType == PatientConstants.bptArmLeft) {
@@ -107,7 +114,6 @@ internal class BodyPart
 			startx = PatientConstants.spArmLeftx;
 			starty = PatientConstants.spArmLefty;
 
-			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
 			// add treatments body part accepts
 
 		} else 	if (bpType == PatientConstants.bptArmRight) {
@@ -119,7 +125,6 @@ internal class BodyPart
 			startx = PatientConstants.spArmRightx;
 			starty = PatientConstants.spArmRighty;
 
-			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
 			// add treatments body part accepts
 
 		} else 	if (bpType == PatientConstants.bptLegLeft) {
@@ -130,7 +135,6 @@ internal class BodyPart
 			startx = PatientConstants.spLegLeftx;
 			starty = PatientConstants.spLegLefty;
 
-			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
 			// add treatments body part accepts
 
 		} else 	if (bpType == PatientConstants.bptLegRight) {
@@ -141,7 +145,6 @@ internal class BodyPart
 			startx = PatientConstants.spLegRightx;
 			starty = PatientConstants.spLegRighty;
 
-			accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
 			// add treatments body part accepts
 		}
 		

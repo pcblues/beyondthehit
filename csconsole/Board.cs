@@ -68,18 +68,18 @@ internal static class BoardConstants
 
 
 	// static board items
-	readonly static BoardSpace bsBlock = new BoardSpace {
+	internal readonly static BoardSpace bsBlock = new BoardSpace {
 		spaceType = BoardConstants.stblock,
 		character = BoardConstants.tcblocked,
 		description = "Block"
 	};
 
-	readonly static BoardSpace bsHead = new BoardSpace {
+	internal readonly static BoardSpace bsHead = new BoardSpace {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tchead,
 		description = "Head"
 	};
-    readonly static BoardSpace bsEmpty = new BoardSpace {
+    internal readonly static BoardSpace bsEmpty = new BoardSpace {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tcblank,
 		description = "Blank"
@@ -103,19 +103,19 @@ internal class Board
 
 
 	// static board items
-	BoardSpace bsBlock = new BoardSpace {
+	internal BoardSpace bsBlock = new BoardSpace {
 		spaceType = BoardConstants.stblock,
 		character = BoardConstants.tcblocked,
 		description = "Block"
 	};
 
-	BoardSpace bsEmpty = new BoardSpace {
+	internal BoardSpace bsEmpty = new BoardSpace {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tcblank,
 		description = "Blank"
 	};
 
-	BoardSpace bsHead = new BoardSpace {
+	internal BoardSpace bsHead = new BoardSpace {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tchead,
 		description = "Head"

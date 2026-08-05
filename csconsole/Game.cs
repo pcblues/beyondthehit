@@ -1,5 +1,6 @@
 // File: 	Game.cs
 // Author: 	Mark Osborne
+using System;
 using System.Reflection.Metadata;
 
 namespace beyondthehit;
@@ -41,7 +42,7 @@ internal class Game
 	internal BodyPart[] bodyParts = new  BodyPart[PatientConstants.bodyPartCount];
 	internal Chair chair = new Chair();
 	
-	internal string debugMsg ;
+	internal string debugMsg = "" ;
 
 	internal Game()
 	{
@@ -57,6 +58,7 @@ internal class Game
 	}
 
 	internal void GameLoop(){
+		screen.DrawScreen();
 		lastInput = input;
 		input = GetInput();
 		ProcessPlayer();

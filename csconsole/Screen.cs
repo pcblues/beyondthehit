@@ -1,19 +1,21 @@
 // File: Screen.cs
 // Author: 	Mark Osborne
+using System;
+
 namespace beyondthehit;
 
 
 internal class Screen
 {
-	private bool isProtoType;
-	private Game game;
+	private readonly bool isProtoType;
+	private readonly Game game;
 
 	internal Screen(bool isProtoTyp, Game gam){
 		isProtoType = isProtoTyp;
 		game = gam;
 	}
 
-	void drawScreen()
+	internal void DrawScreen()
 	{
 		
 		if (isProtoType == true) { // it knows true = 1
@@ -29,7 +31,7 @@ internal class Screen
 			" - "+GetSpaceDescription(game.player.targetx,game.player.targety));
 		Console.WriteLine("Debug Message: "+game.debugMsg);
 		Console.WriteLine("Time elapsed: "+ game.timeElapsed);
-		drawBoard();
+		DrawBoard();
 
 	}
 
@@ -74,7 +76,7 @@ internal class Screen
 
 
 
-	void drawBoard()
+	void DrawBoard()
 	{
 
 		string [,] dboard;

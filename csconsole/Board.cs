@@ -41,16 +41,16 @@ internal static class BoardConstants
 	internal const string tcarmright    = "-";
 	internal const string tcarmleft     = "-";
 	internal const string tcheart       = "&";
-	//internal const string tcchair       = "h";
-	//internal const string tcmicrowave   = "m";
-	//internal const string tcsink        = "s";
-	//internal const string tcbench   = "=";
+	internal const string tcchair       = "h";
+	internal const string tcmicrowave   = "m";
+	internal const string tcsink        = "s";
+	internal const string tcbench   = "=";
 	internal const string tcfloor       = " ";
 	internal const string tcblocked     = ".";
-	//internal const string tctreatment1  = "1";
-	//internal const string tctreatment2  = "2";
-	//internal const string tctreatment3  = "3";
-	//internal const string tctreatment4  = "4";
+	internal const string tctreatment1  = "1";
+	internal const string tctreatment2  = "2";
+	internal const string tctreatment3  = "3";
+	internal const string tctreatment4  = "4";
 	internal const string tcblank       = " ";
 	internal const string tchead        = "@";
 
@@ -82,7 +82,7 @@ internal static class BoardConstants
 // Board Space
 internal class BoardSpace
 {
-	internal int spaceType;
+	internal required int spaceType;
 	internal required string character;
 	internal required string description;
 

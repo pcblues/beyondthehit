@@ -2,33 +2,31 @@
 // Author: 	Mark Osborne
 namespace beyondthehit;
 
-class Player()
+class Player
 {
+	// pc - player character
+	internal string pcplayerup    = "^";
+	internal string pcplayerdown  = "v";
+	internal string pcplayerleft  = "<";
+	internal string pcplayerright = ">";
 
+	internal int spacex;
+	internal int spacey;
+	internal int targetx;
+	internal int targety;
+	internal int carrying;
+	internal int exhaustion;
+	internal bool isSitting;
+
+	Player() {
+		// begin sitting on chair facing right
+		spacex = ChairConstants.spChairx;
+		spacey = ChairConstants.spChairy;
+		targetx = spacex + 1;
+		targety = spacey;
+
+	}
 }
-// pc - player character
-#constant pcplayerup    = "^"
-#constant pcplayerdown  = "v"
-#constant pcplayerleft  = "<"
-#constant pcplayerright = ">"
-
-type Player
-	spacex as Integer
-	spacey as Integer
-	targetx as Integer
-	targety as Integer
-	carrying as Integer
-	exhaustion as Integer // can define constants
-	isSitting as Integer
-endtype
 
 
-function initPlayer()
-	player as Player
-	// begin sitting on chair facing right
-	player.spacex = spChairx
-	player.spacey = spChairy
-	player.targetx = player.spacex + 1
-	player.targety = player.spacey
-endfunction player
 

@@ -2,35 +2,38 @@
 // Author: 	Mark Osborne
 namespace beyondthehit;
 
-class Patient()
-{
-	const int bodyPartCount = 6;
+internal static class PatientConstants{
+	internal const int bodyPartCount = 6;
 
 	// body parts - bpt
-	const int bptArmLeft     =1;
-	const int bptArmRight    =2;
-	const int bptLegLeft     =3;
-	const int bptLegRight    =4;
-	const int bptStomach     =5;
-	const int bptHeart 		 =6;
+	internal const int bptArmLeft     =1;
+	internal const int bptArmRight    =2;
+	internal const int bptLegLeft     =3;
+	internal const int bptLegRight    =4;
+	internal const int bptStomach     =5;
+	internal const int bptHeart 		 =6;
 
 
 	// start positions
-	const int spHeadx        =6;
-	const int spHeady        =3;
-	const int spArmLeftx     =5;
-	const int spArmLefty     =4;
-	const int spLegLeftx     =5;
-	const int spLegLefty     =6;
-	const int spArmRightx    =7;
-	const int spArmRighty    =4;
-	const int spLegRightx    =7;
-	const int spLegRighty    =6;
-	const int spStomachx     =7;
-	const int spStomachy     =5;
-	const int spHeartx       =5;
-	const int spHearty       =5;
+	internal const int spHeadx        =6;
+	internal const int spHeady        =3;
+	internal const int spArmLeftx     =5;
+	internal const int spArmLefty     =4;
+	internal const int spLegLeftx     =5;
+	internal const int spLegLefty     =6;
+	internal const int spArmRightx    =7;
+	internal const int spArmRighty    =4;
+	internal const int spLegRightx    =7;
+	internal const int spLegRighty    =6;
+	internal const int spStomachx     =7;
+	internal const int spStomachy     =5;
+	internal const int spHeartx       =5;
+	internal const int spHearty       =5;
 
+}
+
+class Patient()
+{
 	// will allocation be kept while in game?
 
 	int bodyTemperature;
@@ -42,7 +45,11 @@ class Patient()
 	int antibioticTimer;
 	bool hasCPR;
 	int heartAttackProbability;
-	BodyPart [bodyPartCount] bodyParts;
+	BodyPart [] bodyParts;
+
+	Patient(){
+		BodyPart bodyParts = new BodyPart[PatientConstants.bodyPartCount] ;
+	}
 }
 
 class BodyPart()

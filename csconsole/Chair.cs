@@ -23,23 +23,23 @@ internal class Chair
 	public string description;
 	public int isEmpty;
 
+	internal Chair()
+		{
+		title = "Chair";
+		description = "Sit here to rest";
+		space = new BoardSpace()
+		{
+			spaceType = BoardConstants.stchair,
+			character = BoardConstants.tcchair,
+			description = "Chair"
+		};
+
+		startx = ChairConstants.spChairx;
+		starty = ChairConstants.spChairy;
+		isEmpty = 1;
+			
+		}
 }
 
-
-
-internal static chair = new Chair()
-	{
-	title = "Chair";
-	description = "Sit here to rest";
-	space.spaceType = stChair;
-	space.character = ccChair;
-	startx = spChairx;
-	starty = spChairy;
-	isEmpty = 1;
-		
-	}
-
-	
-}
 
 

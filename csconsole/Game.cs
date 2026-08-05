@@ -5,7 +5,7 @@ using System.Reflection.Metadata;
 namespace beyondthehit;
 
 
-internal class Game()
+internal class Game
 {
 	const int noInput   = 1;
 	const int moveUp    = 2;
@@ -20,10 +20,13 @@ internal class Game()
 	float startTime;
 	int timeElapsed; 
 
-	int showHints;
-	UIScreen uiscreen= new UIScreen();
+	bool showHints;
 
-	Board board = new Board();
+	UIScreen uiscreen;
+
+	Screen screen;
+
+	Board board;
 
 	int currentlevel;
 	
@@ -33,9 +36,9 @@ internal class Game()
 
 	Player player = new Player();
 	Patient patient = new Patient();
-	Treatment[] treatments = new Treatment[treatmentCount];
-	TreatmentHolder[] treatmentHolders = new TreatmentHolder [treatmentHolderCount];
-	BodyPart[] bodyParts = new  BodyPart[bodyPartCount];
+	Treatment[] treatments = new Treatment[TreatmentConstants.treatmentCount];
+	TreatmentHolder[] treatmentHolders = new TreatmentHolder [TreatmentConstants.treatmentHolderCount];
+	BodyPart[] bodyParts = new  BodyPart[PatientConstants.bodyPartCount];
 	Chair chair = new Chair();
 	
 	string debugMsg ;
@@ -45,33 +48,31 @@ internal class Game()
 		currentlevel = level1;
 		// maybe have a save structure to remember details like this
 		showHints = true;
-		uiscreen.isProtoType=true;
-		player = initPlayer();
-		patient = initPatient();
-		treatments = initTreatments();
-		treatmentHolders = initTreatmentHolders();
-		chair = initChair();
-		generateTreatments();
-		board = initBoardSpaces();
+		uiscreen = new UIScreen(true);
+		screen = new Screen(uiscreen.isProtoType);
+		board = new Board();
+
 		initPatientHealth();
 
 	}
 
-// update values, etc.
-	void processGame() {
+	internal void GameLoop(){
+		lastInput = input;
+		input = GetInput();
+		ProcessPlayer();
+		ProcessGame();
+	}
+
+	// update values, etc.
+	internal void ProcessGame() {
 		// will update game.player from copy of board
-		if ((game.player.spacex == spChairx) && (game.player.spacey==spChairy) {
-			game.player.isSitting = true;
-		
+		if ((player.spacex == spChairx) && (player.spacey==spChairy) {
+			player.isSitting = true;
 		}
 	}
 
-	void processBoard(){
-		processPlayer();
-		processGame();
-	}
 	// move or process action
-	void processPlayer(){
+	void ProcessPlayer(){
 		if (game.input != noInput) {
 			// base action on contents of facing square and currently holding
 			if (game.input = doAction) {
@@ -122,115 +123,42 @@ internal class Game()
 		}
 
 	}
-}
 
 
 
 
 
+	internal int GetInput() {
+		// allow UI input for mobile devices later
 
-void getInput() {
-	// allow UI input for mobile devices later
+		//int thisInput = noInput;
+		int thisInput = Console.Read();
 
-	int thisInput = noInput;
+		if (thisInput == KeyCodes.KEY_A || thisInput == KeyCodes.KEY_LEFT ) {
+			thisInput = moveLeft;
+		} else if (thisInput == KeyCodes.KEY_D || thisInput == KeyCodes.KEY_RIGHT ) {
+			thisInput = moveRight;
+		} else if (thisInput == KeyCodes.KEY_S || thisInput == KeyCodes.KEY_DOWN ) {
+			thisInput = moveDown;
+		} else if (thisInput == KeyCodes.KEY_W || thisInput == KeyCodes.KEY_UP ) {
+			thisInput = moveUp;
+		} else if (thisInput == KeyCodes.KEY_SPACE || thisInput == KeyCodes.KEY_ENTER ) {
+			thisInput = doAction;
 
-	if (GetKeyboardExists() == 1)
-		if GetRawKeyPressed(KEY_A) or GetRawKeyPressed(KEY_LEFT)
-			if game.lastInput <> moveLeft then thisInput = moveLeft
-		elseif GetRawKeyPressed(KEY_D) or GetRawKeyPressed(KEY_RIGHT)
-			if game.lastInput <> moveRight then thisInput = moveRight
-		elseif GetRawKeyPressed(KEY_S) or GetRawKeyPressed(KEY_DOWN)
-			if game.lastInput <> moveDown then thisInput = moveDown
-		elseif GetRawKeyPressed(KEY_W) or GetRawKeyPressed(KEY_UP)
-			if game.lastInput <> moveUp then thisInput = moveUp
-		elseif GetRawKeyPressed(KEY_SPACE) or GetRawKeyPressed(KEY_ENTER)
-			if game.lastInput <> doAction then thisInput = doAction
-		endif
-		
-			
-	endif 
-}
-
-// set initial health of patient and body parts
-void 	initPatientHealth(){
-
-}
-
-
-
-void processAction() {
-
-}
-
-
-// update values, etc.
-void processGame() {
-	// will update game.player from copy of board
-	if ((game.player.spacex == spChairx) && (game.player.spacey==spChairy) {
-		game.player.isSitting = true;
-	
+		};
+		return thisInput;
 	}
-}
 
-void processBoard(){
-	processPlayer();
-	processGame();
-}
-// move or process action
-void processPlayer(){
-	if (game.input != noInput) {
-		// base action on contents of facing square and currently holding
-		if (game.input = doAction) {
-			processAction();
-		}
-		else
-		{
-			// get possible move
-			mightmove as integer = false
-			possiblex as integer = 0
-			possibley as integer = 0
-			select game.input
-				
-				case moveUp:
-					possiblex = 0
-					possibley = -1
-					mightmove = true
-				endcase
-				case moveDown:
-					possiblex = 0
-					possibley = 1
-					mightmove = true
-				endcase
-				case moveLeft:
-					possiblex = -1
-					possibley = 0
-					mightmove = true
-				endcase
-				case moveRight:
-					possiblex = 1
-					possibley = 0
-					mightmove = true
-				endcase
-			endselect
-			if mightmove
-				// check if legal
-				if game.board.bspaces[game.player.spacex+possiblex,game.player.spacey+possibley].spaceType=stempty 
-				game.player.spacex = game.player.spacex+possiblex
-				game.player.spacey = game.player.spacey+possibley
-				endif
-			endif
-			// change facing anyway				
-			game.player.targetx = game.player.spacex+possiblex
-			game.player.targety = game.player.spacey+possibley
-
-		}
+	// set initial health of patient and body parts
+	void 	initPatientHealth(){
 
 	}
 
+
 }
 
 
-}
+
 
 
 

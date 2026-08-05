@@ -32,7 +32,7 @@ internal static class PatientConstants{
 
 }
 
-class Patient()
+class Patient
 {
 	// will allocation be kept while in game?
 
@@ -45,14 +45,16 @@ class Patient()
 	int antibioticTimer;
 	bool hasCPR;
 	int heartAttackProbability;
-	BodyPart [] bodyParts;
+	BodyPart[] bodyParts;
 
 	Patient(){
-		BodyPart bodyParts = new BodyPart[PatientConstants.bodyPartCount] ;
+		bodyParts = new BodyPart [PatientConstants.bodyPartCount] ;
+		
+
 	}
 }
 
-class BodyPart()
+class BodyPart
 {
 	BoardSpace space;
 	int startx;
@@ -67,16 +69,15 @@ class BodyPart()
 	int infectionBaseProbability;
 	int bleedingBaseProbability;
 	Treatment holding;
-	Treatment[treatmentTypeCount] accepts;
+
+	// define the treatments that a body part accepts
+	Treatment[] accepts;
+
+	BodyPart(){
+		accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
+	}
 }
 
-
-void initPatient() 
-{
-	Patient patient;
-	patient.bodyParts = initBodyParts();
-
-}
 
 void initBodyParts()
 {

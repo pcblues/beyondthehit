@@ -2,7 +2,7 @@
 // Author: 	Mark Osborne
 namespace beyondthehit;
 
-class Player
+internal class Player
 {
 	// pc - player character
 	internal string pcplayerup    = "^";

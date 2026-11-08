@@ -9,6 +9,7 @@ internal static class BoardConstants
 	internal const int boardHeight=8;
 
 	// spacetype - st
+	internal const int stINVALID = -100;
 	internal const int stplayer = 1;
 	internal const int starmLeft =2;
 	internal const int starmRight =3;
@@ -28,6 +29,7 @@ internal static class BoardConstants
 	internal const int stempty =17;
 
 	// piecetype - pt
+	internal const int ptINVALID = -100;
 	internal const int ptTourniquet = 1;
 	internal const int ptBandage = 2;
 	internal const int ptGauze = 3;
@@ -35,6 +37,7 @@ internal static class BoardConstants
 	internal const int ptAntibiotics = 5;
 
 	// piece and space characters tc - text character
+	internal const string tcINVALID     = "?";
 	internal const string tclegright    = "\\";
 	internal const string tclegleft     = "/";
 	internal const string tcstomach     = "o";
@@ -44,7 +47,7 @@ internal static class BoardConstants
 	internal const string tcchair       = "h";
 	internal const string tcmicrowave   = "m";
 	internal const string tcsink        = "s";
-	internal const string tcbench   = "=";
+	internal const string tcbench       = "=";
 	internal const string tcfloor       = " ";
 	internal const string tcblocked     = ".";
 	internal const string tctreatment1  = "1";
@@ -68,18 +71,18 @@ internal static class BoardConstants
 
 
 	// static board items
-	internal readonly static BoardSpace bsBlock = new BoardSpace {
+	internal static BoardSpace bsBlock = new () {
 		spaceType = BoardConstants.stblock,
 		character = BoardConstants.tcblocked,
 		description = "Block"
 	};
 
-	internal readonly static BoardSpace bsHead = new BoardSpace {
+	internal static BoardSpace bsHead = new () {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tchead,
 		description = "Head"
 	};
-    internal readonly static BoardSpace bsEmpty = new BoardSpace {
+    internal static BoardSpace bsEmpty = new () {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tcblank,
 		description = "Blank"
@@ -89,9 +92,15 @@ internal static class BoardConstants
 // Board Space
 internal class BoardSpace
 {
-	internal required int spaceType;
-	internal required string character;
-	internal required string description;
+	internal int spaceType;
+	internal string character;
+	internal string description;
+
+	internal BoardSpace(){
+		spaceType = BoardConstants.stINVALID;
+		character = BoardConstants.tcINVALID;
+		description = "INVALID";
+	}
 
 }
 	
@@ -103,19 +112,19 @@ internal class Board
 
 
 	// static board items
-	internal BoardSpace bsBlock = new BoardSpace {
+	internal BoardSpace bsBlock = new() {
 		spaceType = BoardConstants.stblock,
 		character = BoardConstants.tcblocked,
 		description = "Block"
 	};
 
-	internal BoardSpace bsEmpty = new BoardSpace {
+	internal BoardSpace bsEmpty = new() {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tcblank,
 		description = "Blank"
 	};
 
-	internal BoardSpace bsHead = new BoardSpace {
+	internal BoardSpace bsHead = new () {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tchead,
 		description = "Head"

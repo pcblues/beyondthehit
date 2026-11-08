@@ -18,42 +18,42 @@ internal class Game
 	const int level1 = 1;
 	const int level2 = 2;
 
-	float startTime;
-	internal int timeElapsed; 
+    internal DateTime startTime = DateTime.Now;
+	internal int timeElapsed = 0 ; 
 
-	bool showHints;
+	internal bool showHints = false;
 
-	UIScreen uiscreen;
 
-	Screen screen;
+	internal UIScreen uiscreen ;
+
+	internal Screen screen;
 
 	internal Board board;
 
-	int currentlevel;
+	internal int currentLevel = level1;
 	
 	int input;
 	int lastInput;
 
 
-	internal Player player = new Player();
-	internal Patient patient = new Patient();
-	internal Treatment[] treatments = new Treatment[TreatmentConstants.treatmentCount];
-	internal TreatmentHolder[] treatmentHolders = new TreatmentHolder [TreatmentConstants.treatmentHolderCount];
+	internal Player player = new();
+	internal Patient patient = new();
+	internal List<Treatment> treatments = [];
+	internal List<TreatmentHolder> treatmentHolders =  [];
 	internal BodyPart[] bodyParts = new  BodyPart[PatientConstants.bodyPartCount];
-	internal Chair chair = new Chair();
+	internal Chair chair = new();
 	
 	internal string debugMsg = "" ;
 
 	internal Game()
 	{
-		currentlevel = level1;
 		// maybe have a save structure to remember details like this
 		showHints = true;
 		uiscreen = new UIScreen(true);
 		screen = new Screen(uiscreen.isProtoType, this);
 		board = new Board();
 
-		initPatientHealth();
+		InitPatientHealth();
 
 	}
 
@@ -118,8 +118,8 @@ internal class Game
 				if (mightmove){
 					// check if legal
 					if (board.bspaces[player.spacex+possiblex,player.spacey+possibley].spaceType== BoardConstants.stempty) {
-						player.spacex = player.spacex+possiblex;
-						player.spacey = player.spacey+possibley;
+						player.spacex += possiblex;
+						player.spacey += possibley;
 
 					}
 				}
@@ -158,7 +158,7 @@ internal class Game
 	}
 
 	// set initial health of patient and body parts
-	void 	initPatientHealth(){
+	void 	InitPatientHealth(){
 
 	}
 

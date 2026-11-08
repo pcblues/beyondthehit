@@ -68,6 +68,11 @@ internal class  TreatmentType{
 	internal string title;
 	internal string description;
 
+	internal TreatmentType(){
+		ttype = 0;
+		title = "Unknown";
+		description = "Unknown";
+	}
 	internal TreatmentType(int treatmentType)
 	{
 		ttype = 0;
@@ -104,10 +109,11 @@ internal class  TreatmentType{
 
 
 internal class Treatment{
-	internal TreatmentType treatmentType;
-	internal BoardSpace space;
-	internal int x;
-	internal int y;
+	internal TreatmentType treatmentType= new();
+	internal BoardSpace space = new();
+	internal int x = -1;
+	internal int y = -1;
+
 }
 
 

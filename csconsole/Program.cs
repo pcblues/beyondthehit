@@ -27,7 +27,7 @@ internal class Program
         Console.ReadLine();
         Console.WriteLine("Bye!");
 
-        Game game = new Game(); 
+        Game game = new(); 
         game.GameLoop();
 
 

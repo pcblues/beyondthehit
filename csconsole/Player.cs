@@ -18,6 +18,9 @@ internal class Player
 		spacey = ChairConstants.spChairy;
 		targetx = spacex + 1;
 		targety = spacey;
+		carrying = -1000;
+		exhaustion = -1000;
+		
 
 	}
 }

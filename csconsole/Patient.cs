@@ -1,5 +1,7 @@
 // File: Patient.cs
 // Author: 	Mark Osborne
+using System.IO.Pipelines;
+using System.Numerics;
 using System.Xml;
 
 namespace beyondthehit;
@@ -38,48 +40,86 @@ class Patient
 {
 	// will allocation be kept while in game?
 
-	int bodyTemperature;
-	int bloodPressure;
-	int brainFunction;
-	int brainOxygen;
-	int heartRate;
-	bool hasAntibiotic;
-	int antibioticTimer;
-	bool hasCPR;
-	int heartAttackProbability;
-	internal BodyPart[] bodyParts;
+	internal int bodyTemperature;
+	internal int bloodPressure;
+	internal int brainFunction;
+	internal int brainOxygen;
+	internal int heartRate;
+	internal bool hasAntibiotic;
+	internal int antibioticTimer;
+	internal bool hasCPR;
+	internal int heartAttackProbability;
+	internal List<BodyPart> bodyParts=[];
 
 	internal Patient(){
-		bodyParts = new BodyPart [PatientConstants.bodyPartCount] ;
+		// TODO create constants
+		bodyTemperature = 37;
+		bloodPressure = 0;
+		brainFunction = 0;
+		brainOxygen = 0;
+		heartRate = 0;
+		hasAntibiotic = false;
+		antibioticTimer = 0;
+		hasCPR = false;
+		heartAttackProbability = 0;
+
 		
 
+	}
+
+	string PatientStatus(){
+
+		return 
+			"Body Temperature: "+ bodyTemperature.ToString()+"\n"+
+			"Blood Pressure: "+ bloodPressure.ToString()+"\n"+
+			"Brain Function: "+ brainFunction.ToString()+"\n"+
+			"Brain Oxygen: "+ brainOxygen.ToString()+"\n"+
+			"Heart Rate: "+ heartRate.ToString()+"\n"+
+			"Has Antibiotic: "+ hasAntibiotic.ToString()+"\n"+
+			"Antibiotic Timer: "+ antibioticTimer.ToString()+"\n"+
+			"Has CPR: "+ hasCPR.ToString()+"\n"+
+			"Heart Attack Probability: "+ heartAttackProbability.ToString();
 	}
 }
 
 internal class BodyPart
 {
-	internal BoardSpace space = new BoardSpace(){
+	internal BoardSpace space = new (){
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tcblank,
 		description = "Blank"
 	};
 
-	int bodyParttype;
+	internal int bodyParttype;
 	internal int startx;
 	internal int starty;
-	int health;
-	bool isAlive;
-	bool isBleeding;
-	bool isTourniqued;
-	bool isInfected;
-	int bleedRate;
-	int infectionRate;
-	int infectionBaseProbability;
-	int bleedingBaseProbability;
-	Treatment holding;
+	internal int health = 0;
+	internal bool isAlive = false;
+	internal bool isBleeding = false;
+	internal bool isTourniqued = false;
+	internal bool isInfected = false;
+	internal int bleedRate = 0;
+	internal int infectionRate = 0;
+	internal int infectionBaseProbability = 0;
+	internal int bleedingBaseProbability = 0;
+	internal Treatment holding = new();
 
 	// define the treatments that a body part accepts
-	Treatment[] accepts;
+	internal Treatment[] accepts;
+
+
+	string BodyPartString(){
+		return 
+			"Health: "+health.ToString()+"\n"+
+			"Is Alive: "+ isAlive.ToString()+"\n"+
+			"Is Bleeding: "+isBleeding.ToString()+"\n"+
+			"Is Tourniqued: "+isTourniqued.ToString()+"\n"+
+			"Is Infected: "+isInfected.ToString()+"\n"+
+			"Bleed Rate: "+bleedRate.ToString()+"\n"+
+			"Infection Rate: "+infectionRate.ToString()+"\n"+
+			"Infection Base Probability: "+infectionBaseProbability.ToString()+"\n"+
+			"Bleeding Base Probability: "+bleedingBaseProbability.ToString();
+	}
 
 	BodyPart(int bpType){
 		accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;

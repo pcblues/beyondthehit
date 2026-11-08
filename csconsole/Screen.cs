@@ -7,8 +7,8 @@ namespace beyondthehit;
 
 internal class Screen
 {
-	private readonly bool isProtoType;
-	private readonly Game game;
+	internal bool isProtoType;
+	internal Game game;
 
 	internal Screen(bool isProtoTyp, Game gam){
 		isProtoType = isProtoTyp;
@@ -31,6 +31,9 @@ internal class Screen
 			" - "+GetSpaceDescription(game.player.targetx,game.player.targety));
 		Console.WriteLine("Debug Message: "+game.debugMsg);
 		Console.WriteLine("Time elapsed: "+ game.timeElapsed);
+		Console.WriteLine("Current Level: "+game.currentLevel.ToString());
+		Console.WriteLine("Start Time: "+game.startTime.ToString());
+		Console.WriteLine("Show Hints: "+game.showHints.ToString());
 		DrawBoard();
 
 	}

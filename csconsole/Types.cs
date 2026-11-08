@@ -90,10 +90,16 @@ internal class Level {
 	// level constants
 	const int foBloodPressure = 1;
 	const int foBodyTemperature = 2;
-	string title;
-	string description;
-	int timeMultiplier;// set clock speed at start of level
-	int focusOn;
+	internal readonly string title = "NO TITLE";
+	internal string description = "?";
+	
+	internal int timeMultiplier = 0;// set clock speed at start of level
+	
+	internal int focusOn = 0;
+
+	Level() {
+		
+	}
 
 }
 
@@ -101,9 +107,9 @@ internal class Level {
 
 
 internal class  Clock{
-	int hour; 
-	int minute; 
-	int speedMultiplier;
+	internal int hour =0; 
+	internal int minute =0; 
+	internal int speedMultiplier= 0;
 
 }
 
@@ -115,9 +121,9 @@ internal class  PingMachine{
 	internal const int  pmvHeartRate =1;
 	internal const int  pmvBloodPressure = 2;
 	internal const int  pmvBodyTemperature = 3;
-	internal int value1;
-	internal int value2;
-	PingMachine(){
+	internal int value1 = 0;
+	internal int value2 = 0;
+	internal PingMachine(){
 	// heartrate, blood pressure for level 1
 	// heartrate, body temperature for level 2
 
@@ -125,7 +131,11 @@ internal class  PingMachine{
 }
 
 internal class  UIPingMachine{
-	PingMachine pingMachine;
+	internal PingMachine pingMachine;
+	internal UIPingMachine() {
+		pingMachine = new();
+
+	}
 
 }
 
@@ -136,44 +146,44 @@ internal class  UIPlayerStatus {
 	internal const int  edSuffering = 3;
 	internal const int  edKnackered = 4;
 
-	internal int exhaustionDisplay;
-	internal int exhaustionLevelDisplay;
+	internal int exhaustionDisplay = 0;
+	internal int exhaustionLevelDisplay = 0;
 
 }
 	
 
 internal class  UIPlayer{
-	Player player;
+	internal Player player = new();
 
 }
 
 
 internal class  UIPatientStatus{
-	Patient patient;
+	internal Patient patient = new();
 }
 
 
 internal class  UIPatient{
-	Patient patient;
+	internal Patient patient = new();
 }
 
 
 internal class  UITreatmentTablePosition{
-	Treatment treatment;
+	internal Treatment treatment = new();
 }
 
 internal class  UIChair{
 	//chair as Chair
-	internal int chair;
+	internal int chair = 0 ;
 }
 
 internal class  UIClock{
-	Clock clock;
+	internal Clock clock = new();
 }
 
 
 internal class UIShowHints{
-	bool showHints;
+	internal bool showHints = false;
 
 }
 

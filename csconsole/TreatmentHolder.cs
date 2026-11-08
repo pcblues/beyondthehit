@@ -1,5 +1,7 @@
 // File: 	TreatmentHolder.cs
 // Author: 	Mark Osborne
+using System.Runtime.InteropServices;
+
 namespace beyondthehit;
 
 internal class TreatmentHolder
@@ -10,27 +12,27 @@ internal class TreatmentHolder
 		- includes body parts and sink,etc.
 	*/
 
-	internal BoardSpace space; 
+	internal BoardSpace space = new(); 
 	internal int thType;
 	internal int startx;
 	internal int starty;
-	internal string title;
-	internal string description;
+	internal string title = "INVALID";
+	internal string description = "INVALID";
 	internal bool isEmpty;
-	internal Treatment holding;
-	internal int timeLeft;
-	internal int replaceTime;
+	internal Treatment holding = new();
+	internal int timeLeft = 1000;
+	internal int replaceTime = 1000;
 	// which treatmentTypes the TreatmentHolder holds
-	internal TreatmentType[]  holds;
+	internal List<TreatmentType>  holds = [];
 	// do as functions, isholding, right type, etc.
 	// canGive as integer
 	// canReceive as integer
 	
 	// assume only one of this type?
-	internal int totalTreatments;
+	internal int totalTreatments = 1000;
 
 
-	TreatmentHolder(int treatmentHolderType){
+	internal TreatmentHolder(int treatmentHolderType){
 
 		if (treatmentHolderType == TreatmentConstants.thtBench){
 			thType = TreatmentConstants.thtBench;
@@ -43,7 +45,7 @@ internal class TreatmentHolder
 			isEmpty = true;
 
 			// put the treatments that this treatmentholder can carry
-			holds = new TreatmentType[TreatmentConstants.treatmentTypeCount];
+			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);
 
 
@@ -58,7 +60,7 @@ internal class TreatmentHolder
 			isEmpty = true;
 
 			// put the treatments that this treatmentholder can carry
-			holds = new TreatmentType[TreatmentConstants.treatmentTypeCount];
+			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);
 
 
@@ -73,7 +75,7 @@ internal class TreatmentHolder
 			isEmpty = true;
 
 			// put the treatments that this treatmentholder can carry
-			holds = new TreatmentType[TreatmentConstants.treatmentTypeCount];
+			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);
 
 		} else if (treatmentHolderType == TreatmentConstants.thtTreatment1){
@@ -87,7 +89,7 @@ internal class TreatmentHolder
 			isEmpty = true;
 
 			// put the treatments that this treatmentholder can carry
-			holds = new TreatmentType[TreatmentConstants.treatmentTypeCount];
+			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);
 
 	
@@ -104,7 +106,7 @@ internal class TreatmentHolder
 			isEmpty = true;
 
 			// put the treatments that this treatmentholder can carry
-			holds = new TreatmentType[TreatmentConstants.treatmentTypeCount];
+			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);
 
 		} else if (treatmentHolderType == TreatmentConstants.thtTreatment3){
@@ -119,7 +121,7 @@ internal class TreatmentHolder
 
 
 			// put the treatments that this treatmentholder can carry
-			holds = new TreatmentType[TreatmentConstants.treatmentTypeCount];
+			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);
 
 
@@ -134,7 +136,7 @@ internal class TreatmentHolder
 			isEmpty = true;
 
 			// put the treatments that this treatmentholder can carry
-			holds = new TreatmentType[TreatmentConstants.treatmentTypeCount];
+			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);
 
 		}
@@ -225,12 +227,12 @@ internal class TreatmentHolder
 		
 
 	void Receive() {
-		bool received= false;
+		// bool received= false;
 	}
 		
 
 	void Give() {
-		bool received= false;
+		// bool received= false;
 	}
 		
 

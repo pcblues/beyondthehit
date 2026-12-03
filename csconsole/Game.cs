@@ -1,7 +1,9 @@
 // File: 	Game.cs
 // Author: 	Mark Osborne
 using System;
+using System.IO.Compression;
 using System.Reflection.Metadata;
+using Microsoft.VisualBasic;
 
 namespace beyondthehit;
 
@@ -24,6 +26,9 @@ internal class Game
 	internal bool showHints = false;
 
 	internal bool gameOver = false;
+
+	internal bool showHelp = false;
+	internal bool showBoard = false;
 
 	internal UIScreen uiscreen ;
 
@@ -56,28 +61,24 @@ internal class Game
 
 		InitPatientHealth();
 
-
-
-
-
-
 		// Add TreatmentHolders
 		// depending on level
-		TreatmentHolder bench = new TreatmentHolder(TreatmentConstants.thtBench);
+		TreatmentHolder bench = new (TreatmentConstants.thtBench);
 		treatmentHolders.Add(bench);
 
-		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtMicrowave));
-		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtSink));
-		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment1));
-		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment2));
-		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment3));
-		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment4));
+		treatmentHolders.Add(new (TreatmentConstants.thtMicrowave));
+		treatmentHolders.Add(new (TreatmentConstants.thtSink));
+		treatmentHolders.Add(new (TreatmentConstants.thtTreatment1));
+		treatmentHolders.Add(new (TreatmentConstants.thtTreatment2));
+		treatmentHolders.Add(new (TreatmentConstants.thtTreatment3));
+		treatmentHolders.Add(new (TreatmentConstants.thtTreatment4));
 
 		if (currentLevel == level1)
 		{
-			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTourniquet));
-			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtBandage));
-			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtGauze));			
+			// Available level 1
+			// Tourniquet
+			// Bandage
+			// Gauze			
 
 			// Add Treatments to bench
 			bench.holding.Add(new Treatment(TreatmentConstants.ttTourniquet));
@@ -92,12 +93,10 @@ internal class Game
 		}
 		if (currentLevel == level2)
 		{
-			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtAntiseptic));
-			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtAntibiotics));
+			// Available level 2
+			// Antiseptic
+			// Antibiotics
 		}
-
-
-
 	}
 
 	internal void GameLoop(){
@@ -111,16 +110,30 @@ internal class Game
 		}
 	}
 
-	// update values, etc.
-	internal void ProcessGame() {
-		// will update game.player from copy of board
-		if ((player.spacex == ChairConstants.spChairx) && (player.spacey== ChairConstants.spChairy)) {
-			player.isSitting = true;
-		}
+	// update values, etc. after screen draw, input, player move/action
+	internal void ProcessGame()
+	{
+	// check for game function key presses 
+	// / 	show help
+	switch (input)
+	{
+		case KeyCodes.KEY_DIVIDE:
+		case KeyCodes.KEY_QMARK:
+			showHelp = true;
+			break;
+		case KeyCodes.KEY_H:
+			showBoard = true;
+			break;
+		
 	}
 
+	// l  show legend
+	// h  hide treatments
+
+	}
+
+	// base player's action on contents of facing square and item currently held
 	internal void ProcessAction() {
-	// base action on contents of facing square and currently holding
 
 	}
 
@@ -172,6 +185,28 @@ internal class Game
 				// change facing anyway				
 				player.targetx = player.spacex+possiblex;
 				player.targety = player.spacey+possibley;
+
+				// select player char if player moved
+				if (player.spacex-player.targetx<0) {
+					player.playerChar = BoardConstants.pcplayerright;
+				}
+				if (player.spacex-player.targetx>0) {
+					player.playerChar = BoardConstants.pcplayerleft;
+				}
+				if (player.spacey-player.targety<0) {
+					player.playerChar = BoardConstants.pcplayerdown;
+				}
+				if (player.spacey-player.targety>0){
+					player.playerChar = BoardConstants.pcplayerup;
+				}
+
+				// will update game.player from copy of board
+				if ((player.spacex == ChairConstants.spChairx) && (player.spacey== ChairConstants.spChairy)) {
+					player.isSitting = true;
+					player.playerChar = BoardConstants.pcplayerright;
+					player.targetx = player.spacex+1;
+					player.targety = player.spacey+0;
+				}
 			}
 
 		}
@@ -185,9 +220,9 @@ internal class Game
 	internal int GetInput() {
 		// allow UI input for mobile devices later
 
-		
-		ConsoleKeyInfo thisKey = Console.ReadKey(intercept:false);
-		int thisInput = (int)thisKey.Key;
+		ConsoleKeyInfo thisKey = Console.ReadKey(intercept:true);
+		int thisInput = (int)thisKey.KeyChar;
+		if (thisInput==0) thisInput = (int)thisKey.Key;
 
 		if (thisInput == KeyCodes.KEY_A || thisInput == KeyCodes.KEY_LEFT ) {
 			thisInput = moveLeft;
@@ -209,6 +244,17 @@ internal class Game
 
 	}
 
+	internal String GetInformation()
+	{
+		string information = "";
+		information += "Debug Message: "+ debugMsg + Environment.NewLine;
+		information += "Time elapsed: "+ timeElapsed + Environment.NewLine;
+		information += "Current Level: "+ currentLevel.ToString() + Environment.NewLine;
+		information += "Start Time: "+ startTime.ToString() + Environment.NewLine;
+		information += "Show Hints: "+ showHints.ToString() + Environment.NewLine;
+		information += Environment.NewLine;
+		return information;
+	}
 
 }
 

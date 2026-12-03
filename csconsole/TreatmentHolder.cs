@@ -179,49 +179,6 @@ internal class TreatmentHolder
 
 
 
-
-	/*
-	global bpChair as BoardSpace
-	bpChair.spacetype = stchair
-	bpChair.character = tcchair
-	bpChair.description = "Chair"
-
-	global bpBench as BoardSpace
-	bpBench.spacetype = stbench
-	bpBench.character = tcbench
-	bpBench.description = "Bench"
-
-	global bpMicrowave as BoardSpace
-	bpMicrowave.spacetype = stmicrowave
-	bpMicrowave.character = tcmicrowave
-	bpMicrowave.description = "Microwave"
-
-	global bpSink as BoardSpace
-	bpSink.spaceType = stsink
-	bpSink.character = tcsink
-	bpSink.description = "Sink"
-
-	global bpTreatment1 as BoardSpace
-	bpTreatment1.spacetype = sttreatment1
-	bpTreatment1.character = tctreatment1
-	bpTreatment1.description = "Treatment 1"
-
-	global bpTreatment2 as BoardSpace
-	bpTreatment2.spacetype = sttreatment2
-	bpTreatment2.character = tctreatment2
-	bpTreatment2.description = "Treatment 2"
-
-	global bpTreatment3 as BoardSpace
-	bpTreatment3.spacetype = sttreatment3
-	bpTreatment3.character = tctreatment3
-	bpTreatment3.description = "Treatment 3"
-
-	global bpTreatment4 as BoardSpace
-	bpTreatment4.spacetype = sttreatment4
-	bpTreatment4.character = tctreatment4
-	bpTreatment4.description = "Treatment 4"
-	*/
-
 	/*
 	type Microwave
 		timeLeft as Integer

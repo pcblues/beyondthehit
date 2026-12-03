@@ -20,20 +20,16 @@ internal class Screen
 			Console.WriteLine("Prototype UI");
 		}
 
-		
-		//Console.WriteLine( "FPS: "+Str(ScreenFPS()) )
-		//Console.WriteLine( "Update Time: "+Str(GetUpdateTime()))
-		Console.WriteLine("Player Position: "+game.player.spacex+","+
-			game.player.spacey+" - "+GetSpaceDescription(game.player.spacex,game.player.spacey));
-		Console.WriteLine("Player Facing: "+game.player.targetx+","+game.player.targety+
-			" - "+GetSpaceDescription(game.player.targetx,game.player.targety));
-		Console.WriteLine("Debug Message: "+game.debugMsg);
-		Console.WriteLine("Time elapsed: "+ game.timeElapsed);
-		Console.WriteLine("Current Level: "+game.currentLevel.ToString());
-		Console.WriteLine("Start Time: "+game.startTime.ToString());
-		Console.WriteLine("Show Hints: "+game.showHints.ToString());
-		DrawBoard();
+		if (game.showHelp)
+		{
+			game.showHelp = false;
+			ShowHelp();
+		} else 
+		{
 
+			ShowInformation();
+			DrawBoard();
+		}
 	}
 
 	string GetSpaceDescription(int x, int y)
@@ -57,7 +53,6 @@ internal class Screen
 					desc = desc + Environment.NewLine +
 					"  - " + treatment.treatmentType.description;
 				}
-
 			}
 		}
 
@@ -68,7 +63,7 @@ internal class Screen
 		{
 			if (bodyPart.startx == x && 
 				bodyPart.starty==y) {
-					desc = desc + " - " + bodyPart.space.description;
+				desc = desc + " - " + bodyPart.space.description;
 				foreach (Treatment treatment in bodyPart.holding)
 				{
 					desc = desc + Environment.NewLine +
@@ -92,20 +87,6 @@ internal class Screen
 
 		dboard = new string [BoardConstants.boardWidth, BoardConstants.boardHeight];
 
-		// select player char
-		string playerChar = "X";
-		if (game.player.spacex-game.player.targetx<0) {
-			playerChar = BoardConstants.pcplayerright;
-		}
-		if (game.player.spacex-game.player.targetx>0) {
-			 playerChar = BoardConstants.pcplayerleft;
-		}
-		if (game.player.spacey-game.player.targety<0) {
-			playerChar = BoardConstants.pcplayerdown;
-		}
-		if (game.player.spacey-game.player.targety>0){
-			playerChar = BoardConstants.pcplayerup;
-		}
 
 		// draw board
 		for (int y=0; y< BoardConstants.boardHeight; y++) {
@@ -120,10 +101,14 @@ internal class Screen
 		{
 			dboard[bodyPart.startx,bodyPart.starty] =
 				bodyPart.space.character;
-			foreach (Treatment treatment in bodyPart.holding)
+			if (!game.showBoard)
 			{
-				dboard[bodyPart.startx,bodyPart.starty] = 
-				treatment.treatmentType.character;
+				foreach (Treatment treatment in bodyPart.holding)
+				{
+					dboard[bodyPart.startx,bodyPart.starty] = 
+					treatment.treatmentType.character;
+				}
+				
 			}
 		}
 
@@ -131,10 +116,14 @@ internal class Screen
 		foreach (TreatmentHolder treatmentHolder in game.treatmentHolders)
 		{
 			dboard[treatmentHolder.startx, treatmentHolder.starty] = treatmentHolder.space.character;
-			foreach (Treatment treatment in treatmentHolder.holding)
+			if (!game.showBoard)
 			{
-				dboard[treatmentHolder.startx,treatmentHolder.starty] = 
-				treatment.treatmentType.character;
+				foreach (Treatment treatment in treatmentHolder.holding)
+				{
+					dboard[treatmentHolder.startx,treatmentHolder.starty] = 
+					treatment.treatmentType.character;
+				}
+				
 			}
 		}
 
@@ -143,14 +132,18 @@ internal class Screen
 		dboard[game.chair.startx,game.chair.starty] = game.chair.space.character;
 					
 		// place player char
-		dboard [game.player.spacex,game.player.spacey] = playerChar;
+		dboard [game.player.spacex,game.player.spacey] = game.player.playerChar;
 
-		// place player char holding
-		foreach (Treatment treatment in game.player.holding)
+		// place char player holding
+		// only show if target space blank
+		if (dboard[game.player.targetx,game.player.targety] == BoardConstants.tcblank)
 		{
-			dboard[game.player.targetx,game.player.targety] = 
-		treatment.treatmentType.character;
-	}
+			foreach (Treatment treatment in game.player.holding)
+			{
+				dboard[game.player.targetx,game.player.targety] = 
+			treatment.treatmentType.character;
+			}
+		}
 
 		
 		// draw board
@@ -159,10 +152,47 @@ internal class Screen
 			for (int x=0; x< BoardConstants.boardWidth; x++){
 				line += dboard[x,y];
 			}
-		Console.WriteLine(line);
+			Console.WriteLine(line);
 		}
 		
+		// reset game flags that affect display
+		game.showBoard = false;
 	}		
+
+	void ShowHelp()
+	{
+		Console.WriteLine("");
+		Console.WriteLine("QUICK HELP");
+		Console.WriteLine("");
+		Console.WriteLine("asdw/Arrows  Move player");
+		Console.WriteLine("Space/Enter  Player action");
+		Console.WriteLine("?            Show this help");
+		Console.WriteLine("h            Show the board");
+		Console.WriteLine("");
+		Console.WriteLine("");
+
+	}
+
+	void ShowInformation()
+	{
+			// screen information
+			Console.WriteLine("Player Position: "+game.player.spacex+","+
+				game.player.spacey+" - "+GetSpaceDescription(game.player.spacex,game.player.spacey));
+			Console.WriteLine("Player Facing: "+game.player.targetx+","+game.player.targety+
+				" - "+GetSpaceDescription(game.player.targetx,game.player.targety));
+
+			// game information
+			Console.WriteLine(game.GetInformation());
+
+			// patient information (includes bodyparts and their treatments)
+
+			// player information (includes treatments)
+
+			// treatment holder information (includes treatments)
+
+
+		
+	}
 }
 
 

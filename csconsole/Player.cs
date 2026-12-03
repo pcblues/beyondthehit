@@ -8,6 +8,7 @@ internal class Player
 	internal int spacey;
 	internal int targetx;
 	internal int targety;
+	internal string playerChar = ">"; // initial facing
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity = 1;
 	internal int exhaustion;

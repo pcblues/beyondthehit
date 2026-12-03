@@ -9,7 +9,6 @@
                 "build",
                 "${workspaceFolder}/csconsole/beyondthehit.csproj",
                 "/property:GenerateFullPaths=true",
-                "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
             "problemMatcher": "$msCompile",
             "group": {
@@ -25,7 +24,6 @@
                 "publish",
                 "${workspaceFolder}/csconsole/csconsole.csproj",
                 "/property:GenerateFullPaths=true",
-                "/consoleloggerparameters:NoSummary;ForceNoAlign"
             ],
             "problemMatcher": "$msCompile"
         },

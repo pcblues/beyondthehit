@@ -1,5 +1,6 @@
 // File: Patient.cs
 // Author: 	Mark Osborne
+using System.ComponentModel;
 using System.IO.Pipelines;
 using System.Numerics;
 using System.Xml;
@@ -8,7 +9,7 @@ namespace beyondthehit;
 
 internal static class PatientConstants{
 
-	// body parts - bpt
+	// body part types - bpt
 	internal const int bptArmLeft     =1;
 	internal const int bptArmRight    =2;
 	internal const int bptLegLeft     =3;
@@ -18,20 +19,20 @@ internal static class PatientConstants{
 
 
 	// start positions
-	internal const int spHeadx        =6;
-	internal const int spHeady        =3;
-	internal const int spArmLeftx     =5;
-	internal const int spArmLefty     =4;
-	internal const int spLegLeftx     =5;
-	internal const int spLegLefty     =6;
-	internal const int spArmRightx    =7;
-	internal const int spArmRighty    =4;
-	internal const int spLegRightx    =7;
-	internal const int spLegRighty    =6;
-	internal const int spStomachx     =7;
-	internal const int spStomachy     =5;
-	internal const int spHeartx       =5;
-	internal const int spHearty       =5;
+	internal const int spHeadx        =5;
+	internal const int spHeady        =2;
+	internal const int spArmLeftx     =4;
+	internal const int spArmLefty     =3;
+	internal const int spLegLeftx     =4;
+	internal const int spLegLefty     =5;
+	internal const int spArmRightx    =6;
+	internal const int spArmRighty    =3;
+	internal const int spLegRightx    =6;
+	internal const int spLegRighty    =5;
+	internal const int spStomachx     =6;
+	internal const int spStomachy     =4;
+	internal const int spHeartx       =4;
+	internal const int spHearty       =4;
 
 }
 
@@ -50,7 +51,8 @@ class Patient
 	internal int heartAttackProbability;
 	internal List<BodyPart> bodyParts=[];
 
-	internal Patient(){
+	internal Patient()
+	{
 		// TODO create constants
 		bodyTemperature = 37;
 		bloodPressure = 0;
@@ -62,6 +64,15 @@ class Patient
 		hasCPR = false;
 		heartAttackProbability = 0;
 
+		// Add body parts
+		bodyParts.Add(new BodyPart(PatientConstants.bptArmLeft));
+		bodyParts.Add(new BodyPart(PatientConstants.bptArmRight));
+		bodyParts.Add(new BodyPart(PatientConstants.bptLegLeft));
+		bodyParts.Add(new BodyPart(PatientConstants.bptLegRight));
+		bodyParts.Add(new BodyPart(PatientConstants.bptStomach));
+		bodyParts.Add(new BodyPart(PatientConstants.bptHeart));
+
+		
 		
 
 	}
@@ -104,7 +115,7 @@ internal class BodyPart
 	internal Treatment holding = new();
 
 	// define the treatments that a body part accepts
-	internal Treatment[] accepts;
+	internal List<Treatment> accepts = [];
 
 
 	string BodyPartString(){
@@ -120,9 +131,7 @@ internal class BodyPart
 			"Bleeding Base Probability: "+bleedingBaseProbability.ToString();
 	}
 
-	BodyPart(int bpType){
-		accepts = new Treatment[TreatmentConstants.treatmentTypeCount] ;
-
+	internal BodyPart(int bpType){
 
 
 		if (bpType == PatientConstants.bptStomach) {

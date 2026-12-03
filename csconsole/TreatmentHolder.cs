@@ -44,6 +44,8 @@ internal class TreatmentHolder
 			starty = TreatmentConstants.spBenchy;
 			isEmpty = true;
 
+			// holds.Add(TreatmentType)
+
 			// put the treatments that this treatmentholder can carry
 			
 			//holds[0] = new TreatmentType(TreatmentConstants.ttAntibiotic);

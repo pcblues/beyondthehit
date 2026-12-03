@@ -15,20 +15,20 @@ static class TreatmentConstants {
 
 
 	// TreatmentHolder positions
-	internal const int spSinkx = 2;
-	internal const int spSinky = 4;
-	internal const int spBenchx = 2;
-	internal const int spBenchy = 5;
-	internal const int spMicrowavex = 2;
-	internal const int spMicrowavey = 6;
-	internal const int spTreatment1x = 10;
-	internal const int spTreatment1y = 4;
-	internal const int spTreatment2x = 10;
-	internal const int spTreatment2y = 5;
-	internal const int spTreatment3x = 10;
-	internal const int spTreatment3y = 6;
-	internal const int spTreatment4x = 10;
-	internal const int spTreatment4y = 7;
+	internal const int spSinkx = 1;
+	internal const int spSinky = 3;
+	internal const int spBenchx = 1;
+	internal const int spBenchy = 4;
+	internal const int spMicrowavex = 1;
+	internal const int spMicrowavey = 5;
+	internal const int spTreatment1x = 9;
+	internal const int spTreatment1y = 3;
+	internal const int spTreatment2x = 9;
+	internal const int spTreatment2y = 4;
+	internal const int spTreatment3x = 9;
+	internal const int spTreatment3y = 5;
+	internal const int spTreatment4x = 9;
+	internal const int spTreatment4y = 6;
 
 
 	// TreatmentHolderType - th
@@ -52,7 +52,7 @@ static class TreatmentConstants {
 	internal const int ttGauze        =23;
 	internal const int ttAntiseptic   =24;
 	internal const int ttAntibiotic   =25;
-	internal const int ttDefib        =26;
+	internal const int ttDefib        =26; // only one
 
 	internal const int treatmentTypeCount =6;
 

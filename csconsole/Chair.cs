@@ -7,8 +7,8 @@ internal static class ChairConstants
 	internal const string ccChair = "h";
 
 	// Chair position
-	internal const int spChairx = 2;
-	internal const int  spChairy =7;
+	internal const int spChairx = 1;
+	internal const int  spChairy =6;
 
 	
 }

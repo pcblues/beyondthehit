@@ -44,7 +44,7 @@ internal class Screen
 		
 		// check if chair
 		if (this.game.chair.startx==x && this.game.chair.starty == y ){
-			desc = desc + " - " + this.game.chair.title;
+			desc = this.game.chair.title;
 		}
 		
 		// check if treatment here
@@ -65,7 +65,7 @@ internal class Screen
 		
 		
 		// check if bodypart here
-		for (int z=0; z<PatientConstants.bodyPartCount; z++) {
+		for (int z=0; z<game.patient.bodyParts.Count; z++) {
 			if (game.patient.bodyParts[z].startx == x && 
 				game.patient.bodyParts[z].starty==y) {
 					desc = desc + " - " + game.patient.bodyParts[z].space.description;
@@ -73,7 +73,7 @@ internal class Screen
 		}
 
 		// check board space
-		desc = desc + " ("+game.board.bspaces[x,y].description+")";
+		if (desc=="") desc = game.board.bspaces[x,y].description;
 		return desc;
 	}
 
@@ -112,7 +112,7 @@ internal class Screen
 		}
 
 		// show body parts
-		for (int x=0; x< BoardConstants.boardWidth; x++){
+		for (int x=0; x< game.patient.bodyParts.Count; x++){
 				dboard[game.patient.bodyParts[x].startx,game.patient.bodyParts[x].starty] =
 					game.patient.bodyParts[x].space.character;
 		}

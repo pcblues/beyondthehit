@@ -38,9 +38,10 @@ internal class Game
 
 	internal Player player = new();
 	internal Patient patient = new();
+	internal List<TreatmentType> treatmentTypes = [];
 	internal List<Treatment> treatments = [];
 	internal List<TreatmentHolder> treatmentHolders =  [];
-	internal BodyPart[] bodyParts = new  BodyPart[PatientConstants.bodyPartCount];
+	internal List<BodyPart> bodyParts = [];
 	internal Chair chair = new();
 	
 	internal string debugMsg = "" ;
@@ -54,6 +55,43 @@ internal class Game
 		board = new Board();
 
 		InitPatientHealth();
+
+		// Add TreatmentTypes
+		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
+		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttBandage));
+		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttGauze));
+		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
+		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
+		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttDefib));
+
+
+		// Add Treatments
+
+
+
+		// Add TreatmentHolders
+		// depending on level
+		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtBench));
+		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtMicrowave));
+		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtSink));
+		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment1));
+		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment2));
+		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment3));
+		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment4));
+
+		if (currentLevel == level1)
+		{
+			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTourniquet));
+			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtBandage));
+			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtGauze));			
+		}
+		if (currentLevel == level2)
+		{
+			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtAntiseptic));
+			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtAntibiotics));
+		}
+
+
 
 	}
 

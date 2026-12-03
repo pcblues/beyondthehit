@@ -14,8 +14,11 @@
             "args": [],
             "cwd": "${workspaceFolder}/csconsole",
             // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console
+            // MDO 10.11.2026 - which works?
             //"console": "externalTerminal",
-            "console": "internalConsole",
+            // "console": "internalConsole",
+            "console": "integratedTerminal",
+            
             "stopAtEntry": false
         },
         {

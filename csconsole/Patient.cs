@@ -15,7 +15,7 @@ internal static class PatientConstants{
 	internal const int bptLegLeft     =3;
 	internal const int bptLegRight    =4;
 	internal const int bptStomach     =5;
-	internal const int bptHeart 		 =6;
+	internal const int bptHeart 	  =6;
 
 
 	// start positions

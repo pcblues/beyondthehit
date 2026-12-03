@@ -48,14 +48,14 @@ internal class Screen
 		}
 		
 		// check if treatment here
-		for (int z=0; z<TreatmentConstants.treatmentCount;z++) {
+		for (int z=0; z<game.treatments.Count;z++) {
 			if (this.game.treatments[z].x == x && this.game.treatments[z].y==y ) {
 				desc = desc + " - " + this.game.treatments[z].treatmentType.title ;
 			}
 		}
 
 		// check if treatmentholder here
-		for (int z=0; z<TreatmentConstants.treatmentHolderCount; z++) {
+		for (int z=0; z<this.game.treatmentHolders.Count; z++) {
 			if (this.game.treatmentHolders[z].startx == x && 
 				this.game.treatmentHolders[z].starty == y && this.game.treatmentHolders[z].isEmpty == false) {
 				desc = desc + " - " + game.treatmentHolders[z].title ;
@@ -118,12 +118,12 @@ internal class Screen
 		}
 
 		// show treatmentholders
-		for (int x=0; x< TreatmentConstants.treatmentHolderCount; x++){
+		for (int x=0; x< game.treatmentHolders.Count; x++){
 			dboard[game.treatmentHolders[x].startx, game.treatmentHolders[x].starty] = game.treatmentHolders[x].space.character;
 		}
 
 		// show treatments
-		for (int x=0; x< TreatmentConstants.treatmentHolderCount; x++){
+		for (int x=0; x< game.treatments.Count; x++){
 			dboard[game.treatments[x].x, game.treatments[x].y] = game.treatments[x].space.character;
 		}
 

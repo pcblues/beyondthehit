@@ -7,7 +7,6 @@ using System.Xml;
 namespace beyondthehit;
 
 internal static class PatientConstants{
-	internal const int bodyPartCount = 6;
 
 	// body parts - bpt
 	internal const int bptArmLeft     =1;

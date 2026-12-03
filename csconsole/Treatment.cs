@@ -3,9 +3,6 @@
 namespace beyondthehit;
 
 static class TreatmentConstants {
-	internal const int treatmentCount = 50;
-	internal const int treatmentHolderCount = 50;
-
 	// thc - TreatmentHolder character
 
 	internal const string thcBench      ="=";

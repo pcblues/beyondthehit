@@ -1,7 +1,5 @@
 // File: Screen.cs
 // Author: 	Mark Osborne
-using System;
-
 namespace beyondthehit;
 
 
@@ -118,7 +116,7 @@ internal class Screen
 		}
 
 		// show body parts
-		foreach (BodyPart bodyPart in game.bodyParts)
+		foreach (BodyPart bodyPart in game.patient.bodyParts)
 		{
 			dboard[bodyPart.startx,bodyPart.starty] =
 				bodyPart.space.character;

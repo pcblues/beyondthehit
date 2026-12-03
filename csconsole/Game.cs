@@ -23,6 +23,7 @@ internal class Game
 
 	internal bool showHints = false;
 
+	internal bool gameOver = false;
 
 	internal UIScreen uiscreen ;
 
@@ -41,7 +42,6 @@ internal class Game
 	internal List<TreatmentType> treatmentTypes = [];
 	internal List<Treatment> treatments = [];
 	internal List<TreatmentHolder> treatmentHolders =  [];
-	internal List<BodyPart> bodyParts = [];
 	internal Chair chair = new();
 	
 	internal string debugMsg = "" ;
@@ -101,11 +101,14 @@ internal class Game
 	}
 
 	internal void GameLoop(){
-		screen.DrawScreen();
-		lastInput = input;
-		input = GetInput();
-		ProcessPlayer();
-		ProcessGame();
+		while (!gameOver)
+		{
+			screen.DrawScreen();
+			lastInput = input;
+			input = GetInput();
+			ProcessPlayer();
+			ProcessGame();			
+		}
 	}
 
 	// update values, etc.
@@ -117,13 +120,13 @@ internal class Game
 	}
 
 	internal void ProcessAction() {
+	// base action on contents of facing square and currently holding
 
 	}
 
 	// move or process action
 	internal void ProcessPlayer(){
 		if (input != noInput) {
-			// base action on contents of facing square and currently holding
 			if (input == doAction) {
 				ProcessAction();
 			}
@@ -182,8 +185,9 @@ internal class Game
 	internal int GetInput() {
 		// allow UI input for mobile devices later
 
-		//int thisInput = noInput;
-		int thisInput = Console.Read();
+		
+		ConsoleKeyInfo thisKey = Console.ReadKey(intercept:false);
+		int thisInput = (int)thisKey.Key;
 
 		if (thisInput == KeyCodes.KEY_A || thisInput == KeyCodes.KEY_LEFT ) {
 			thisInput = moveLeft;

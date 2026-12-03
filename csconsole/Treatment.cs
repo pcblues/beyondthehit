@@ -48,7 +48,7 @@ static class TreatmentConstants {
 
 	// Treatment Type - tt
 
-	internal const int ttNone 		  =20;
+	//internal const int ttNone 		  =20;
 	internal const int ttTourniquet   =21;
 	internal const int ttBandage      =22;
 	internal const int ttGauze        =23;

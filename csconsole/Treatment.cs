@@ -47,6 +47,8 @@ static class TreatmentConstants {
 	internal const int thtTreatment4     =43;
 
 	// Treatment Type - tt
+
+	internal const int ttNone 		  =20;
 	internal const int ttTourniquet   =21;
 	internal const int ttBandage      =22;
 	internal const int ttGauze        =23;
@@ -54,7 +56,8 @@ static class TreatmentConstants {
 	internal const int ttAntibiotic   =25;
 	internal const int ttDefib        =26; // only one
 
-	internal const int treatmentTypeCount =6;
+
+
 
 
 }
@@ -64,52 +67,64 @@ internal class  TreatmentType{
 	internal int ttype;
 	internal string title;
 	internal string description;
+	internal string character;
 
 	internal TreatmentType(){
 		ttype = 0;
 		title = "Unknown";
 		description = "Unknown";
+		character = "?";
 	}
 	internal TreatmentType(int treatmentType)
 	{
 		ttype = 0;
 		title = "Unknown";
 		description = "Unknown";
+		character = "?";
 
 		if (treatmentType == TreatmentConstants.ttTourniquet) {
 			ttype = TreatmentConstants.ttTourniquet;
 			title = "Tourniquet";
 			description = "Apply to limbs to cut blood supply.";
+			character = BoardConstants.tctorniquet;
 		} else if (treatmentType == TreatmentConstants.ttBandage) {
 			ttype = TreatmentConstants.ttBandage;
 			title = "Bandage";
 			description = "Apply to limbs (not compound fractures) to prevent blood loss.";
+			character = BoardConstants.tcbandage;
 		} else if (treatmentType == TreatmentConstants.ttGauze) {
 			ttype = TreatmentConstants.ttGauze;
 			title = "Gauze and Bandage";
 			description = "Apply to stomach and compound fractures to prevent blood loss.";
+			character = BoardConstants.tcgauze;
 		} else if (treatmentType == TreatmentConstants.ttAntiseptic) {
 			ttype = TreatmentConstants.ttAntiseptic;
 			title = "Antiseptic";
 			description = "Apply to limbs to staunch infection.";
+			character = BoardConstants.tcantiseptic;
 		} else if (treatmentType == TreatmentConstants.ttAntibiotic) {
 			ttype = TreatmentConstants.ttAntibiotic;
 			title = "Antibiotic";
 			description = "Apply to stomach to stop infection of whole body.";
+			character = BoardConstants.tcantibiotics;
 		} else if (treatmentType == TreatmentConstants.ttDefib) {
 			ttype = TreatmentConstants.ttDefib;
 			title = "Defibrillator";
 			description = "Apply to heart to restart it.";
+			character = BoardConstants.tcdefib;
 		}
 	}
 }
 
 
-internal class Treatment{
-	internal TreatmentType treatmentType= new();
-	internal BoardSpace space = new();
-	internal int x = -1;
-	internal int y = -1;
+internal class Treatment(int treatmentTypeID){
+
+	internal TreatmentType treatmentType= new TreatmentType(treatmentTypeID);
+	
+	// do we need these if they are carried by player, bodypart, treatmentholder?
+	//internal BoardSpace space = new();
+	//internal int x = -1;
+	//internal int y = -1;
 
 }
 

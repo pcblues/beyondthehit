@@ -47,29 +47,36 @@ internal class Screen
 			desc = this.game.chair.title;
 		}
 		
-		// check if treatment here
-		for (int z=0; z<game.treatments.Count;z++) {
-			if (this.game.treatments[z].x == x && this.game.treatments[z].y==y ) {
-				desc = desc + " - " + this.game.treatments[z].treatmentType.title ;
-			}
-		}
 
 		// check if treatmentholder here
-		for (int z=0; z<this.game.treatmentHolders.Count; z++) {
-			if (this.game.treatmentHolders[z].startx == x && 
-				this.game.treatmentHolders[z].starty == y && this.game.treatmentHolders[z].isEmpty == false) {
-				desc = desc + " - " + game.treatmentHolders[z].title ;
+		foreach (TreatmentHolder treatmentHolder in game.treatmentHolders){
+			if (treatmentHolder.startx == x && 
+				treatmentHolder.starty == y && 
+				treatmentHolder.isEmpty == false) {
+				desc = desc + " - " + treatmentHolder.title ;
+				foreach (Treatment treatment in treatmentHolder.holding)
+				{
+					desc = desc + Environment.NewLine +
+					"  - " + treatment.treatmentType.description;
+				}
+
 			}
 		}
 
 		
 		
 		// check if bodypart here
-		for (int z=0; z<game.patient.bodyParts.Count; z++) {
-			if (game.patient.bodyParts[z].startx == x && 
-				game.patient.bodyParts[z].starty==y) {
-					desc = desc + " - " + game.patient.bodyParts[z].space.description;
+		foreach (BodyPart bodyPart in game.patient.bodyParts)
+		{
+			if (bodyPart.startx == x && 
+				bodyPart.starty==y) {
+					desc = desc + " - " + bodyPart.space.description;
+				foreach (Treatment treatment in bodyPart.holding)
+				{
+					desc = desc + Environment.NewLine +
+					"  - " + treatment.treatmentType.description;
 				}
+			}
 		}
 
 		// check board space
@@ -102,7 +109,6 @@ internal class Screen
 			playerChar = BoardConstants.pcplayerup;
 		}
 
-
 		// draw board
 		for (int y=0; y< BoardConstants.boardHeight; y++) {
 			for (int x=0; x< BoardConstants.boardWidth; x++){
@@ -112,26 +118,42 @@ internal class Screen
 		}
 
 		// show body parts
-		for (int x=0; x< game.patient.bodyParts.Count; x++){
-				dboard[game.patient.bodyParts[x].startx,game.patient.bodyParts[x].starty] =
-					game.patient.bodyParts[x].space.character;
+		foreach (BodyPart bodyPart in game.bodyParts)
+		{
+			dboard[bodyPart.startx,bodyPart.starty] =
+				bodyPart.space.character;
+			foreach (Treatment treatment in bodyPart.holding)
+			{
+				dboard[bodyPart.startx,bodyPart.starty] = 
+				treatment.treatmentType.character;
+			}
 		}
 
 		// show treatmentholders
-		for (int x=0; x< game.treatmentHolders.Count; x++){
-			dboard[game.treatmentHolders[x].startx, game.treatmentHolders[x].starty] = game.treatmentHolders[x].space.character;
+		foreach (TreatmentHolder treatmentHolder in game.treatmentHolders)
+		{
+			dboard[treatmentHolder.startx, treatmentHolder.starty] = treatmentHolder.space.character;
+			foreach (Treatment treatment in treatmentHolder.holding)
+			{
+				dboard[treatmentHolder.startx,treatmentHolder.starty] = 
+				treatment.treatmentType.character;
+			}
 		}
 
-		// show treatments
-		for (int x=0; x< game.treatments.Count; x++){
-			dboard[game.treatments[x].x, game.treatments[x].y] = game.treatments[x].space.character;
-		}
 
 		// show chair
 		dboard[game.chair.startx,game.chair.starty] = game.chair.space.character;
 					
 		// place player char
 		dboard [game.player.spacex,game.player.spacey] = playerChar;
+
+		// place player char holding
+		foreach (Treatment treatment in game.player.holding)
+		{
+			dboard[game.player.targetx,game.player.targety] = 
+		treatment.treatmentType.character;
+	}
+
 		
 		// draw board
 		for (int y=0; y< BoardConstants.boardHeight; y++) {

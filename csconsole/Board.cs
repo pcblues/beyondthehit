@@ -57,11 +57,13 @@ internal static class BoardConstants
 	internal const string tcblank       = " ";
 	internal const string tchead        = "@";
 
+	
 	internal const string tcbandage = "B";
 	internal const string tcgauze = "G";
 	internal const string tctorniquet = "T";
 	internal const string tcantibiotics = "A";
 	internal const string tcantiseptic = "S";
+	internal const string tcdefib = "D";
 
 	// pc - player character
 	internal const string pcplayerup    = "^";

@@ -112,10 +112,11 @@ internal class BodyPart
 	internal int infectionRate = 0;
 	internal int infectionBaseProbability = 0;
 	internal int bleedingBaseProbability = 0;
-	internal Treatment holding = new();
+	internal List<Treatment> holding = [];
+	internal int holdingCapacity = 1;
 
 	// define the treatments that a body part accepts
-	internal List<Treatment> accepts = [];
+	internal List<TreatmentType> holds = [];
 
 
 	string BodyPartString(){
@@ -143,6 +144,7 @@ internal class BodyPart
 			starty = PatientConstants.spStomachy;
 
 			// add treatments body part accepts
+			holds.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
 
 		} else 	if (bpType == PatientConstants.bptHeart) {
 			bodyParttype = bpType;
@@ -153,6 +155,7 @@ internal class BodyPart
 			starty = PatientConstants.spHearty;
 
 			// add treatments body part accepts
+			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
 
 		} else 	if (bpType == PatientConstants.bptArmLeft) {
 			bodyParttype = bpType;
@@ -163,6 +166,10 @@ internal class BodyPart
 			starty = PatientConstants.spArmLefty;
 
 			// add treatments body part accepts
+			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
+			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
+			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
+			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
 
 		} else 	if (bpType == PatientConstants.bptArmRight) {
 			bodyParttype = bpType;
@@ -174,6 +181,10 @@ internal class BodyPart
 			starty = PatientConstants.spArmRighty;
 
 			// add treatments body part accepts
+			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
+			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
+			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
+			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
 
 		} else 	if (bpType == PatientConstants.bptLegLeft) {
 			bodyParttype = bpType;
@@ -184,16 +195,24 @@ internal class BodyPart
 			starty = PatientConstants.spLegLefty;
 
 			// add treatments body part accepts
+			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
+			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
+			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
+			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
 
 		} else 	if (bpType == PatientConstants.bptLegRight) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tclegright;
-			space.description = "StomLegRightach";
+			space.description = "LegRight";
 			space.spaceType = BoardConstants.stlegRight;
 			startx = PatientConstants.spLegRightx;
 			starty = PatientConstants.spLegRighty;
 
 			// add treatments body part accepts
+			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
+			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
+			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
+			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
 		}
 		
 	}

@@ -169,7 +169,7 @@ internal class  UIPatient{
 
 
 internal class  UITreatmentTablePosition{
-	internal Treatment treatment = new();
+	//internal Treatment treatment = new();
 }
 
 internal class  UIChair{

@@ -56,22 +56,16 @@ internal class Game
 
 		InitPatientHealth();
 
-		// Add TreatmentTypes
-		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
-		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttBandage));
-		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttGauze));
-		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
-		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
-		treatmentTypes.Add(new TreatmentType(TreatmentConstants.ttDefib));
 
 
-		// Add Treatments
 
 
 
 		// Add TreatmentHolders
 		// depending on level
-		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtBench));
+		TreatmentHolder bench = new TreatmentHolder(TreatmentConstants.thtBench);
+		treatmentHolders.Add(bench);
+
 		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtMicrowave));
 		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtSink));
 		treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTreatment1));
@@ -84,6 +78,17 @@ internal class Game
 			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtTourniquet));
 			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtBandage));
 			treatmentHolders.Add(new TreatmentHolder(TreatmentConstants.thtGauze));			
+
+			// Add Treatments to bench
+			bench.holding.Add(new Treatment(TreatmentConstants.ttTourniquet));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttGauze));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttDefib));
+
+
 		}
 		if (currentLevel == level2)
 		{

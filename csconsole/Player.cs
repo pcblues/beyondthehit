@@ -8,7 +8,8 @@ internal class Player
 	internal int spacey;
 	internal int targetx;
 	internal int targety;
-	internal int carrying;
+	internal List<Treatment> holding = [];
+	internal int holdingCapacity = 1;
 	internal int exhaustion;
 	internal bool isSitting;
 
@@ -18,10 +19,7 @@ internal class Player
 		spacey = ChairConstants.spChairy;
 		targetx = spacex + 1;
 		targety = spacey;
-		carrying = -1000;
 		exhaustion = -1000;
-		
-
 	}
 }
 

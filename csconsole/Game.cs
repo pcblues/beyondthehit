@@ -274,11 +274,11 @@ internal class Game
 		{
 			if (bodyPart.startx == x && 
 				bodyPart.starty==y) {
-				desc = desc + " - " + bodyPart.space.description;
+				desc = desc + bodyPart.space.description+Environment.NewLine;
 				foreach (Treatment treatment in bodyPart.holding)
 				{
 					desc = desc + 
-					"  - " + treatment.treatmentType.description+
+					treatment.treatmentType.description+
 					Environment.NewLine;
 				}
 			}
@@ -374,13 +374,12 @@ internal class Game
 					player.spacey+" - "+GetSpaceDescription(player.spacex,player.spacey)+
 					Environment.NewLine;
 			information += "Player Facing: "+player.targetx+","+player.targety+
-					" - "+GetSpaceDescription(player.targetx,player.targety)+
-					Environment.NewLine;
+					" - "+ GetSpaceDescription(player.targetx,player.targety);
 			
 		}
 
 		return information;
-	}
+	} 
 
 }
 

@@ -257,18 +257,17 @@ internal class Game
 		// check if treatmentholder here
 		foreach (TreatmentHolder treatmentHolder in treatmentHolders){
 			if (treatmentHolder.startx == x && 
-				treatmentHolder.starty == y && 
-				treatmentHolder.isEmpty == false) {
-				desc = desc + " - " + treatmentHolder.title ;
+				treatmentHolder.starty == y ) {
+				desc += treatmentHolder.GetInformation("");
 				foreach (Treatment treatment in treatmentHolder.holding)
 				{
-					desc = desc + Environment.NewLine +
-					"  - " + treatment.treatmentType.description;
+					//desc += "  - " + treatment.treatmentType.description+
+					//Environment.NewLine;
+					desc += treatment.GetInformation("    ");
 				}
 			}
 		}
 
-		
 		
 		// check if bodypart here
 		foreach (BodyPart bodyPart in patient.bodyParts)
@@ -278,8 +277,9 @@ internal class Game
 				desc = desc + " - " + bodyPart.space.description;
 				foreach (Treatment treatment in bodyPart.holding)
 				{
-					desc = desc + Environment.NewLine +
-					"  - " + treatment.treatmentType.description;
+					desc = desc + 
+					"  - " + treatment.treatmentType.description+
+					Environment.NewLine;
 				}
 			}
 		}
@@ -293,7 +293,7 @@ internal class Game
 
 	internal String GetInformation()
 	{
-		string information = "";
+		string information = Environment.NewLine;
 		string spacer = "    ";
 
 		if (input == KeyCodes.KEY_TICK||
@@ -315,8 +315,8 @@ internal class Game
 			information += "TREATMENT HOLDERS:" + Environment.NewLine + Environment.NewLine;
 			foreach (TreatmentHolder treatmentHolder in treatmentHolders)
 			{
-				information += treatmentHolder.title+" ("+treatmentHolder.space.character+
-					") "+ treatmentHolder.description  + Environment.NewLine;
+				information += treatmentHolder.GetInformation("");
+
 				foreach (Treatment treatment in treatmentHolder.holding)
 				{
 					information += treatment.GetInformation(spacer);

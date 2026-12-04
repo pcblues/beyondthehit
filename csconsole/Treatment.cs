@@ -130,8 +130,8 @@ internal class Treatment(int treatmentTypeID){
 	internal string GetInformation(string spacer)
 	{
 		string information = spacer +treatmentType.title +
-			" ("+treatmentType.character+") " + Environment.NewLine +
-			spacer+spacer+treatmentType.description +	Environment.NewLine;
+			" ("+treatmentType.character+") " +
+			treatmentType.description +	Environment.NewLine;
 		information += spacer+spacer+"[Other characteristics]" + Environment.NewLine;
 		return information;
 	}

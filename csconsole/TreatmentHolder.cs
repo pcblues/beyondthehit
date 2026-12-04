@@ -170,12 +170,18 @@ internal class TreatmentHolder
 			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
 
 		}
-
-
-
-
-
 	}
+	
+	internal string GetInformation(string spacer)
+		{
+			
+			string information = title+" ("+space.character+
+					") "+ description  + Environment.NewLine;							
+			return information;
+		}
+
+
+	
 
 
 

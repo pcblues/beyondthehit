@@ -17,7 +17,7 @@ internal class Screen
 	{
 		
 		if (isProtoType == true) { // it knows true = 1
-			Console.WriteLine("Prototype UI");
+			//Console.WriteLine("Prototype UI");
 		}
 
 		if (game.showHelp)
@@ -26,55 +26,8 @@ internal class Screen
 			ShowHelp();
 		} else 
 		{
-
-			ShowInformation();
 			DrawBoard();
 		}
-	}
-
-	string GetSpaceDescription(int x, int y)
-	{
-		string desc = "";
-		
-		// check if chair
-		if (this.game.chair.startx==x && this.game.chair.starty == y ){
-			desc = this.game.chair.title;
-		}
-		
-
-		// check if treatmentholder here
-		foreach (TreatmentHolder treatmentHolder in game.treatmentHolders){
-			if (treatmentHolder.startx == x && 
-				treatmentHolder.starty == y && 
-				treatmentHolder.isEmpty == false) {
-				desc = desc + " - " + treatmentHolder.title ;
-				foreach (Treatment treatment in treatmentHolder.holding)
-				{
-					desc = desc + Environment.NewLine +
-					"  - " + treatment.treatmentType.description;
-				}
-			}
-		}
-
-		
-		
-		// check if bodypart here
-		foreach (BodyPart bodyPart in game.patient.bodyParts)
-		{
-			if (bodyPart.startx == x && 
-				bodyPart.starty==y) {
-				desc = desc + " - " + bodyPart.space.description;
-				foreach (Treatment treatment in bodyPart.holding)
-				{
-					desc = desc + Environment.NewLine +
-					"  - " + treatment.treatmentType.description;
-				}
-			}
-		}
-
-		// check board space
-		if (desc=="") desc = game.board.bspaces[x,y].description;
-		return desc;
 	}
 
 
@@ -145,7 +98,9 @@ internal class Screen
 			}
 		}
 
-		
+		ShowInformation();
+
+
 		// draw board
 		for (int y=0; y< BoardConstants.boardHeight; y++) {
 			string line="";
@@ -168,28 +123,26 @@ internal class Screen
 		Console.WriteLine("Space/Enter  Player action");
 		Console.WriteLine("?            Show this help");
 		Console.WriteLine("h            Show the board");
-		Console.WriteLine("");
+		Console.WriteLine("`            Show all information");
+		Console.WriteLine("1            Show Game information");
+		Console.WriteLine("2            Show Player information");
+		Console.WriteLine("3            Show Patient information");
+		Console.WriteLine("4            Show Left Arm information");
+		Console.WriteLine("5            Show Right Arm information");
+		Console.WriteLine("6            Show Left Leg information");
+		Console.WriteLine("7            Show Right Leg information");
+		Console.WriteLine("8            Show Stomach information");
+		Console.WriteLine("9            Show Heart information");
+		Console.WriteLine("0            Show Treatment Holder information");
 		Console.WriteLine("");
 
 	}
 
 	void ShowInformation()
 	{
-			// screen information
-			Console.WriteLine("Player Position: "+game.player.spacex+","+
-				game.player.spacey+" - "+GetSpaceDescription(game.player.spacex,game.player.spacey));
-			Console.WriteLine("Player Facing: "+game.player.targetx+","+game.player.targety+
-				" - "+GetSpaceDescription(game.player.targetx,game.player.targety));
 
 			// game information
 			Console.WriteLine(game.GetInformation());
-
-			// patient information (includes bodyparts and their treatments)
-
-			// player information (includes treatments)
-
-			// treatment holder information (includes treatments)
-
 
 		
 	}

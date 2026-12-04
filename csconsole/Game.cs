@@ -181,10 +181,10 @@ internal class Game
 						player.spacey += possibley;
 
 					}
+					// change facing only if trying to move, even if not moving
+					player.targetx = player.spacex+possiblex;
+					player.targety = player.spacey+possibley;
 				}
-				// change facing anyway				
-				player.targetx = player.spacex+possiblex;
-				player.targety = player.spacey+possibley;
 
 				// select player char if player moved
 				if (player.spacex-player.targetx<0) {
@@ -244,15 +244,141 @@ internal class Game
 
 	}
 
+	string GetSpaceDescription(int x, int y)
+	{
+		string desc = "";
+
+		// check if chair
+		if (chair.startx==x && chair.starty == y ){
+			desc = chair.title;
+		}
+		
+
+		// check if treatmentholder here
+		foreach (TreatmentHolder treatmentHolder in treatmentHolders){
+			if (treatmentHolder.startx == x && 
+				treatmentHolder.starty == y && 
+				treatmentHolder.isEmpty == false) {
+				desc = desc + " - " + treatmentHolder.title ;
+				foreach (Treatment treatment in treatmentHolder.holding)
+				{
+					desc = desc + Environment.NewLine +
+					"  - " + treatment.treatmentType.description;
+				}
+			}
+		}
+
+		
+		
+		// check if bodypart here
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			if (bodyPart.startx == x && 
+				bodyPart.starty==y) {
+				desc = desc + " - " + bodyPart.space.description;
+				foreach (Treatment treatment in bodyPart.holding)
+				{
+					desc = desc + Environment.NewLine +
+					"  - " + treatment.treatmentType.description;
+				}
+			}
+		}
+
+		// check board space
+		if (desc=="") desc = board.bspaces[x,y].description;
+		return desc;
+	}
+
+
+
 	internal String GetInformation()
 	{
 		string information = "";
-		information += "Debug Message: "+ debugMsg + Environment.NewLine;
-		information += "Time elapsed: "+ timeElapsed + Environment.NewLine;
-		information += "Current Level: "+ currentLevel.ToString() + Environment.NewLine;
-		information += "Start Time: "+ startTime.ToString() + Environment.NewLine;
-		information += "Show Hints: "+ showHints.ToString() + Environment.NewLine;
-		information += Environment.NewLine;
+		string spacer = "    ";
+
+		if (input == KeyCodes.KEY_TICK||
+			input == KeyCodes.KEY_1)
+		{
+			information += "GAME INFORMATION:" + Environment.NewLine + Environment.NewLine;
+			information += "Debug Message: "+ debugMsg + Environment.NewLine;
+			information += "Time elapsed: "+ timeElapsed + Environment.NewLine;
+			information += "Current Level: "+ currentLevel.ToString() + Environment.NewLine;
+			information += "Start Time: "+ startTime.ToString() + Environment.NewLine;
+			information += "Show Hints: "+ showHints.ToString() + Environment.NewLine;
+			information += Environment.NewLine + Environment.NewLine;
+			
+		}
+
+		if (input == KeyCodes.KEY_TICK||
+			input == KeyCodes.KEY_0 )
+		{
+			information += "TREATMENT HOLDERS:" + Environment.NewLine + Environment.NewLine;
+			foreach (TreatmentHolder treatmentHolder in treatmentHolders)
+			{
+				information += treatmentHolder.title+" ("+treatmentHolder.space.character+
+					") "+ treatmentHolder.description  + Environment.NewLine;
+				foreach (Treatment treatment in treatmentHolder.holding)
+				{
+					information += treatment.GetInformation(spacer);
+				}
+				information += Environment.NewLine;
+			}
+			information += Environment.NewLine;
+		
+		}
+		if (input == KeyCodes.KEY_TICK ||
+			input == KeyCodes.KEY_3 )
+		{
+			information += "PATIENT:" + Environment.NewLine + Environment.NewLine;
+			information += patient.GetInformation(spacer);
+			information += Environment.NewLine;
+		}
+
+
+			if (input == KeyCodes.KEY_TICK ||
+				input == KeyCodes.KEY_4  ||
+				input == KeyCodes.KEY_5  ||
+				input == KeyCodes.KEY_6  ||
+				input == KeyCodes.KEY_7  ||
+				input == KeyCodes.KEY_8 ||
+				input == KeyCodes.KEY_9)
+				information += "BODY PART:" + Environment.NewLine + Environment.NewLine;
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			if (input == KeyCodes.KEY_TICK ||
+				(input == KeyCodes.KEY_4 &&
+				bodyPart.bodyParttype==PatientConstants.bptArmLeft) ||
+				(input == KeyCodes.KEY_5 &&
+				bodyPart.bodyParttype==PatientConstants.bptArmRight) ||
+				(input == KeyCodes.KEY_6 &&
+				bodyPart.bodyParttype==PatientConstants.bptLegLeft) ||
+				(input == KeyCodes.KEY_7 &&
+				bodyPart.bodyParttype==PatientConstants.bptLegRight) ||
+				(input == KeyCodes.KEY_8 &&
+				bodyPart.bodyParttype==PatientConstants.bptStomach) ||
+				(input == KeyCodes.KEY_9 &&
+				bodyPart.bodyParttype==PatientConstants.bptHeart) 
+				)
+			{
+			information += bodyPart.GetInformation(spacer);				
+			}
+
+		}
+
+		if (input == KeyCodes.KEY_TICK||
+			input == KeyCodes.KEY_2)
+		{
+			information += "PLAYER:" + Environment.NewLine + Environment.NewLine;
+			information += player.GetInformation(spacer);
+			information += "Player Position: "+player.spacex+","+
+					player.spacey+" - "+GetSpaceDescription(player.spacex,player.spacey)+
+					Environment.NewLine;
+			information += "Player Facing: "+player.targetx+","+player.targety+
+					" - "+GetSpaceDescription(player.targetx,player.targety)+
+					Environment.NewLine;
+			
+		}
+
 		return information;
 	}
 

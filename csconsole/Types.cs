@@ -25,6 +25,7 @@ internal const int     KEY_DELETE       =46;
 internal const int     KEY_DIVIDE       = 47;
 internal const int 	   KEY_QMARK 		= 63;
 internal const int     KEY_0            =48;
+internal const int     KEY_TICK         =96;
 internal const int     KEY_1            =49;
 internal const int     KEY_2            =50;
 internal const int     KEY_3            =51;

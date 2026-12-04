@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.IO.Pipelines;
 using System.Numerics;
 using System.Xml;
+using Microsoft.VisualBasic;
 
 namespace beyondthehit;
 
@@ -77,7 +78,7 @@ class Patient
 
 	}
 
-	string PatientStatus(){
+	internal string PatientStatus(){
 
 		return 
 			"Body Temperature: "+ bodyTemperature.ToString()+"\n"+
@@ -89,6 +90,13 @@ class Patient
 			"Antibiotic Timer: "+ antibioticTimer.ToString()+"\n"+
 			"Has CPR: "+ hasCPR.ToString()+"\n"+
 			"Heart Attack Probability: "+ heartAttackProbability.ToString();
+	}
+	internal string GetInformation(string spacer)
+	{
+		string information = "";
+		information += PatientStatus() + Environment.NewLine;
+		return information;
+		
 	}
 }
 
@@ -119,17 +127,17 @@ internal class BodyPart
 	internal List<TreatmentType> holds = [];
 
 
-	string BodyPartString(){
+	string BodyPartString(string spacer){
 		return 
-			"Health: "+health.ToString()+"\n"+
-			"Is Alive: "+ isAlive.ToString()+"\n"+
-			"Is Bleeding: "+isBleeding.ToString()+"\n"+
-			"Is Tourniqued: "+isTourniqued.ToString()+"\n"+
-			"Is Infected: "+isInfected.ToString()+"\n"+
-			"Bleed Rate: "+bleedRate.ToString()+"\n"+
-			"Infection Rate: "+infectionRate.ToString()+"\n"+
-			"Infection Base Probability: "+infectionBaseProbability.ToString()+"\n"+
-			"Bleeding Base Probability: "+bleedingBaseProbability.ToString();
+			spacer+spacer+"Health: "+health.ToString()+"\n"+
+			spacer+spacer+"Is Alive: "+ isAlive.ToString()+"\n"+
+			spacer+spacer+"Is Bleeding: "+isBleeding.ToString()+"\n"+
+			spacer+spacer+"Is Tourniqued: "+isTourniqued.ToString()+"\n"+
+			spacer+spacer+"Is Infected: "+isInfected.ToString()+"\n"+
+			spacer+spacer+"Bleed Rate: "+bleedRate.ToString()+"\n"+
+			spacer+spacer+"Infection Rate: "+infectionRate.ToString()+"\n"+
+			spacer+spacer+"Infection Base Probability: "+infectionBaseProbability.ToString()+"\n"+
+			spacer+spacer+"Bleeding Base Probability: "+bleedingBaseProbability.ToString();
 	}
 
 	internal BodyPart(int bpType){
@@ -160,7 +168,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptArmLeft) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tcarmleft;
-			space.description = "ArmLeft";
+			space.description = "Left Arm";
 			space.spaceType = BoardConstants.starmLeft;
 			startx = PatientConstants.spArmLeftx;
 			starty = PatientConstants.spArmLefty;
@@ -174,7 +182,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptArmRight) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tcarmright;
-			space.description = "ArmRight";
+			space.description = "Right Arm";
 			space.spaceType = BoardConstants.starmRight;
 
 			startx = PatientConstants.spArmRightx;
@@ -189,7 +197,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptLegLeft) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tclegleft;
-			space.description = "LegLeft";
+			space.description = "Left Leg";
 			space.spaceType = BoardConstants.stlegLeft;
 			startx = PatientConstants.spLegLeftx;
 			starty = PatientConstants.spLegLefty;
@@ -203,7 +211,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptLegRight) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tclegright;
-			space.description = "LegRight";
+			space.description = "Right Leg";
 			space.spaceType = BoardConstants.stlegRight;
 			startx = PatientConstants.spLegRightx;
 			starty = PatientConstants.spLegRighty;
@@ -216,6 +224,21 @@ internal class BodyPart
 		}
 		
 	}
+	internal string GetInformation(string spacer)
+		{
+			string information = "";
+			information += spacer + space.description +
+				" ("+space.character+")" +Environment.NewLine;
+			information += BodyPartString(spacer)+Environment.NewLine;
+			foreach (Treatment treatment in holding)
+			{
+				information += treatment.GetInformation(spacer+spacer);
+			}
+			information += Environment.NewLine;
+			return information;
+		}
+
+	
 }
 
 

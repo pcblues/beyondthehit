@@ -22,6 +22,19 @@ internal class Player
 		targety = spacey;
 		exhaustion = -1000;
 	}
+
+	internal string GetInformation(string spacer)
+	{
+		string information = "";
+		information += "("+playerChar+")" + Environment.NewLine;
+		information += "[Other Player Information]" + Environment.NewLine;
+		foreach (Treatment treatment in holding)
+		{
+			information += treatment.GetInformation(spacer+spacer);
+		}
+		return information;
+	}
+
 }
 
 

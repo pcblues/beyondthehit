@@ -126,7 +126,17 @@ internal class Treatment(int treatmentTypeID){
 	//internal int x = -1;
 	//internal int y = -1;
 
+
+	internal string GetInformation(string spacer)
+	{
+		string information = spacer +treatmentType.title +
+			" ("+treatmentType.character+") " + Environment.NewLine +
+			spacer+spacer+treatmentType.description +	Environment.NewLine;
+		information += spacer+spacer+"[Other characteristics]" + Environment.NewLine;
+		return information;
+	}
 }
+
 
 
 

@@ -5,13 +5,13 @@ namespace beyondthehit;
 static class TreatmentConstants {
 	// thc - TreatmentHolder character
 
-	internal const string thcBench      ="=";
-	internal const string thcMicrowave  ="m";
-	internal const string thcSink       ="s";
-	internal const string thcTreatment1 ="1";
-	internal const string thcTreatment2 ="2";
-	internal const string thcTreatment3 ="3";
-	internal const string thcTreatment4 ="4";
+	//internal const string thcBench      ="=";
+	//internal const string thcMicrowave  ="m";
+	//internal const string thcSink       ="s";
+	//internal const string thcTreatment1 ="1";
+	//internal const string thcTreatment2 ="2";
+	//internal const string thcTreatment3 ="3";
+	//internal const string thcTreatment4 ="4";
 
 
 	// TreatmentHolder positions

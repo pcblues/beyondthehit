@@ -121,8 +121,10 @@ internal class Screen
 		Console.WriteLine("");
 		Console.WriteLine("asdw/Arrows  Move player");
 		Console.WriteLine("Space/Enter  Player action");
+		Console.WriteLine("q            Quit (suddenly)");
 		Console.WriteLine("?            Show this help");
-		Console.WriteLine("h            Show the board");
+		Console.WriteLine("l            Show the symbols and their meanings");
+		Console.WriteLine("h            Show the board without items");
 		Console.WriteLine("`            Show all information");
 		Console.WriteLine("1            Show Game information");
 		Console.WriteLine("2            Show Player information");

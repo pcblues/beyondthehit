@@ -1,5 +1,6 @@
 // File: 	Game.cs
 // Author: 	Mark Osborne
+using static beyondthehit.KeyCodes;
 using System;
 using System.IO.Compression;
 using System.Reflection.Metadata;
@@ -224,6 +225,13 @@ internal class Game
 		int thisInput = (int)thisKey.KeyChar;
 		if (thisInput==0) thisInput = (int)thisKey.Key;
 
+		// exit app
+		if (thisInput == KeyCodes.KEY_Q)
+		{
+			// TODO Provide an option?
+			Environment.Exit(0);
+		}
+
 		if (thisInput == KeyCodes.KEY_A || thisInput == KeyCodes.KEY_LEFT ) {
 			thisInput = moveLeft;
 		} else if (thisInput == KeyCodes.KEY_D || thisInput == KeyCodes.KEY_RIGHT ) {
@@ -296,6 +304,29 @@ internal class Game
 		string information = Environment.NewLine;
 		string spacer = "    ";
 
+		if (input == KeyCodes.KEY_L)
+		{
+			// show legend
+			information += "LEGEND:" + Environment.NewLine + Environment.NewLine;
+			information += spacer+"Invalid Charactor: ?" + Environment.NewLine;
+			information += Environment.NewLine +spacer+"BOARD: " + Environment.NewLine;
+			information += spacer+spacer+"Chair: h" + Environment.NewLine;
+			information += Environment.NewLine +spacer+"BODY: " + Environment.NewLine;
+			information += spacer+spacer+"Head: @" + Environment.NewLine;
+			information += spacer+spacer+"Arm: -" + Environment.NewLine;
+			information += spacer+spacer+"Leg: / \\" + Environment.NewLine;
+			information += spacer+spacer+"Heart: &" + Environment.NewLine;
+			information += spacer+spacer+"Stomach: o" + Environment.NewLine;
+			information +=  Environment.NewLine+spacer+"TREATMENT HOLDERS: " + Environment.NewLine;
+			information += spacer+spacer+"Bench: =" + Environment.NewLine;
+			information += spacer+spacer+"Microwave: o" + Environment.NewLine;
+			information += spacer+spacer+"Sink: s" + Environment.NewLine;
+			information += spacer+spacer+"Treatment Area: 1234" + Environment.NewLine;
+			information += Environment.NewLine+ spacer + "ITEMS: " + Environment.NewLine + Environment.NewLine;
+			information += Environment.NewLine+ spacer+"PLAYER: " + Environment.NewLine + Environment.NewLine;
+			information += spacer+spacer+"Player: <>^v" + Environment.NewLine;
+
+		}
 		if (input == KeyCodes.KEY_TICK||
 			input == KeyCodes.KEY_1)
 		{

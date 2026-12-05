@@ -12,7 +12,7 @@ internal class TreatmentHolder
 		- includes body parts and sink,etc.
 	*/
 
-	internal BoardSpace space = new(); 
+	internal BoardSpace space = new();
 	internal int thType;
 	internal int startx;
 	internal int starty;

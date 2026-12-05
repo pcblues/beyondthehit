@@ -117,7 +117,7 @@ internal class  TreatmentType{
 }
 
 
-internal class Treatment(int treatmentTypeID){
+internal class Treatment{
 
 	int disinfectTime = 0;
 	int washTime = 0;
@@ -127,8 +127,39 @@ internal class Treatment(int treatmentTypeID){
 	int effectivenessTimeLeft = 0;
 	int minDoctorExaustion = 0;
 
-	internal TreatmentType treatmentType= new TreatmentType(treatmentTypeID);
+	internal TreatmentType treatmentType;
 	
+	internal Treatment (int treatmentTypeID)
+	{
+		// Set defaults
+		// TODO: how to not check for invalid characteristics? Zero them?
+		treatmentType = new TreatmentType(treatmentTypeID);
+		if (treatmentTypeID == TreatmentConstants.ttBandage)
+		{
+			
+		}
+		else if (treatmentTypeID == TreatmentConstants.ttGauze)
+		{
+			
+		}
+		else if (treatmentTypeID == TreatmentConstants.ttTourniquet)
+		{
+			
+		}
+		else if (treatmentTypeID == TreatmentConstants.ttAntibiotic)
+		{
+			
+		}
+		else if (treatmentTypeID == TreatmentConstants.ttAntiseptic)
+		{
+			
+		}
+		else if (treatmentTypeID == TreatmentConstants.ttDefib)
+		{
+			
+		}
+	}
+
 	// do we need these if they are carried by player, bodypart, treatmentholder?
 	//internal BoardSpace space = new();
 	//internal int x = -1;

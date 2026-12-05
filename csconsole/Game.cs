@@ -114,27 +114,32 @@ internal class Game
 	// update values, etc. after screen draw, input, player move/action
 	internal void ProcessGame()
 	{
-	// check for game function key presses 
-	// / 	show help
-	switch (input)
-	{
-		case KeyCodes.KEY_DIVIDE:
-		case KeyCodes.KEY_QMARK:
-			showHelp = true;
-			break;
-		case KeyCodes.KEY_H:
-			showBoard = true;
-			break;
+		// check for game function key presses 
+		// space/enter action handled in ProcessAction
+		switch (input)
+		{
+			// /,? 	show help
+			case KeyCodes.KEY_DIVIDE:
+			case KeyCodes.KEY_QMARK:
+				showHelp = true;
+				break;
 
-        }
+			// h  hide treatments
+			case KeyCodes.KEY_H:
+				showBoard = true;
+				break;
 
-	// l  show legend
-	// h  hide treatments
+	    }
+
 
 	}
 
 	// base player's action on contents of facing square and item currently held
-	internal void ProcessAction() {
+	internal void ProcessAction()
+	{
+		// if you a holding an item, then apply the item to the facing space
+
+		// if you are not holding an item, then act on the item you are facing
 
 	}
 
@@ -175,19 +180,95 @@ internal class Game
 						break;
 				}
 
-				if (mightmove){
+				if (mightmove)
+				{
+					// update lastSpacex even if no move to show when stationary, like a pad of paper
+					player.lastSpacex = player.spacex;
+					player.lastSpacey = player.spacey;
+
 					// check if legal
-					if (board.bspaces[player.spacex+possiblex,player.spacey+possibley].spaceType== BoardConstants.stempty) {
+					if (board.bspaces[player.spacex + possiblex, player.spacey + possibley].spaceType == BoardConstants.stempty)
+					{
 						player.spacex += possiblex;
 						player.spacey += possibley;
 
 					}
-					// change facing only if trying to move, even if not moving
+					else // target space not empty
+					{
+
+						// we can factor the functionality out later
+
+						// Cycle the treatments
+						// Only do this if you didn't move or change direction from last time 
+						bool moved = (player.spacex != player.lastSpacex) || (player.spacey != player.lastSpacey);
+
+						// get the target space
+						int targetx = player.spacex + possiblex;
+						int targety = player.spacey + possibley;
+
+						// next player char
+						string nextPlayerChar = "";
+						if (player.spacex < targetx) {
+							nextPlayerChar = BoardConstants.pcplayerright;
+						}
+						if (player.spacex > targetx) {
+							nextPlayerChar = BoardConstants.pcplayerleft;
+						}
+						if (player.spacey < targety) {
+							nextPlayerChar = BoardConstants.pcplayerdown;
+						}
+						if (player.spacey > targety)
+						{
+							nextPlayerChar = BoardConstants.pcplayerup;
+						}
+						bool rotated = (nextPlayerChar != player.playerChar);
+
+						if (!moved && !rotated){
+							// if facing a space holding multiple items, rotate the items
+							// currently no function for "What is at this space?"
+
+							// if treatment holder or body part, check for holding
+							// if more than one holding, remove the bottom and add to the top
+							foreach (TreatmentHolder treatmentHolder in treatmentHolders)
+							{
+								if ((treatmentHolder.startx == targetx) && (treatmentHolder.starty == targety))
+								{
+									if (treatmentHolder.holding.Count > 1)
+									{
+										Treatment treatment = treatmentHolder.holding[^1];
+										treatmentHolder.holding.Remove(treatment);
+										treatmentHolder.holding.Insert(0,treatment);
+									}
+								}
+							}
+
+							foreach (BodyPart bodyPart in patient.bodyParts)
+							{
+								if ((bodyPart.startx == targetx) && (bodyPart.starty == targety))
+								{
+									if (bodyPart.holding.Count > 1)
+									{
+										Treatment treatment = bodyPart.holding[^1];
+										bodyPart.holding.Remove(treatment);
+										bodyPart.holding.Insert(0,treatment);
+									}
+								}
+							}
+
+						}
+
+					}
+
+					// change facing only if trying to move, even if not going to move
 					player.targetx = player.spacex+possiblex;
-					player.targety = player.spacey+possibley;
+					player.targety = player.spacey + possibley;
+
+
+
+
 				}
 
-				// select player char if player moved
+				// select player char
 				if (player.spacex < player.targetx) {
 					player.playerChar = BoardConstants.pcplayerright;
 				}
@@ -209,6 +290,7 @@ internal class Game
 					player.targetx = player.spacex+1;
 					player.targety = player.spacey+0;
 				}
+
 			}
 
 		}

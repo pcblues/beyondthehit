@@ -4,8 +4,7 @@ namespace beyondthehit;
 
 internal class Player
 {
-	internal int spacex;
-	internal int spacey;
+	internal int spacex, spacey, lastSpacex, lastSpacey;
 	internal int targetx;
 	internal int targety;
 	internal string playerChar = ">"; // initial facing
@@ -20,6 +19,8 @@ internal class Player
 		spacey = ChairConstants.spChairy;
 		targetx = spacex + 1;
 		targety = spacey;
+		lastSpacex = spacex;
+		lastSpacey = spacey;
 		exhaustion = -1000;
 	}
 

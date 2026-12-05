@@ -112,8 +112,10 @@ internal class Game
 			lastInput = input;
 			input = GetInput();
 			ProcessPlayer();
-            ProcessGame();
-        }
+			ProcessGame();
+			ProcessTurn();
+		}
+		GameReport();
 	}
 
 	// update values, etc. after screen draw, input, player move/action
@@ -626,7 +628,7 @@ internal class Game
 	// the first turn is fed with the initial values
 	// a turn only occurs after a certain action
 	//    in this case, when a player places something
-	
+
 	void ProcessTurn()
 	{
 		// change the values of the patient.bodyparts
@@ -642,7 +644,19 @@ internal class Game
 		// are they sitting in the chair?
 
 
-		gameTurn++;
+		// have the victory or failure conditions been met?
+		// has the patient died?
+		// has the end of level or game conditions been met?
+		
+		if (!gameOver)
+		{
+			gameTurn++;
+		}
+	}
+
+	void GameReport()
+	{
+		// show the results
 	}
 
 }

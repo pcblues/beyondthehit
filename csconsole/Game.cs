@@ -22,9 +22,9 @@ internal class Game
 	const int level2 = 2;
 
     internal DateTime startTime = DateTime.Now;
-	internal int timeElapsed = 0 ; 
+    internal int timeElapsed = 0;
 
-	internal bool showHints = false;
+    internal bool showHints = false;
 
 	internal bool gameOver = false;
 
@@ -38,8 +38,8 @@ internal class Game
 	internal Board board;
 
 	internal int currentLevel = level1;
-	
-	int input;
+
+    int input;
 	int lastInput;
 
 
@@ -49,8 +49,8 @@ internal class Game
 	internal List<Treatment> treatments = [];
 	internal List<TreatmentHolder> treatmentHolders =  [];
 	internal Chair chair = new();
-	
-	internal string debugMsg = "" ;
+
+    internal string debugMsg = "";
 
 	internal Game()
 	{
@@ -107,8 +107,8 @@ internal class Game
 			lastInput = input;
 			input = GetInput();
 			ProcessPlayer();
-			ProcessGame();			
-		}
+            ProcessGame();
+        }
 	}
 
 	// update values, etc. after screen draw, input, player move/action
@@ -125,8 +125,8 @@ internal class Game
 		case KeyCodes.KEY_H:
 			showBoard = true;
 			break;
-		
-	}
+
+        }
 
 	// l  show legend
 	// h  hide treatments
@@ -150,8 +150,8 @@ internal class Game
 				bool mightmove  = false;
 				int possiblex  = 0;
 				int possibley  = 0;
-				
-				switch(input)
+
+                switch (input)
 				{
 					case moveUp:
 						possiblex = 0;
@@ -188,16 +188,17 @@ internal class Game
 				}
 
 				// select player char if player moved
-				if (player.spacex-player.targetx<0) {
+				if (player.spacex < player.targetx) {
 					player.playerChar = BoardConstants.pcplayerright;
 				}
-				if (player.spacex-player.targetx>0) {
+				if (player.spacex > player.targetx) {
 					player.playerChar = BoardConstants.pcplayerleft;
 				}
-				if (player.spacey-player.targety<0) {
+				if (player.spacey < player.targety) {
 					player.playerChar = BoardConstants.pcplayerdown;
 				}
-				if (player.spacey-player.targety>0){
+				if (player.spacey > player.targety)
+                {
 					player.playerChar = BoardConstants.pcplayerup;
 				}
 
@@ -243,7 +244,7 @@ internal class Game
 		} else if (thisInput == KeyCodes.KEY_SPACE || thisInput == KeyCodes.KEY_ENTER ) {
 			thisInput = doAction;
 
-		};
+		}
 		return thisInput;
 	}
 
@@ -260,11 +261,11 @@ internal class Game
 		if (chair.startx==x && chair.starty == y ){
 			desc = chair.title;
 		}
-		
 
-		// check if treatmentholder here
-		foreach (TreatmentHolder treatmentHolder in treatmentHolders){
-			if (treatmentHolder.startx == x && 
+
+        // check if treatmentholder here
+        foreach (TreatmentHolder treatmentHolder in treatmentHolders){
+			if (treatmentHolder.startx == x &&
 				treatmentHolder.starty == y ) {
 				desc += treatmentHolder.GetInformation("");
 				foreach (Treatment treatment in treatmentHolder.holding)
@@ -276,16 +277,15 @@ internal class Game
 			}
 		}
 
-		
 		// check if bodypart here
 		foreach (BodyPart bodyPart in patient.bodyParts)
 		{
-			if (bodyPart.startx == x && 
+			if (bodyPart.startx == x &&
 				bodyPart.starty==y) {
 				desc = desc + bodyPart.space.description+Environment.NewLine;
 				foreach (Treatment treatment in bodyPart.holding)
 				{
-					desc = desc + 
+					desc = desc +
 					treatment.treatmentType.description+
 					Environment.NewLine;
 				}
@@ -293,7 +293,7 @@ internal class Game
 		}
 
 		// check board space
-		if (desc=="") desc = board.bspaces[x,y].description;
+		if (desc.Length == 0) desc = board.bspaces[x,y].description;
 		return desc;
 	}
 
@@ -302,29 +302,35 @@ internal class Game
 	internal String GetInformation()
 	{
 		string information = Environment.NewLine;
-		string spacer = "    ";
+        const string spacer = "    ";
 
 		if (input == KeyCodes.KEY_L)
 		{
 			// show legend
 			information += "LEGEND:" + Environment.NewLine + Environment.NewLine;
-			information += spacer+"Invalid Charactor: ?" + Environment.NewLine;
 			information += Environment.NewLine +spacer+"BOARD: " + Environment.NewLine;
-			information += spacer+spacer+"Chair: h" + Environment.NewLine;
+			information += spacer+spacer+"Chair:             h" + Environment.NewLine;
+			information += spacer+spacer+"Invalid Character: ?" + Environment.NewLine;
 			information += Environment.NewLine +spacer+"BODY: " + Environment.NewLine;
-			information += spacer+spacer+"Head: @" + Environment.NewLine;
-			information += spacer+spacer+"Arm: -" + Environment.NewLine;
-			information += spacer+spacer+"Leg: / \\" + Environment.NewLine;
-			information += spacer+spacer+"Heart: &" + Environment.NewLine;
-			information += spacer+spacer+"Stomach: o" + Environment.NewLine;
+			information += spacer+spacer+"Head:              @" + Environment.NewLine;
+			information += spacer+spacer+"Arm:               -" + Environment.NewLine;
+			information += spacer+spacer+"Leg:               / \\" + Environment.NewLine;
+			information += spacer+spacer+"Heart:             &" + Environment.NewLine;
+			information += spacer+spacer+"Stomach:           o" + Environment.NewLine;
 			information +=  Environment.NewLine+spacer+"TREATMENT HOLDERS: " + Environment.NewLine;
 			information += spacer+spacer+"Bench: =" + Environment.NewLine;
-			information += spacer+spacer+"Microwave: o" + Environment.NewLine;
-			information += spacer+spacer+"Sink: s" + Environment.NewLine;
-			information += spacer+spacer+"Treatment Area: 1234" + Environment.NewLine;
-			information += Environment.NewLine+ spacer + "ITEMS: " + Environment.NewLine + Environment.NewLine;
+			information += spacer+spacer+"Microwave:         m" + Environment.NewLine;
+			information += spacer+spacer+"Sink:              s" + Environment.NewLine;
+			information += spacer+spacer+"Treatment Area:    1 2 3 4" + Environment.NewLine;
+			information += Environment.NewLine + spacer + "TREATMENTS: " + Environment.NewLine + Environment.NewLine;
+			information += spacer+spacer+"Bandage:           B" + Environment.NewLine;
+			information += spacer+spacer+"Gauze:             G" + Environment.NewLine;
+			information += spacer+spacer+"Torniquet:         T" + Environment.NewLine;
+			information += spacer+spacer+"Antibiotics:       A" + Environment.NewLine;
+			information += spacer+spacer+"Antiseptic:        S" + Environment.NewLine;
+			information += spacer+spacer+"Defib:             D" + Environment.NewLine;
 			information += Environment.NewLine+ spacer+"PLAYER: " + Environment.NewLine + Environment.NewLine;
-			information += spacer+spacer+"Player: <>^v" + Environment.NewLine;
+			information += spacer+spacer+"Player:            < > ^ v" + Environment.NewLine;
 
 		}
 		if (input == KeyCodes.KEY_TICK||
@@ -337,7 +343,7 @@ internal class Game
 			information += "Start Time: "+ startTime.ToString() + Environment.NewLine;
 			information += "Show Hints: "+ showHints.ToString() + Environment.NewLine;
 			information += Environment.NewLine + Environment.NewLine;
-			
+
 		}
 
 		if (input == KeyCodes.KEY_TICK||
@@ -355,7 +361,7 @@ internal class Game
 				information += Environment.NewLine;
 			}
 			information += Environment.NewLine;
-		
+
 		}
 		if (input == KeyCodes.KEY_TICK ||
 			input == KeyCodes.KEY_3 )
@@ -366,15 +372,18 @@ internal class Game
 		}
 
 
-			if (input == KeyCodes.KEY_TICK ||
-				input == KeyCodes.KEY_4  ||
-				input == KeyCodes.KEY_5  ||
-				input == KeyCodes.KEY_6  ||
-				input == KeyCodes.KEY_7  ||
-				input == KeyCodes.KEY_8 ||
-				input == KeyCodes.KEY_9)
-				information += "BODY PART:" + Environment.NewLine + Environment.NewLine;
-		foreach (BodyPart bodyPart in patient.bodyParts)
+		if (input == KeyCodes.KEY_TICK ||
+			input == KeyCodes.KEY_4  ||
+			input == KeyCodes.KEY_5  ||
+			input == KeyCodes.KEY_6  ||
+			input == KeyCodes.KEY_7  ||
+			input == KeyCodes.KEY_8 ||
+			input == KeyCodes.KEY_9)
+        {
+            information += "BODY PART:" + Environment.NewLine + Environment.NewLine;
+        }
+
+        foreach (BodyPart bodyPart in patient.bodyParts)
 		{
 			if (input == KeyCodes.KEY_TICK ||
 				(input == KeyCodes.KEY_4 &&
@@ -388,10 +397,10 @@ internal class Game
 				(input == KeyCodes.KEY_8 &&
 				bodyPart.bodyParttype==PatientConstants.bptStomach) ||
 				(input == KeyCodes.KEY_9 &&
-				bodyPart.bodyParttype==PatientConstants.bptHeart) 
+				bodyPart.bodyParttype==PatientConstants.bptHeart)
 				)
 			{
-			information += bodyPart.GetInformation(spacer);				
+			information += bodyPart.GetInformation(spacer);
 			}
 
 		}
@@ -406,11 +415,11 @@ internal class Game
 					Environment.NewLine;
 			information += "Player Facing: "+player.targetx+","+player.targety+
 					" - "+ GetSpaceDescription(player.targetx,player.targety);
-			
+
 		}
 
 		return information;
-	} 
+	}
 
 }
 

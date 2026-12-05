@@ -57,7 +57,6 @@ internal static class BoardConstants
 	internal const string tcblank       = " ";
 	internal const string tchead        = "@";
 
-	
 	internal const string tcbandage = "B";
 	internal const string tcgauze = "G";
 	internal const string tctorniquet = "T";
@@ -105,7 +104,7 @@ internal class BoardSpace
 	}
 
 }
-	
+
 
 internal class Board
 {
@@ -146,7 +145,7 @@ internal class Board
 	bspaces [8,0] = bsEmpty;
 	bspaces [9,0]= bsEmpty;
 	bspaces [10,0]= bsEmpty;
-	
+
 	bspaces [0,1] = bsEmpty;
 	bspaces [1,1] = bsEmpty;
 	bspaces [2,1] = bsEmpty;
@@ -174,7 +173,7 @@ internal class Board
 	bspaces [0,3] = bsBlock;
 	bspaces [1,3] = bsBlock;
 	bspaces [2,3] = bsEmpty;
-	bspaces [3,3] = bsEmpty; 
+	bspaces [3,3] = bsEmpty;
 	bspaces [4,3] = bsBlock;
 	bspaces [5,3] = bsBlock;
 	bspaces [6,3] = bsBlock;
@@ -232,7 +231,7 @@ internal class Board
 	bspaces [10,7]= bsBlock;
 
 	}
-	
+
 };
 
 

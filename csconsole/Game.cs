@@ -137,9 +137,114 @@ internal class Game
 	// base player's action on contents of facing square and item currently held
 	internal void ProcessAction()
 	{
-		// if you a holding an item, then apply the item to the facing space
+		// if you a holding a treatment, then apply the item to the facing space
+		// are they at their limit?
+		// can they accept this type?
 
-		// if you are not holding an item, then act on the item you are facing
+		// TODO: factor out functions to the classes later when you encapsulate the object data
+		if (player.holding.Count > 0)
+		{
+			// process the passing from player to target (treatment holders or body parts only)
+			foreach (TreatmentHolder treatmentHolder in treatmentHolders)
+			{
+				if ((treatmentHolder.startx == player.targetx) && (treatmentHolder.starty == player.targety))
+				{
+					// are they at their limit?
+					if (treatmentHolder.holding.Count < treatmentHolder.holdingCapacity)
+					{
+						// assume player only holds one treatment
+						Treatment treatment = player.holding[^1];
+
+						// can they accept this type?
+						bool canAccept = false;
+						foreach (TreatmentType treatmentType in treatmentHolder.holds)
+						{
+							if (treatmentType.ttype == treatment.treatmentType.ttype)
+							{
+								canAccept = true;
+							}
+						}
+						if (canAccept)
+						{
+							player.holding.Remove(treatment);
+							treatmentHolder.holding.Add(treatment);
+						}
+					}
+				}
+			}
+
+			foreach (BodyPart bodyPart in patient.bodyParts)
+			{
+				if ((bodyPart.startx == player.targetx) && (bodyPart.starty == player.targety))
+				{
+					// are they at their limit?
+					if (bodyPart.holding.Count < bodyPart.holdingCapacity)
+					{
+						// assume player only holds one treatment
+						Treatment treatment = player.holding[^1];
+
+						// can they accept this type?
+						bool canAccept = false;
+						foreach (TreatmentType treatmentType in bodyPart.holds)
+						{
+							if (treatmentType.ttype == treatment.treatmentType.ttype)
+							{
+								canAccept = true;
+							}
+						}
+						if (canAccept)
+						{
+							player.holding.Remove(treatment);
+							bodyPart.holding.Add(treatment);
+						}
+					}
+				}
+			}
+
+		}
+		else 	// if you are not holding an item, then act on the item you are facing
+		{
+			// check if the receiving space has items (treatment holders or body parts only)
+			// if there are item(s) take the last one [^1]
+
+			// TODO: factor out repetitive code to functions before encapsulating things properly
+
+			// is player at their limit?
+			if (player.holding.Count < player.holdingCapacity)
+			{
+				// process the passing from target  (treatment holders or body parts only) to player
+				foreach (TreatmentHolder treatmentHolder in treatmentHolders)
+				{
+					if ((treatmentHolder.startx == player.targetx) && (treatmentHolder.starty == player.targety))
+					{
+						// does target have any items?
+						if (treatmentHolder.holding.Count > 0 )
+						{
+							// give last 
+							Treatment treatment = treatmentHolder.holding[^1];
+							treatmentHolder.holding.Remove(treatment);
+							player.holding.Add(treatment);
+						}
+					}
+				}
+
+				foreach (BodyPart bodyPart in patient.bodyParts)
+				{
+					if ((bodyPart.startx == player.targetx) && (bodyPart.starty == player.targety))
+					{
+						// does target have any items?
+						if (bodyPart.holding.Count > 0 )
+						{
+							// give last 
+							Treatment treatment = bodyPart.holding[^1];
+							bodyPart.holding.Remove(treatment);
+							player.holding.Add(treatment);
+						}
+					}
+				}
+			}
+
+		}
 
 	}
 

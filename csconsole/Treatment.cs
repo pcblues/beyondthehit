@@ -119,13 +119,13 @@ internal class  TreatmentType{
 
 internal class Treatment{
 
-	int disinfectTime = 0;
-	int washTime = 0;
-	int effectivenessTime = 0;
-	int disinfectTimeLeft = 0;
-	int washTimeLeft = 0;
-	int effectivenessTimeLeft = 0;
-	int minDoctorExaustion = 0;
+	double disinfectTime = 0;
+	double washTime = 0;
+	double effectivenessTime = 0;
+	double disinfectTimeLeft = 0;
+	double washTimeLeft = 0;
+	double effectivenessTimeLeft = 0;
+	double minDoctorExaustion = 0;
 
 	internal TreatmentType treatmentType;
 	

@@ -21,8 +21,8 @@ internal class TreatmentHolder
 	internal bool isEmpty;
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity;
-	internal int timeLeft = 1000;
-	internal int replaceTime = 1000;
+	internal double timeLeft = 1000;
+	internal double replaceTime = 1000;
 	// which treatmentTypes the TreatmentHolder holds
 	internal List<TreatmentType>  holds = [];
 

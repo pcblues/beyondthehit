@@ -23,7 +23,7 @@ internal class Game
 
 	internal bool legitTurn = false;
 	internal DateTime startTime = DateTime.Now;
-    internal int timeElapsed = 0;
+    internal double timeElapsed = 0;
 
     internal bool showHints = false;
 

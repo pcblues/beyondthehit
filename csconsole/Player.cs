@@ -10,7 +10,7 @@ internal class Player
 	internal string playerChar = ">"; // initial facing
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity = 1;
-	internal int exhaustion;
+	internal double exhaustion;
 	internal bool isSitting;
 
 	internal Player() {

@@ -41,15 +41,15 @@ class Patient
 {
 	// will allocation be kept while in game?
 
-	internal int bodyTemperature;
-	internal int bloodPressure;
-	internal int brainFunction;
-	internal int brainOxygen;
-	internal int heartRate;
+	internal double bodyTemperature;
+	internal double bloodPressure;
+	internal double brainFunction;
+	internal double brainOxygen;
+	internal double heartRate;
 	internal bool hasAntibiotic;
-	internal int antibioticTimer;
+	internal double antibioticTimer;
 	internal bool hasCPR;
-	internal int heartAttackProbability;
+	internal double heartAttackProbability;
 	internal List<BodyPart> bodyParts=[];
 
 	internal Patient()
@@ -111,15 +111,15 @@ internal class BodyPart
 	internal int bodyParttype;
 	internal int startx;
 	internal int starty;
-	internal int health = 0;
+	internal double health = 0;
 	internal bool isAlive = false;
 	internal bool isBleeding = false;
 	internal bool isTourniqued = false;
 	internal bool isInfected = false;
-	internal int bleedRate = 0;
-	internal int infectionRate = 0;
-	internal int infectionBaseProbability = 0;
-	internal int bleedingBaseProbability = 0;
+	internal double bleedRate = 0;
+	internal double infectionRate = 0;
+	internal double infectionBaseProbability = 0;
+	internal double bleedingBaseProbability = 0;
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity = 1;
 

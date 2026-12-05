@@ -21,7 +21,8 @@ internal class Game
 	const int level1 = 1;
 	const int level2 = 2;
 
-    internal DateTime startTime = DateTime.Now;
+	internal bool legitTurn = false;
+	internal DateTime startTime = DateTime.Now;
     internal int timeElapsed = 0;
 
     internal bool showHints = false;
@@ -108,6 +109,7 @@ internal class Game
 	internal void GameLoop(){
 		while (!gameOver)
 		{
+			legitTurn = false;
 			screen.DrawScreen();
 			lastInput = input;
 			input = GetInput();
@@ -175,6 +177,7 @@ internal class Game
 						{
 							player.holding.Remove(treatment);
 							treatmentHolder.holding.Add(treatment);
+							legitTurn = true;
 						}
 					}
 				}
@@ -203,6 +206,7 @@ internal class Game
 						{
 							player.holding.Remove(treatment);
 							bodyPart.holding.Add(treatment);
+							legitTurn = true;
 						}
 					}
 				}
@@ -648,7 +652,7 @@ internal class Game
 		// has the patient died?
 		// has the end of level or game conditions been met?
 		
-		if (!gameOver)
+		if (!gameOver && legitTurn)
 		{
 			gameTurn++;
 		}

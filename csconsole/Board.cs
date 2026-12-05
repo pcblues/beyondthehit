@@ -28,13 +28,6 @@ internal static class BoardConstants
 	internal const int stblock =16;
 	internal const int stempty =17;
 
-	// piecetype - pt
-	internal const int ptINVALID = -100;
-	internal const int ptTourniquet = 1;
-	internal const int ptBandage = 2;
-	internal const int ptGauze = 3;
-	internal const int ptAntiseptic = 4;
-	internal const int ptAntibiotics = 5;
 
 	// piece and space characters tc - text character
 	internal const string tcINVALID     = "?";

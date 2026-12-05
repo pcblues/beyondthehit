@@ -119,6 +119,14 @@ internal class  TreatmentType{
 
 internal class Treatment(int treatmentTypeID){
 
+	int disinfectTime = 0;
+	int washTime = 0;
+	int effectivenessTime = 0;
+	int disinfectTimeLeft = 0;
+	int washTimeLeft = 0;
+	int effectivenessTimeLeft = 0;
+	int minDoctorExaustion = 0;
+
 	internal TreatmentType treatmentType= new TreatmentType(treatmentTypeID);
 	
 	// do we need these if they are carried by player, bodypart, treatmentholder?
@@ -132,7 +140,10 @@ internal class Treatment(int treatmentTypeID){
 		string information = spacer +treatmentType.title +
 			" ("+treatmentType.character+") " +
 			treatmentType.description +	Environment.NewLine;
-		information += spacer+spacer+"[Other characteristics]" + Environment.NewLine;
+		information += spacer+spacer+$"Disinfect Time: {disinfectTimeLeft}/{disinfectTime}" + Environment.NewLine;
+		information += spacer+spacer+$"Wash Time: {washTimeLeft}/{washTime}" + Environment.NewLine;
+		information += spacer+spacer+$"Effectiveness Time: {effectivenessTimeLeft}/{effectivenessTime}" + Environment.NewLine;
+		information += spacer+spacer+$"Min Doctor Exhaustion: {minDoctorExaustion}" + Environment.NewLine+ Environment.NewLine;
 		return information;
 	}
 }

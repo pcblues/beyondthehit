@@ -42,6 +42,11 @@ internal class Game
     int input;
 	int lastInput;
 
+	// turn-based game info
+	int gameTurn = 1;
+
+
+
 
 	internal Player player = new();
 	internal Patient patient = new();
@@ -606,6 +611,38 @@ internal class Game
 		}
 
 		return information;
+	}
+
+	internal string  GetTurnInfo()
+	{
+		string information = "";
+		information += $"Game Turn: {gameTurn}";
+
+		return information;
+        		
+	}
+
+	// change all the values at the end of a turn
+	// the first turn is fed with the initial values
+	// a turn only occurs after a certain action
+	//    in this case, when a player places something
+	
+	void ProcessTurn()
+	{
+		// change the values of the patient.bodyparts
+
+		// change the values of the patient
+
+		// change the values of the treatments
+		// are they attached to a bodypart?
+		// are they in a sink or microwave?
+
+		// change the values of the player
+		// are they becoming exhausted?
+		// are they sitting in the chair?
+
+
+		gameTurn++;
 	}
 
 }

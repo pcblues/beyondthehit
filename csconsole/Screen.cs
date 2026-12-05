@@ -76,14 +76,13 @@ internal class Screen
 					dboard[treatmentHolder.startx,treatmentHolder.starty] = 
 					treatment.treatmentType.character;
 				}
-				
+
 			}
 		}
 
-
 		// show chair
 		dboard[game.chair.startx,game.chair.starty] = game.chair.space.character;
-					
+
 		// place player char
 		dboard [game.player.spacex,game.player.spacey] = game.player.playerChar;
 
@@ -100,6 +99,8 @@ internal class Screen
 
 		ShowInformation();
 
+		// show important turn information
+		Console.WriteLine(game.GetTurnInfo());
 
 		// draw board
 		for (int y=0; y< BoardConstants.boardHeight; y++) {
@@ -148,6 +149,7 @@ internal class Screen
 
 		
 	}
+
 }
 
 

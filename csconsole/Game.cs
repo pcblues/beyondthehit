@@ -1,6 +1,7 @@
 // File: 	Game.cs
 // Author: 	Mark Osborne
 using static beyondthehit.KeyCodes;
+using static beyondthehit.PatientConstants;
 using System;
 using System.IO.Compression;
 using System.Reflection.Metadata;
@@ -451,6 +452,83 @@ internal class Game
 
 	}
 
+	string GetSpaceDescriptionTopTreatment(int x, int y)
+	{
+		string desc = "";
+
+        // check if treatmentholder here
+        foreach (TreatmentHolder treatmentHolder in treatmentHolders){
+			if (treatmentHolder.startx == x &&
+				treatmentHolder.starty == y)
+			{
+				if (treatmentHolder.holding.Count > 0)
+				{
+					Treatment treatment = treatmentHolder.holding[^1];
+					desc += treatment.GetInformationShort("");
+				}
+			}
+		}
+
+		// check if bodypart here
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			if (bodyPart.startx == x &&
+				bodyPart.starty == y)
+			{
+				if (bodyPart.holding.Count > 0)
+				{
+					Treatment treatment = bodyPart.holding[^1];
+					desc += treatment.GetInformationShort("");
+				}
+			}
+		}
+
+		if (desc == "")
+		{
+			desc = "Nothing";
+		}
+		desc += Environment.NewLine;
+		return desc;
+	}
+
+
+
+string GetSpaceDescriptionShort(int x, int y)
+	{
+		string desc = "";
+
+		// check if chair
+		if (chair.startx==x && chair.starty == y ){
+			desc = chair.title+Environment.NewLine;
+		}
+
+        // check if treatmentholder here
+        foreach (TreatmentHolder treatmentHolder in treatmentHolders){
+			if (treatmentHolder.startx == x &&
+				treatmentHolder.starty == y ) {
+				desc += treatmentHolder.GetInformation("");
+			}
+		}
+
+		// check if bodypart here
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			if (bodyPart.startx == x &&
+				bodyPart.starty==y) {
+				desc = desc + bodyPart.space.description+Environment.NewLine;
+			}
+		}
+
+		// check board space
+		if (desc.Length == 0)
+		{
+			desc = board.bspaces[x, y].description+Environment.NewLine;
+		}
+
+		return desc;
+	}
+
+
 	string GetSpaceDescription(int x, int y)
 	{
 		string desc = "";
@@ -622,10 +700,22 @@ internal class Game
 	internal string  GetTurnInfo()
 	{
 		string information = "";
-		information += $"Game Turn: {gameTurn}";
+		information += $"Game Turn:          {gameTurn}" +Environment.NewLine;
+		information += "Player Position:    "+player.spacex+","+
+					player.spacey+ Environment.NewLine;
+		information += "Player Facing:      "+player.targetx+","+player.targety+
+					" - " + GetSpaceDescriptionShort(player.targetx, player.targety);
+		information += "Treatment:          " + player.targetx + "," + player.targety +
+					" - " + GetSpaceDescriptionTopTreatment(player.targetx, player.targety);
+		if (player.holding.Count > 0)
+		{
+			Treatment treatment = player.holding[0];
+			information += "Player Holding:     "+treatment.GetInformationShort("");
+		}
+		//information += Environment.NewLine;
 
 		return information;
-        		
+
 	}
 
 	// change all the values at the end of a turn

@@ -166,6 +166,14 @@ internal class Treatment{
 	//internal int y = -1;
 
 
+	internal string GetInformationShort(string spacer)
+	{
+		string information = spacer +treatmentType.title +
+			" ("+treatmentType.character+") " +
+			treatmentType.description;
+		return information;
+	}
+
 	internal string GetInformation(string spacer)
 	{
 		string information = spacer +treatmentType.title +

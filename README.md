@@ -3,7 +3,7 @@
 
 I'm building a game from scratch in C#.
 
-The idea is that after the game idea design is completed, it needs mechanics next.  
+The plan is that after the game idea design is completed, it needs mechanics next.  
 
 So I am building a text version of the game to get the mechanics working.  
 

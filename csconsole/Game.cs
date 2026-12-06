@@ -594,7 +594,7 @@ string GetSpaceDescriptionShort(int x, int y)
 			information += spacer+spacer+"Heart:             &" + Environment.NewLine;
 			information += spacer+spacer+"Stomach:           o" + Environment.NewLine;
 			information +=  Environment.NewLine+spacer+"TREATMENT HOLDERS: " + Environment.NewLine;
-			information += spacer+spacer+"Bench: =" + Environment.NewLine;
+			information += spacer+spacer+"Bench:             =" + Environment.NewLine;
 			information += spacer+spacer+"Microwave:         m" + Environment.NewLine;
 			information += spacer+spacer+"Sink:              s" + Environment.NewLine;
 			information += spacer+spacer+"Treatment Area:    1 2 3 4" + Environment.NewLine;

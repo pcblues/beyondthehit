@@ -21,7 +21,7 @@ internal class Player
 		targety = spacey;
 		lastSpacex = spacex;
 		lastSpacey = spacey;
-		exhaustion = -1000;
+		exhaustion = 0;
 	}
 
 	internal string GetInformation(string spacer)

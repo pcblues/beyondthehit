@@ -13,7 +13,7 @@ internal class TreatmentHolder
 	*/
 
 	internal BoardSpace space = new();
-	internal int thType;
+	internal int thType = TreatmentConstants.thtNone;
 	internal int startx;
 	internal int starty;
 	internal string title = "INVALID";
@@ -21,8 +21,8 @@ internal class TreatmentHolder
 	internal bool isEmpty;
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity;
-	internal double timeLeft = 1000;
-	internal double replaceTime = 1000;
+	internal double timeLeft = 0;    // time before item becomes clean, soaked, etc.
+	internal double replaceTime = 5;  // time for item to be sterilised, clean, soaked, etc.
 	// which treatmentTypes the TreatmentHolder holds
 	internal List<TreatmentType>  holds = [];
 
@@ -171,6 +171,7 @@ internal class TreatmentHolder
 
 		}
 	}
+
 	
 	internal string GetInformation(string spacer)
 		{

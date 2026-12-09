@@ -56,14 +56,14 @@ class Patient
 	{
 		// TODO create constants
 		bodyTemperature = 37;
-		bloodPressure = 0;
-		brainFunction = 0;
-		brainOxygen = 0;
-		heartRate = 0;
+		bloodPressure = 50;
+		brainFunction = 80;
+		brainOxygen = 80;
+		heartRate = 70;
 		hasAntibiotic = false;
 		antibioticTimer = 0;
 		hasCPR = false;
-		heartAttackProbability = 0;
+		heartAttackProbability = 10;
 
 		// Add body parts
 		bodyParts.Add(new BodyPart(PatientConstants.bptArmLeft));
@@ -111,15 +111,15 @@ internal class BodyPart
 	internal int bodyParttype;
 	internal int startx;
 	internal int starty;
-	internal double health = 0;
-	internal bool isAlive = false;
-	internal bool isBleeding = false;
+	internal double health = 50;
+	internal bool isAlive = true;
+	internal bool isBleeding = true;
 	internal bool isTourniqued = false;
 	internal bool isInfected = false;
-	internal double bleedRate = 0;
-	internal double infectionRate = 0;
-	internal double infectionBaseProbability = 0;
-	internal double bleedingBaseProbability = 0;
+	internal double bleedRate = 50;
+	internal double infectionRate = 10;
+	internal double infectionBaseProbability = 10;
+	internal double bleedingBaseProbability = 10;
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity = 1;
 
@@ -146,7 +146,7 @@ internal class BodyPart
 		if (bpType == PatientConstants.bptStomach) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tcstomach;
-			space.description = "Stomach";
+			space.description = "Stomach - punctured";
 			space.spaceType = BoardConstants.ststomach;
 			startx = PatientConstants.spStomachx;
 			starty = PatientConstants.spStomachy;
@@ -168,7 +168,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptArmLeft) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tcarmleft;
-			space.description = "Left Arm";
+			space.description = "Left Arm - gash";
 			space.spaceType = BoardConstants.starmLeft;
 			startx = PatientConstants.spArmLeftx;
 			starty = PatientConstants.spArmLefty;
@@ -182,7 +182,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptArmRight) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tcarmright;
-			space.description = "Right Arm";
+			space.description = "Right Arm - gash";
 			space.spaceType = BoardConstants.starmRight;
 
 			startx = PatientConstants.spArmRightx;
@@ -197,7 +197,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptLegLeft) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tclegleft;
-			space.description = "Left Leg";
+			space.description = "Left Leg - compound fracture";
 			space.spaceType = BoardConstants.stlegLeft;
 			startx = PatientConstants.spLegLeftx;
 			starty = PatientConstants.spLegLefty;
@@ -211,7 +211,7 @@ internal class BodyPart
 		} else 	if (bpType == PatientConstants.bptLegRight) {
 			bodyParttype = bpType;
 			space.character = BoardConstants.tclegright;
-			space.description = "Right Leg";
+			space.description = "Right Leg - gash";
 			space.spaceType = BoardConstants.stlegRight;
 			startx = PatientConstants.spLegRightx;
 			starty = PatientConstants.spLegRighty;

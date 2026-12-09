@@ -32,6 +32,7 @@ static class TreatmentConstants {
 
 
 	// TreatmentHolderType - th
+	internal const int thtNone        =20;
 	internal const int thtBench       =21;
 	internal const int thtMicrowave   =23;
 	internal const int thtSink        =24;

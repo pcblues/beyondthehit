@@ -22,7 +22,7 @@ internal class Game
 	const int level1 = 1;
 	const int level2 = 2;
 
-	internal bool legitTurn = false;
+	internal bool countingTurn = false;
 	internal DateTime startTime = DateTime.Now;
     internal double timeElapsed = 0;
 
@@ -67,6 +67,7 @@ internal class Game
 		screen = new Screen(uiscreen.isProtoType, this);
 		board = new Board();
 
+		// use this when varying starting values 
 		InitPatientHealth();
 
 		// Add TreatmentHolders
@@ -81,48 +82,25 @@ internal class Game
 		treatmentHolders.Add(new (TreatmentConstants.thtTreatment3));
 		treatmentHolders.Add(new (TreatmentConstants.thtTreatment4));
 
-		if (currentLevel == level1)
-		{
-			// Available level 1
-			// Tourniquet
-			// Bandage
-			// Gauze			
-
-			// Add Treatments to bench
-			bench.holding.Add(new Treatment(TreatmentConstants.ttTourniquet));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttGauze));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttDefib));
-
-
-		}
-		if (currentLevel == level2)
-		{
-			// Available level 2
-			// Antiseptic
-			// Antibiotics
-		}
+		InitTreatmentPlacement();
 	}
 
 	internal void GameLoop(){
 		while (!gameOver)
 		{
-			legitTurn = false;
+			countingTurn = false;
 			screen.DrawScreen();
 			lastInput = input;
 			input = GetInput();
-			ProcessPlayer();
-			ProcessGame();
-			ProcessTurn();
+			ProcessPlayerInput();
+			ProcessGameInput();
+			ProcessGameTurn();
 		}
 		GameReport();
 	}
 
 	// update values, etc. after screen draw, input, player move/action
-	internal void ProcessGame()
+	internal void ProcessGameInput()
 	{
 		// check for game function key presses 
 		// space/enter action handled in ProcessAction
@@ -145,7 +123,7 @@ internal class Game
 	}
 
 	// base player's action on contents of facing square and item currently held
-	internal void ProcessAction()
+	internal void ProcessPlayerAction()
 	{
 		// if you a holding a treatment, then apply the item to the facing space
 		// are they at their limit?
@@ -178,7 +156,7 @@ internal class Game
 						{
 							player.holding.Remove(treatment);
 							treatmentHolder.holding.Add(treatment);
-							legitTurn = true;
+							countingTurn = true;
 						}
 					}
 				}
@@ -207,7 +185,7 @@ internal class Game
 						{
 							player.holding.Remove(treatment);
 							bodyPart.holding.Add(treatment);
-							legitTurn = true;
+							countingTurn = true;
 						}
 					}
 				}
@@ -261,10 +239,10 @@ internal class Game
 	}
 
 	// move or process action
-	internal void ProcessPlayer(){
+	internal void ProcessPlayerInput(){
 		if (input != noInput) {
 			if (input == doAction) {
-				ProcessAction();
+				ProcessPlayerAction();
 			}
 			else
 			{
@@ -403,6 +381,7 @@ internal class Game
 				// will update game.player from copy of board
 				if ((player.spacex == ChairConstants.spChairx) && (player.spacey== ChairConstants.spChairy)) {
 					player.isSitting = true;
+					countingTurn = true;
 					player.playerChar = BoardConstants.pcplayerright;
 					player.targetx = player.spacex+1;
 					player.targety = player.spacey+0;
@@ -448,11 +427,59 @@ internal class Game
 	}
 
 	// set initial health of patient and body parts
-	void 	InitPatientHealth(){
+	void InitPatientHealth()
+	{
 
 	}
 
-	string GetSpaceDescriptionTopTreatment(int x, int y)
+	void InitTreatmentPlacement()
+	{
+		if (currentLevel == level1)
+		{
+			// Available level 1
+			// Tourniquet
+			// Bandage
+			// Gauze			
+
+			TreatmentHolder bench = FindTreatmentHolder(TreatmentConstants.thtBench);
+			
+			// Add Treatments to bench
+			bench.holding.Add(new Treatment(TreatmentConstants.ttTourniquet));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttGauze));
+			bench.holding.Add(new Treatment(TreatmentConstants.ttDefib));
+			bench.isEmpty = false;
+
+
+		}
+		if (currentLevel == level2)
+		{
+			// Available level 2
+			// Antiseptic
+			// Antibiotics
+		}
+		
+	}
+
+	internal TreatmentHolder FindTreatmentHolder(int treatmentHolderType)
+	{
+		TreatmentHolder result = new(TreatmentConstants.thtNone);
+
+		foreach (TreatmentHolder treatmentHolder in treatmentHolders)
+		{
+			if (treatmentHolder.thType == treatmentHolderType)
+			{
+				result = treatmentHolder;
+			}
+		}
+		return result;
+	}
+	
+
+	internal string GetSpaceDescriptionTopTreatment(int x, int y)
 	{
 		string desc = "";
 
@@ -723,26 +750,32 @@ string GetSpaceDescriptionShort(int x, int y)
 	// a turn only occurs after a certain action
 	//    in this case, when a player places something
 
-	void ProcessTurn()
+	void ProcessGameTurn()
 	{
 		// change the values of the patient.bodyparts
 
 		// change the values of the patient
 
 		// change the values of the treatments
+
 		// are they attached to a bodypart?
+
 		// are they in a sink or microwave?
 
 		// change the values of the player
+
 		// are they becoming exhausted?
+
 		// are they sitting in the chair?
 
 
 		// have the victory or failure conditions been met?
+
 		// has the patient died?
+
 		// has the end of level or game conditions been met?
 		
-		if (!gameOver && legitTurn)
+		if (!gameOver && countingTurn)
 		{
 			gameTurn++;
 		}
@@ -751,6 +784,9 @@ string GetSpaceDescriptionShort(int x, int y)
 	void GameReport()
 	{
 		// show the results
+		Console.WriteLine("");
+		Console.WriteLine("");
+		Console.WriteLine("GAME OVER");
 	}
 
 }

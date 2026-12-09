@@ -6,6 +6,7 @@ using System;
 using System.IO.Compression;
 using System.Reflection.Metadata;
 using Microsoft.VisualBasic;
+using System.Formats.Tar;
 
 namespace beyondthehit;
 
@@ -94,7 +95,7 @@ internal class Game
 			input = GetInput();
 			ProcessPlayerInput();
 			ProcessGameInput();
-			ProcessGameTurn();
+			GameValueChangeEngine();
 		}
 		GameReport();
 	}
@@ -634,6 +635,7 @@ string GetSpaceDescriptionShort(int x, int y)
 			information += spacer+spacer+"Defib:             D" + Environment.NewLine;
 			information += Environment.NewLine+ spacer+"PLAYER: " + Environment.NewLine + Environment.NewLine;
 			information += spacer+spacer+"Player:            < > ^ v" + Environment.NewLine;
+			information += Environment.NewLine + Environment.NewLine;
 
 		}
 		if (input == KeyCodes.KEY_TICK||
@@ -718,7 +720,7 @@ string GetSpaceDescriptionShort(int x, int y)
 					Environment.NewLine;
 			information += "Player Facing: "+player.targetx+","+player.targety+
 					" - "+ GetSpaceDescription(player.targetx,player.targety);
-
+			information += Environment.NewLine + Environment.NewLine;
 		}
 
 		return information;
@@ -750,28 +752,52 @@ string GetSpaceDescriptionShort(int x, int y)
 	// a turn only occurs after a certain action
 	//    in this case, when a player places something
 
-	void ProcessGameTurn()
+	// GVCE - Game Value Change Engine
+	void GameValueChangeEngine()
 	{
+
 		// change the values of the patient.bodyparts
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			// change the values of the treatments
+			// assume only one treatment per part?
+
+
+			
+			// change the value of the bodypart
+				// if Gash
+				// if Compound Fracture
+				// if Heart Condition
+				// if Puncture
+
+			// change the value of the patient
+
+		}
 
 		// change the values of the patient
+		// has the patient died?
 
-		// change the values of the treatments
+		// change the values of treatmentholders
+		foreach (TreatmentHolder treatmentHolder in treatmentHolders)
+		{
+			// sink?
 
-		// are they attached to a bodypart?
+			// microwave?
 
-		// are they in a sink or microwave?
+
+		};
+
+		
+
+
 
 		// change the values of the player
 
-		// are they becoming exhausted?
-
 		// are they sitting in the chair?
 
+		// are they becoming exhausted?
 
 		// have the victory or failure conditions been met?
-
-		// has the patient died?
 
 		// has the end of level or game conditions been met?
 		

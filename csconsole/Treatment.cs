@@ -120,13 +120,26 @@ internal class  TreatmentType{
 
 internal class Treatment{
 
+	// put these three under one class? 
+	// just factor the types of values
+	// rechargeTime, rechargeTimeLeft,effectiveTimeLeft, effectiveTime, maxDoctorExhaustion
+
+/* 	double chargeTime = 0;
 	double disinfectTime = 0;
 	double washTime = 0;
 	double effectivenessTime = 0;
 	double disinfectTimeLeft = 0;
 	double washTimeLeft = 0;
 	double effectivenessTimeLeft = 0;
-	double minDoctorExaustion = 0;
+ */	
+
+ 	double rechargeTime = 0;
+ 	double rechargeTimeLeft = 0;
+	double effectiveTimeLeft = 0;
+	double effectiveTime = 0;
+	double maxDoctorExhaustion = 0;
+	string rechargeAction = "";
+	
 
 	internal TreatmentType treatmentType;
 	
@@ -137,27 +150,54 @@ internal class Treatment{
 		treatmentType = new TreatmentType(treatmentTypeID);
 		if (treatmentTypeID == TreatmentConstants.ttBandage)
 		{
-			
+			rechargeAction = "Wash";
+			rechargeTime = 5;
+ 			rechargeTimeLeft = 0;
+	 		effectiveTimeLeft = 0;
+			effectiveTime = 5;
+			maxDoctorExhaustion = 10;
 		}
 		else if (treatmentTypeID == TreatmentConstants.ttGauze)
 		{
-			
+			rechargeAction = "Disinfect";
+			rechargeTime = 3;
+ 			rechargeTimeLeft = 0;
+	 		effectiveTimeLeft = 0;
+			effectiveTime = 5;
+			maxDoctorExhaustion = 10;
 		}
 		else if (treatmentTypeID == TreatmentConstants.ttTourniquet)
 		{
-			
+			rechargeTime = 0;
+ 			rechargeTimeLeft = 0;
+	 		effectiveTimeLeft = 0;
+			effectiveTime = -1;
+			maxDoctorExhaustion = 7;
 		}
 		else if (treatmentTypeID == TreatmentConstants.ttAntibiotic)
 		{
-			
+			rechargeTime = 0;
+ 			rechargeTimeLeft = 0;
+	 		effectiveTimeLeft = 0;
+			effectiveTime = 5;
+			maxDoctorExhaustion = 0;
 		}
 		else if (treatmentTypeID == TreatmentConstants.ttAntiseptic)
 		{
-			
+			rechargeTime = 0;
+ 			rechargeTimeLeft = 0;
+	 		effectiveTimeLeft = 0;
+			effectiveTime = 5;
+			maxDoctorExhaustion = 0;
 		}
 		else if (treatmentTypeID == TreatmentConstants.ttDefib)
 		{
-			
+			rechargeAction = "Recharge";
+			rechargeTime = 0;
+ 			rechargeTimeLeft = 0;
+	 		effectiveTimeLeft = 0;
+			effectiveTime = 0;
+			maxDoctorExhaustion = 15;
 		}
 	}
 
@@ -179,11 +219,11 @@ internal class Treatment{
 	{
 		string information = spacer +treatmentType.title +
 			" ("+treatmentType.character+") " +
-			treatmentType.description +	Environment.NewLine;
-		information += spacer+spacer+$"Disinfect Time: {disinfectTimeLeft}/{disinfectTime}" + Environment.NewLine;
-		information += spacer+spacer+$"Wash Time: {washTimeLeft}/{washTime}" + Environment.NewLine;
-		information += spacer+spacer+$"Effectiveness Time: {effectivenessTimeLeft}/{effectivenessTime}" + Environment.NewLine;
-		information += spacer+spacer+$"Min Doctor Exhaustion: {minDoctorExaustion}" + Environment.NewLine+ Environment.NewLine;
+			treatmentType.description + Environment.NewLine;
+		
+		information += spacer+spacer+$"{rechargeAction} Time: {rechargeTimeLeft}/{rechargeTime}" + Environment.NewLine;
+		information += spacer+spacer+$"Effectiveness Time: {effectiveTimeLeft}/{effectiveTime}" + Environment.NewLine;
+		information += spacer+spacer+$"Max Doctor Exhaustion: {maxDoctorExhaustion}" + Environment.NewLine+ Environment.NewLine;
 		return information;
 	}
 }

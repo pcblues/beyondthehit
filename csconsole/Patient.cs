@@ -114,35 +114,32 @@ internal class InjuryType
 {
 
     int injuryType;
-    string injuryDescription;
-    double untreatedDamage;
-    double treatedDamage;
+    string injuryDescription="";
+    double untreatedDamage=0;
 
 
     internal InjuryType(int injuryType)
     {
         if (injuryType == PatientConstants.itGash)
         {
-
-
-        }
-        else if (injuryType == PatientConstants.itGash)
-        {
-
+		    injuryDescription = "Gash";
+    		untreatedDamage = 2 ;
         }
         else if (injuryType == PatientConstants.itCompoundFracture)
         {
-
+		    injuryDescription = "Compound Fracture";
+    		untreatedDamage = 4 ;
         }
         else if (injuryType == PatientConstants.itPuncture)
         {
-
+		    injuryDescription = "Puncture";
+    		untreatedDamage = 3 ;
         }
         else if (injuryType == PatientConstants.itHeartCondition)
         {
-
+		    injuryDescription = "Heart Condition";
+    		untreatedDamage = 10 ;
         }
-
     }
 }
 
@@ -158,7 +155,7 @@ internal class BodyPart
 
     internal int bodyParttype;
 
-    internal int injuryType;
+    internal InjuryType injuryType;
     internal int startx;
     internal int starty;
     internal double health = 50;
@@ -198,7 +195,7 @@ internal class BodyPart
         if (bpType == PatientConstants.bptStomach)
         {
             bodyParttype = bpType;
-            injuryType = PatientConstants.itPuncture;
+            injuryType = new InjuryType(PatientConstants.itPuncture);
             space.character = BoardConstants.tcstomach;
             space.description = "Stomach - punctured";
             space.spaceType = BoardConstants.ststomach;
@@ -212,7 +209,7 @@ internal class BodyPart
         else if (bpType == PatientConstants.bptHeart)
         {
             bodyParttype = bpType;
-            injuryType = PatientConstants.itHeartCondition;
+            injuryType = new InjuryType(PatientConstants.itHeartCondition);
             space.character = BoardConstants.tcheart;
             space.description = "Heart";
             space.spaceType = BoardConstants.stheart;
@@ -226,7 +223,7 @@ internal class BodyPart
         else if (bpType == PatientConstants.bptArmLeft)
         {
             bodyParttype = bpType;
-            injuryType = PatientConstants.itGash;
+            injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tcarmleft;
             space.description = "Left Arm - gash";
             space.spaceType = BoardConstants.starmLeft;
@@ -243,7 +240,7 @@ internal class BodyPart
         else if (bpType == PatientConstants.bptArmRight)
         {
             bodyParttype = bpType;
-            injuryType = PatientConstants.itGash;
+            injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tcarmright;
             space.description = "Right Arm - gash";
             space.spaceType = BoardConstants.starmRight;
@@ -261,7 +258,7 @@ internal class BodyPart
         else if (bpType == PatientConstants.bptLegLeft)
         {
             bodyParttype = bpType;
-            injuryType = PatientConstants.itCompoundFracture;
+            injuryType = new InjuryType(PatientConstants.itCompoundFracture);
             space.character = BoardConstants.tclegleft;
             space.description = "Left Leg - compound fracture";
             space.spaceType = BoardConstants.stlegLeft;
@@ -278,7 +275,7 @@ internal class BodyPart
         else if (bpType == PatientConstants.bptLegRight)
         {
             bodyParttype = bpType;
-            injuryType = PatientConstants.itGash;
+            injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tclegright;
             space.description = "Right Leg - gash";
             space.spaceType = BoardConstants.stlegRight;

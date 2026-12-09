@@ -759,18 +759,26 @@ string GetSpaceDescriptionShort(int x, int y)
 		// change the values of the patient.bodyparts
 		foreach (BodyPart bodyPart in patient.bodyParts)
 		{
-			// change the values of the treatments
+			// change the values of the treatments			
 			// assume only one treatment per part?
+			if (bodyPart.holding.Count > 0)
+			{
+				Treatment treatment = bodyPart.holding.First();
+				TreatmentType treatmentType = treatment.treatmentType;
+				InjuryType injuryType = bodyPart.injuryType;
+
+				// change the value of the bodypart
+				// depending on the injurytype damage
+				// and the treatment healing
+
+				// change the value of the patient's healing
+
+
+			}
 
 
 			
-			// change the value of the bodypart
-				// if Gash
-				// if Compound Fracture
-				// if Heart Condition
-				// if Puncture
 
-			// change the value of the patient
 
 		}
 

@@ -753,6 +753,7 @@ string GetSpaceDescriptionShort(int x, int y)
 	//    in this case, when a player places something
 
 	// GVCE - Game Value Change Engine
+	
 	void GameValueChangeEngine()
 	{
 
@@ -768,17 +769,15 @@ string GetSpaceDescriptionShort(int x, int y)
 				InjuryType injuryType = bodyPart.injuryType;
 
 				// change the value of the bodypart
+
 				// depending on the injurytype damage
-				// and the treatment healing
+
+				// and the treatment effectiveness
 
 				// change the value of the patient's healing
 
 
 			}
-
-
-			
-
 
 		}
 

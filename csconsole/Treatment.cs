@@ -36,12 +36,6 @@ static class TreatmentConstants {
 	internal const int thtBench       =21;
 	internal const int thtMicrowave   =23;
 	internal const int thtSink        =24;
-	internal const int thtTourniquet  =35;
-	internal const int thtBandage     =36;
-	internal const int thtGauze       =37;
-	internal const int thtAntiseptic  =38;
-	internal const int thtAntibiotics =39;
-
 	internal const int thtTreatment1     =40;
 	internal const int thtTreatment2     =41;
 	internal const int thtTreatment3     =42;
@@ -69,6 +63,9 @@ internal class  TreatmentType{
 	internal string title;
 	internal string description;
 	internal string character;
+	// does it stop injury getting worse?
+	internal int treatmentStem;
+
 
 	internal TreatmentType(){
 		ttype = 0;
@@ -88,31 +85,37 @@ internal class  TreatmentType{
 			title = "Tourniquet";
 			description = "Apply to limbs to cut blood supply.";
 			character = BoardConstants.tctorniquet;
+			treatmentStem = 0;
 		} else if (treatmentType == TreatmentConstants.ttBandage) {
 			ttype = TreatmentConstants.ttBandage;
 			title = "Bandage";
 			description = "Apply to limbs (not compound fractures) to prevent blood loss.";
 			character = BoardConstants.tcbandage;
+			treatmentStem = 0;
 		} else if (treatmentType == TreatmentConstants.ttGauze) {
 			ttype = TreatmentConstants.ttGauze;
 			title = "Gauze and Bandage";
 			description = "Apply to stomach and compound fractures to prevent blood loss.";
 			character = BoardConstants.tcgauze;
+			treatmentStem = 1;
 		} else if (treatmentType == TreatmentConstants.ttAntiseptic) {
 			ttype = TreatmentConstants.ttAntiseptic;
 			title = "Antiseptic";
 			description = "Apply to limbs to staunch infection.";
 			character = BoardConstants.tcantiseptic;
+			treatmentStem = 0;
 		} else if (treatmentType == TreatmentConstants.ttAntibiotic) {
 			ttype = TreatmentConstants.ttAntibiotic;
 			title = "Antibiotic";
 			description = "Apply to stomach to stop infection of whole body.";
 			character = BoardConstants.tcantibiotics;
+			treatmentStem = 0;
 		} else if (treatmentType == TreatmentConstants.ttDefib) {
 			ttype = TreatmentConstants.ttDefib;
 			title = "Defibrillator";
 			description = "Apply to heart to restart it.";
 			character = BoardConstants.tcdefib;
+			treatmentStem = 0;
 		}
 	}
 }

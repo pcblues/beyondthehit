@@ -69,7 +69,7 @@ internal const int     KEY_F5           =116;
 internal const int     KEY_F6           =117;
 internal const int     KEY_F7           =118;
 internal const int     KEY_F8           =119;
-internal const int     KEY_S1           =186 ;   
+internal const int     KEY_S1           =186 ;
 internal const int     KEY_S2           =187;
 internal const int     KEY_S3           =188;
 internal const int     KEY_S4           =189;
@@ -95,13 +95,13 @@ internal class Level {
 	const int foBodyTemperature = 2;
 	internal readonly string title = "NO TITLE";
 	internal string description = "?";
-	
+
 	internal int timeMultiplier = 0;// set clock speed at start of level
-	
+
 	internal int focusOn = 0;
 
 	Level() {
-		
+
 	}
 
 }
@@ -110,8 +110,8 @@ internal class Level {
 
 
 internal class  Clock{
-	internal int hour =0; 
-	internal int minute =0; 
+	internal int hour =0;
+	internal int minute =0;
 	internal int speedMultiplier= 0;
 
 }
@@ -153,7 +153,7 @@ internal class  UIPlayerStatus {
 	internal int exhaustionLevelDisplay = 0;
 
 }
-	
+
 
 internal class  UIPlayer{
 	internal Player player = new();

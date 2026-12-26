@@ -15,7 +15,7 @@ internal class Screen
 
 	internal void DrawScreen()
 	{
-		
+
 		if (isProtoType == true) { // it knows true = 1
 			//Console.WriteLine("Prototype UI");
 		}
@@ -24,7 +24,7 @@ internal class Screen
 		{
 			game.showHelp = false;
 			ShowHelp();
-		} else 
+		} else
 		{
 			DrawBoard();
 		}
@@ -36,7 +36,7 @@ internal class Screen
 	{
 
 		string [,] dboard;
-		
+
 
 		dboard = new string [BoardConstants.boardWidth, BoardConstants.boardHeight];
 
@@ -58,10 +58,10 @@ internal class Screen
 			{
 				foreach (Treatment treatment in bodyPart.holding)
 				{
-					dboard[bodyPart.startx,bodyPart.starty] = 
+					dboard[bodyPart.startx,bodyPart.starty] =
 					treatment.treatmentType.character;
 				}
-				
+
 			}
 		}
 
@@ -73,7 +73,7 @@ internal class Screen
 			{
 				foreach (Treatment treatment in treatmentHolder.holding)
 				{
-					dboard[treatmentHolder.startx,treatmentHolder.starty] = 
+					dboard[treatmentHolder.startx,treatmentHolder.starty] =
 					treatment.treatmentType.character;
 				}
 
@@ -92,7 +92,7 @@ internal class Screen
 		{
 			foreach (Treatment treatment in game.player.holding)
 			{
-				dboard[game.player.targetx,game.player.targety] = 
+				dboard[game.player.targetx,game.player.targety] =
 			treatment.treatmentType.character;
 			}
 		}
@@ -110,10 +110,10 @@ internal class Screen
 			}
 			Console.WriteLine(line);
 		}
-		
+
 		// reset game flags that affect display
 		game.showBoard = false;
-	}		
+	}
 
 	void ShowHelp()
 	{
@@ -147,7 +147,6 @@ internal class Screen
 			// game information
 			Console.WriteLine(game.GetInformation());
 
-		
 	}
 
 }

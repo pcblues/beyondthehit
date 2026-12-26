@@ -10,7 +10,6 @@ internal static class ChairConstants
 	internal const int spChairx = 1;
 	internal const int  spChairy =6;
 
-	
 }
 
 
@@ -18,8 +17,8 @@ internal class Chair
 {
 	public BoardSpace space;
 	public int	startx;
-	public int starty; 
-	public string title; 
+	public int starty;
+	public string title;
 	public string description;
 	public int isEmpty;
 
@@ -37,7 +36,7 @@ internal class Chair
 		startx = ChairConstants.spChairx;
 		starty = ChairConstants.spChairy;
 		isEmpty = 1;
-			
+
 		}
 }
 

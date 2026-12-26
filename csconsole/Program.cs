@@ -3,9 +3,9 @@
 namespace beyondthehit;
 
 
-internal class Program 
+internal class Program
 {
-    
+
     static void Main()
     {
         // See https://aka.ms/new-console-template for more information
@@ -31,7 +31,7 @@ internal class Program
         Console.WriteLine("Hit Enter to begin.");
         Console.ReadLine();
 
-        Game game = new(); 
+        Game game = new();
         game.GameLoop();
 
 

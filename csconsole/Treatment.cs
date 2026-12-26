@@ -134,7 +134,7 @@ internal class Treatment{
 	double disinfectTimeLeft = 0;
 	double washTimeLeft = 0;
 	double effectivenessTimeLeft = 0;
- */	
+ */
 
  	double rechargeTime = 0;
  	double rechargeTimeLeft = 0;
@@ -142,10 +142,10 @@ internal class Treatment{
 	double effectiveTime = 0;
 	double maxDoctorExhaustion = 0;
 	string rechargeAction = "";
-	
+
 
 	internal TreatmentType treatmentType;
-	
+
 	internal Treatment (int treatmentTypeID)
 	{
 		// Set defaults
@@ -223,7 +223,7 @@ internal class Treatment{
 		string information = spacer +treatmentType.title +
 			" ("+treatmentType.character+") " +
 			treatmentType.description + Environment.NewLine;
-		
+
 		information += spacer+spacer+$"{rechargeAction} Time: {rechargeTimeLeft}/{rechargeTime}" + Environment.NewLine;
 		information += spacer+spacer+$"Effectiveness Time: {effectiveTimeLeft}/{effectiveTime}" + Environment.NewLine;
 		information += spacer+spacer+$"Max Doctor Exhaustion: {maxDoctorExhaustion}" + Environment.NewLine+ Environment.NewLine;

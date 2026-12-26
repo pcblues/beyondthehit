@@ -443,7 +443,7 @@ internal class Game
 			// Gauze			
 
 			TreatmentHolder bench = FindTreatmentHolder(TreatmentConstants.thtBench);
-			
+
 			// Add Treatments to bench
 			bench.holding.Add(new Treatment(TreatmentConstants.ttTourniquet));
 			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
@@ -462,7 +462,7 @@ internal class Game
 			// Antiseptic
 			// Antibiotics
 		}
-		
+
 	}
 
 	internal TreatmentHolder FindTreatmentHolder(int treatmentHolderType)
@@ -478,7 +478,7 @@ internal class Game
 		}
 		return result;
 	}
-	
+
 
 	internal string GetSpaceDescriptionTopTreatment(int x, int y)
 	{
@@ -511,7 +511,7 @@ internal class Game
 			}
 		}
 
-		if (desc == "")
+		if (desc.Length==0)
 		{
 			desc = "Nothing";
 		}
@@ -750,10 +750,10 @@ string GetSpaceDescriptionShort(int x, int y)
 	// change all the values at the end of a turn
 	// the first turn is fed with the initial values
 	// a turn only occurs after a certain action
-	//    in this case, when a player places something
+	// in this case, when a player places something
 
 	// GVCE - Game Value Change Engine
-	
+
 	void GameValueChangeEngine()
 	{
 
@@ -761,7 +761,7 @@ string GetSpaceDescriptionShort(int x, int y)
 		foreach (BodyPart bodyPart in patient.bodyParts)
 		{
 			// change the values of the treatments			
-			// assume only one treatment per part?
+			// assume only one treatment per bodypart?
 			if (bodyPart.holding.Count > 0)
 			{
 				Treatment treatment = bodyPart.holding.First();
@@ -794,7 +794,6 @@ string GetSpaceDescriptionShort(int x, int y)
 
 		};
 
-		
 
 
 
@@ -807,7 +806,7 @@ string GetSpaceDescriptionShort(int x, int y)
 		// have the victory or failure conditions been met?
 
 		// has the end of level or game conditions been met?
-		
+
 		if (!gameOver && countingTurn)
 		{
 			gameTurn++;

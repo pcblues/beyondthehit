@@ -29,7 +29,7 @@ internal class TreatmentHolder
 	// do as functions, isholding, right type, etc.
 	// canGive as integer
 	// canReceive as integer
-	
+
 	// assume only one of this type?
 	internal int totalTreatments = 1000;
 
@@ -63,7 +63,7 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spMicrowavex;
 			starty = TreatmentConstants.spMicrowavey;
 			isEmpty = true;
-			holdingCapacity = 1; 
+			holdingCapacity = 1;
 
 			// put the treatments that this treatmentholder can carry
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
@@ -78,10 +78,10 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spSinkx;
 			starty = TreatmentConstants.spSinky;
 			isEmpty = true;
-			holdingCapacity = 1; 
+			holdingCapacity = 1;
 
 			// put the treatments that this treatmentholder can carry
-			
+
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
 			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
 
@@ -94,10 +94,10 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spTreatment1x;
 			starty = TreatmentConstants.spTreatment1y;
 			isEmpty = true;
-			holdingCapacity = 1; 
+			holdingCapacity = 1;
 
 			// put the treatments that this treatmentholder can carry
-			
+
 			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
 			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
@@ -116,10 +116,10 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spTreatment2x;
 			starty = TreatmentConstants.spTreatment2y;
 			isEmpty = true;
-			holdingCapacity = 1; 
+			holdingCapacity = 1;
 
 			// put the treatments that this treatmentholder can carry
-			
+
 			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
 			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
@@ -136,11 +136,11 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spTreatment3x;
 			starty = TreatmentConstants.spTreatment3y;
 			isEmpty = true;
-			holdingCapacity = 1; 
+			holdingCapacity = 1;
 
 
 			// put the treatments that this treatmentholder can carry
-			
+
 			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
 			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
@@ -158,10 +158,10 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spTreatment4x;
 			starty = TreatmentConstants.spTreatment4y;
 			isEmpty = true;
-			holdingCapacity = 1; 
+			holdingCapacity = 1;
 
 			// put the treatments that this treatmentholder can carry
-			
+
 			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
 			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
@@ -172,17 +172,15 @@ internal class TreatmentHolder
 		}
 	}
 
-	
 	internal string GetInformation(string spacer)
 		{
-			
+
 			string information = title+" ("+space.character+
-					") "+ description  + Environment.NewLine;							
+					") "+ description  + Environment.NewLine;
 			return information;
 		}
 
 
-	
 
 
 
@@ -209,7 +207,7 @@ internal class TreatmentHolder
 		contains as Treatment
 	endtype	
 	*/
-		
+
 
 	// generate treatments 
 	void GenerateTreatments(){
@@ -218,17 +216,16 @@ internal class TreatmentHolder
 		// check holder if empty
 		// add new treatment
 	}
-		
+
 
 	void Receive() {
 		// bool received= false;
 	}
-		
+
 
 	void Give() {
 		// bool received= false;
 	}
-		
 
-	
+
 }

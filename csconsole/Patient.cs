@@ -45,7 +45,7 @@ internal static class PatientConstants
 
 }
 
-class Patient
+internal class Patient
 {
     // will allocation be kept while in game?
 
@@ -150,7 +150,7 @@ internal class BodyPart
     {
         spaceType = BoardConstants.stempty,
         character = BoardConstants.tcblank,
-        description = "Blank"
+        description = BoardConstants.sdblank
     };
 
     internal int bodyParttype;

@@ -241,9 +241,15 @@ internal class Game
 
 	// move or process action
 	internal void ProcessPlayerInput(){
-		if (input != noInput) {
+		if (input != noInput) 
+		{
 			if (input == doAction) {
 				ProcessPlayerAction();
+			}
+			// waiting will progress turn counter
+			else if (input == KEY_Z)
+			{
+				countingTurn = true;
 			}
 			else
 			{
@@ -359,9 +365,6 @@ internal class Game
 					player.targetx = player.spacex+possiblex;
 					player.targety = player.spacey + possibley;
 
-
-
-
 				}
 
 				// select player char
@@ -382,7 +385,6 @@ internal class Game
 				// will update game.player from copy of board
 				if ((player.spacex == ChairConstants.spChairx) && (player.spacey== ChairConstants.spChairy)) {
 					player.isSitting = true;
-					countingTurn = true;
 					player.playerChar = BoardConstants.pcplayerright;
 					player.targetx = player.spacex+1;
 					player.targety = player.spacey+0;

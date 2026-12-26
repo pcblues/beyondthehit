@@ -8,6 +8,11 @@ internal static class BoardConstants
 	internal const int boardWidth=11;
 	internal const int boardHeight=8;
 
+	// spacedescription - sd
+	internal const string sdblock = "Wall";
+	internal const string sdblank = "Floor";
+	internal const string sdhead = "Head";
+
 	// spacetype - st
 	internal const int stINVALID = -100;
 	internal const int stplayer = 1;
@@ -68,18 +73,18 @@ internal static class BoardConstants
 	internal static BoardSpace bsBlock = new () {
 		spaceType = BoardConstants.stblock,
 		character = BoardConstants.tcblocked,
-		description = "Block"
+		description = BoardConstants.sdblock
 	};
 
 	internal static BoardSpace bsHead = new () {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tchead,
-		description = "Head"
+		description = BoardConstants.sdhead
 	};
     internal static BoardSpace bsEmpty = new () {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tcblank,
-		description = "Blank"
+		description = BoardConstants.sdblank
 	};
 }
 
@@ -109,19 +114,19 @@ internal class Board
 	internal BoardSpace bsBlock = new() {
 		spaceType = BoardConstants.stblock,
 		character = BoardConstants.tcblocked,
-		description = "Block"
+		description = BoardConstants.sdblock
 	};
 
 	internal BoardSpace bsEmpty = new() {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tcblank,
-		description = "Blank"
+		description = BoardConstants.sdblank
 	};
 
 	internal BoardSpace bsHead = new () {
 		spaceType = BoardConstants.stempty,
 		character = BoardConstants.tchead,
-		description = "Head"
+		description = BoardConstants.sdhead
 	};
 
 	internal Board()

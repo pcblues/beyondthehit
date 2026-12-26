@@ -122,6 +122,7 @@ internal class Screen
 		Console.WriteLine("");
 		Console.WriteLine("asdw/Arrows  Move player");
 		Console.WriteLine("Space/Enter  Player action");
+		Console.WriteLine("z            Wait (counts as a turn)");
 		Console.WriteLine("q            Quit (suddenly)");
 		Console.WriteLine("?            Show this help");
 		Console.WriteLine("l            Show the symbols and their meanings");

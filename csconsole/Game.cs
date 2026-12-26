@@ -1,5 +1,6 @@
 // File: 	Game.cs
 // Author: 	Mark Osborne
+using static beyondthehit.BoardConstants;
 using static beyondthehit.KeyCodes;
 using static beyondthehit.PatientConstants;
 using System;
@@ -48,7 +49,7 @@ internal class Game
 	// turn-based game info
 	int gameTurn = 1;
 
-
+	internal string lastPlayerActionStatus = "";
 
 
 	internal Player player = new();
@@ -91,6 +92,7 @@ internal class Game
 		{
 			countingTurn = false;
 			screen.DrawScreen();
+			lastPlayerActionStatus = "";
 			lastInput = input;
 			input = GetInput();
 			ProcessPlayerInput();
@@ -134,9 +136,13 @@ internal class Game
 		// are they at their limit?
 		// can they accept this type?
 
+		Treatment treatment;
 		// TODO: factor out functions to the classes later when you encapsulate the object data
 		if (player.holding.Count > 0)
 		{
+			// assume player only holds one treatment
+			treatment = player.holding[^1];
+			lastPlayerActionStatus = "You can't put the "+ treatment.treatmentType.title +" there.";
 			// process the passing from player to target (treatment holders or body parts only)
 			foreach (TreatmentHolder treatmentHolder in treatmentHolders)
 			{
@@ -145,8 +151,6 @@ internal class Game
 					// are they at their limit?
 					if (treatmentHolder.holding.Count < treatmentHolder.holdingCapacity)
 					{
-						// assume player only holds one treatment
-						Treatment treatment = player.holding[^1];
 
 						// can they accept this type?
 						bool canAccept = false;
@@ -161,8 +165,19 @@ internal class Game
 						{
 							player.holding.Remove(treatment);
 							treatmentHolder.holding.Add(treatment);
+							// TODO: fix adjectives based on treatmentholder?
+							lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
+							treatmentHolder.putAdjective + treatmentHolder.title;
 							countingTurn = true;
 						}
+						else
+						{
+							lastPlayerActionStatus = "You can't put a "+treatment.treatmentType.title+" there.";
+						}
+					}
+					else
+					{
+						lastPlayerActionStatus = "You can't put more treatments there.";
 					}
 				}
 			}
@@ -174,8 +189,6 @@ internal class Game
 					// are they at their limit?
 					if (bodyPart.holding.Count < bodyPart.holdingCapacity)
 					{
-						// assume player only holds one treatment
-						Treatment treatment = player.holding[^1];
 
 						// can they accept this type?
 						bool canAccept = false;
@@ -191,7 +204,19 @@ internal class Game
 							player.holding.Remove(treatment);
 							bodyPart.holding.Add(treatment);
 							countingTurn = true;
+							// TODO: fix adjectives based on treatmentholder?
+							lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
+							" on " + bodyPart.title;
+
 						}
+						else
+						{
+							lastPlayerActionStatus = "You can't put a "+treatment.treatmentType.title+" there.";
+						}
+					}
+					else
+					{
+						lastPlayerActionStatus = "You can't put more treatments there.";
 					}
 				}
 			}
@@ -201,7 +226,7 @@ internal class Game
 		{
 			// check if the receiving space has items (treatment holders or body parts only)
 			// if there are item(s) take the last one [^1]
-
+			lastPlayerActionStatus = "Nothing to pick up.";
 			// TODO: factor out repetitive code to functions before encapsulating things properly
 
 			// is player at their limit?
@@ -215,10 +240,11 @@ internal class Game
 						// does target have any items?
 						if (treatmentHolder.holding.Count > 0 )
 						{
-							// give last 
-							Treatment treatment = treatmentHolder.holding[^1];
+							treatment = treatmentHolder.holding[^1];
 							treatmentHolder.holding.Remove(treatment);
 							player.holding.Add(treatment);
+							lastPlayerActionStatus = "Picked up " +
+							treatment.treatmentType.title + " from "+treatmentHolder.title;
 						}
 					}
 				}
@@ -230,10 +256,11 @@ internal class Game
 						// does target have any items?
 						if (bodyPart.holding.Count > 0 )
 						{
-							// give last 
-							Treatment treatment = bodyPart.holding[^1];
+							treatment = bodyPart.holding[^1];
 							bodyPart.holding.Remove(treatment);
 							player.holding.Add(treatment);
+							lastPlayerActionStatus = "Removed " + treatment.treatmentType.title +
+							" from "+bodyPart.title;
 						}
 					}
 				}
@@ -245,7 +272,7 @@ internal class Game
 
 	// move or process action
 	internal void ProcessPlayerInput(){
-		if (input != noInput) 
+		if (input != noInput)
 		{
 			if (input == doAction) {
 				ProcessPlayerAction();
@@ -254,6 +281,7 @@ internal class Game
 			else if (input == KEY_Z)
 			{
 				countingTurn = true;
+				lastPlayerActionStatus = "Waiting...";
 			}
 			else
 			{
@@ -735,6 +763,7 @@ string GetSpaceDescriptionShort(int x, int y)
 	internal string  GetTurnInfo()
 	{
 		string information = "";
+		information += lastPlayerActionStatus + Environment.NewLine+Environment.NewLine;
 		information += $"Game Turn:          {gameTurn}" +Environment.NewLine;
 		information += "Player Position:    "+player.spacex+","+
 					player.spacey+ Environment.NewLine;

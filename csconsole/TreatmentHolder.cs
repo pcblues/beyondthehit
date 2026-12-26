@@ -18,6 +18,7 @@ internal class TreatmentHolder
 	internal int starty;
 	internal string title = "INVALID";
 	internal string description = "INVALID";
+	internal string putAdjective = " on ";
 	internal bool isEmpty;
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity;
@@ -45,10 +46,12 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spBenchx;
 			starty = TreatmentConstants.spBenchy;
 			isEmpty = true;
-			holdingCapacity = 100; // can only take the defib back
-
+			
 			// put the treatments that this treatmentholder can carry
-			// we can still put them all on the bench at the start
+			// we can still put multiple treatments on the bench at the start
+			// we just can't put them back on a non-empty bench
+			holdingCapacity = 1;
+
 
 			// Add TreatmentTypes
 			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
@@ -58,6 +61,7 @@ internal class TreatmentHolder
 			thType = TreatmentConstants.thtMicrowave;
 			title = "Microwave";
 			description = "Disinfect gauze and bandages";
+			putAdjective = " in ";
 			space.spaceType = BoardConstants.stmicrowave;
 			space.character = BoardConstants.tcmicrowave;
 			startx = TreatmentConstants.spMicrowavex;
@@ -73,6 +77,7 @@ internal class TreatmentHolder
 			thType = TreatmentConstants.thtSink;
 			title = "Sink";
 			description = "Clean Gauze and Bandages here";
+			putAdjective = " in ";
 			space.spaceType = BoardConstants.stsink;
 			space.character = BoardConstants.tcsink;
 			startx = TreatmentConstants.spSinkx;

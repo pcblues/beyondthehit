@@ -124,7 +124,7 @@ function initTreatmentHolders()
 	
 	thTreatment1 as TreatmentHolder
 	
-	thTreatment1.title = "Treatment1"
+	thTreatment1.title = "Treatment Area 1"
 	thTreatment1.description = "Holder for treatment"
 	thTreatment1.space.spaceType = stTreatment1
 	thTreatment1.space.character = thcTreatment1
@@ -139,7 +139,7 @@ function initTreatmentHolders()
 	
 	thTreatment2 as TreatmentHolder
 	
-	thTreatment2.title = "Treatment2"
+	thTreatment2.title = "Treatment Area 2"
 	thTreatment2.description = "Holder for treatment"
 	thTreatment2.space.spaceType = stTreatment2
 	thTreatment2.space.character = thcTreatment2
@@ -154,7 +154,7 @@ function initTreatmentHolders()
 	
 	thTreatment3 as TreatmentHolder
 	
-	thTreatment3.title = "Treatment3"
+	thTreatment3.title = "Treatment Area 3"
 	thTreatment3.description = "Holder for treatment"
 	thTreatment3.space.spaceType = stTreatment3
 	thTreatment3.space.character = thcTreatment3
@@ -169,7 +169,7 @@ function initTreatmentHolders()
 	
 	thTreatment4 as TreatmentHolder
 	
-	thTreatment4.title = "Treatment4"
+	thTreatment4.title = "Treatment Area 4"
 	thTreatment4.description = "Holder for treatment"
 	thTreatment4.space.spaceType = stTreatment4
 	thTreatment4.space.character = thcTreatment4

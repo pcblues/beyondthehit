@@ -154,6 +154,7 @@ internal class BodyPart
     };
 
     internal int bodyParttype;
+    internal string title;
 
     internal InjuryType injuryType;
     internal int startx;
@@ -195,9 +196,10 @@ internal class BodyPart
         if (bpType == PatientConstants.bptStomach)
         {
             bodyParttype = bpType;
+            title = "Stomach";
             injuryType = new InjuryType(PatientConstants.itPuncture);
             space.character = BoardConstants.tcstomach;
-            space.description = "Stomach - "+injuryType.description;
+            space.description = title + " - "+injuryType.description;
             space.spaceType = BoardConstants.ststomach;
             startx = PatientConstants.spStomachx;
             starty = PatientConstants.spStomachy;
@@ -211,7 +213,8 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itHeartCondition);
             space.character = BoardConstants.tcheart;
-            space.description = "Heart";
+            title = "Heart";
+            space.description = title;
             space.spaceType = BoardConstants.stheart;
             startx = PatientConstants.spHeartx;
             starty = PatientConstants.spHearty;
@@ -225,7 +228,8 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tcarmleft;
-            space.description = "Left Arm - "+injuryType.description;
+            title = "Left Arm";
+            space.description = title + " - "+injuryType.description;
             space.spaceType = BoardConstants.starmLeft;
             startx = PatientConstants.spArmLeftx;
             starty = PatientConstants.spArmLefty;
@@ -242,7 +246,8 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tcarmright;
-            space.description = "Right Arm - "+injuryType.description;
+            title = "Right Arm";
+            space.description = title + " - "+injuryType.description;
             space.spaceType = BoardConstants.starmRight;
 
             startx = PatientConstants.spArmRightx;
@@ -260,7 +265,8 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itCompoundFracture);
             space.character = BoardConstants.tclegleft;
-            space.description = "Left Leg - "+injuryType.description;
+            title = "Left Leg";
+            space.description = title + " - "+injuryType.description;
             space.spaceType = BoardConstants.stlegLeft;
             startx = PatientConstants.spLegLeftx;
             starty = PatientConstants.spLegLefty;
@@ -277,7 +283,8 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tclegright;
-            space.description = "Right Leg - "+injuryType.description;
+            title = "Right Leg";
+            space.description = title + " - "+injuryType.description;
             space.spaceType = BoardConstants.stlegRight;
             startx = PatientConstants.spLegRightx;
             starty = PatientConstants.spLegRighty;

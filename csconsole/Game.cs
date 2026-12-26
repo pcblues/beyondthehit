@@ -95,7 +95,11 @@ internal class Game
 			input = GetInput();
 			ProcessPlayerInput();
 			ProcessGameInput();
-			GameValueChangeEngine();
+			// only change values if turn has advanced
+			if (countingTurn)
+			{
+				GameValueChangeEngine();
+			}
 		}
 		GameReport();
 	}

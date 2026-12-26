@@ -56,7 +56,7 @@ internal class Patient
     internal double heartRate;
     internal bool hasAntibiotic;
     internal double antibioticTimer;
-    internal bool hasCPR;
+    internal bool hasDefib;
     internal double heartAttackProbability;
     internal List<BodyPart> bodyParts = [];
 
@@ -70,7 +70,7 @@ internal class Patient
         heartRate = 70;
         hasAntibiotic = false;
         antibioticTimer = 0;
-        hasCPR = false;
+        hasDefib = false;
         heartAttackProbability = 10;
 
         // Add body parts
@@ -97,7 +97,7 @@ internal class Patient
             "Heart Rate: " + heartRate.ToString() + "\n" +
             "Has Antibiotic: " + hasAntibiotic.ToString() + "\n" +
             "Antibiotic Timer: " + antibioticTimer.ToString() + "\n" +
-            "Has CPR: " + hasCPR.ToString() + "\n" +
+            "Has Defib: " + hasDefib.ToString() + "\n" +
             "Heart Attack Probability: " + heartAttackProbability.ToString();
     }
     internal string GetInformation(string spacer)
@@ -113,31 +113,31 @@ internal class Patient
 internal class InjuryType
 {
 
-    int injuryType;
-    string injuryDescription="";
-    double untreatedDamage=0;
+    internal int injuryType;
+    internal string description="";
+    internal double untreatedDamage=0;
 
 
     internal InjuryType(int injuryType)
     {
         if (injuryType == PatientConstants.itGash)
         {
-		    injuryDescription = "Gash";
+		    description = "Gash";
     		untreatedDamage = 2 ;
         }
         else if (injuryType == PatientConstants.itCompoundFracture)
         {
-		    injuryDescription = "Compound Fracture";
+		    description = "Compound Fracture";
     		untreatedDamage = 4 ;
         }
         else if (injuryType == PatientConstants.itPuncture)
         {
-		    injuryDescription = "Puncture";
+		    description = "Puncture";
     		untreatedDamage = 3 ;
         }
         else if (injuryType == PatientConstants.itHeartCondition)
         {
-		    injuryDescription = "Heart Condition";
+		    description = "Heart Condition";
     		untreatedDamage = 10 ;
         }
     }
@@ -197,7 +197,7 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itPuncture);
             space.character = BoardConstants.tcstomach;
-            space.description = "Stomach - punctured";
+            space.description = "Stomach - "+injuryType.description;
             space.spaceType = BoardConstants.ststomach;
             startx = PatientConstants.spStomachx;
             starty = PatientConstants.spStomachy;
@@ -225,7 +225,7 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tcarmleft;
-            space.description = "Left Arm - gash";
+            space.description = "Left Arm - "+injuryType.description;
             space.spaceType = BoardConstants.starmLeft;
             startx = PatientConstants.spArmLeftx;
             starty = PatientConstants.spArmLefty;
@@ -242,7 +242,7 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tcarmright;
-            space.description = "Right Arm - gash";
+            space.description = "Right Arm - "+injuryType.description;
             space.spaceType = BoardConstants.starmRight;
 
             startx = PatientConstants.spArmRightx;
@@ -260,7 +260,7 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itCompoundFracture);
             space.character = BoardConstants.tclegleft;
-            space.description = "Left Leg - compound fracture";
+            space.description = "Left Leg - "+injuryType.description;
             space.spaceType = BoardConstants.stlegLeft;
             startx = PatientConstants.spLegLeftx;
             starty = PatientConstants.spLegLefty;
@@ -277,7 +277,7 @@ internal class BodyPart
             bodyParttype = bpType;
             injuryType = new InjuryType(PatientConstants.itGash);
             space.character = BoardConstants.tclegright;
-            space.description = "Right Leg - gash";
+            space.description = "Right Leg - "+injuryType.description;
             space.spaceType = BoardConstants.stlegRight;
             startx = PatientConstants.spLegRightx;
             starty = PatientConstants.spLegRighty;

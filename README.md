@@ -1,27 +1,38 @@
 # Beyond the Hit Game
 
+"In a quiet country town, a distracted teenager is hit by a truck while crossing the road.\
+The teenager flies through the window and lands on the local doctor's operating table.\
+You, the doctor has to keep him alive until the air ambulance arrives..."
 
-I'm building a game from scratch in C#.
+## Approach
 
-The plan is that after the game idea design is completed, it needs mechanics next.  
+I'm building a game from scratch in C# for fun and learning.
 
-So I am building a text version of the game to get the mechanics working.  
+Since it is easy to get bogged down in any of the aspects of the game's  development, it is important for me to stick to a plan and grow the game in a logical manner.
 
-The trick is not to spend too much time on the display before the game mechanics work.  
+1. Design the game "on paper"
 
-That's easier said than done, but the design was mostly done before the first line of code was written. 
+    - The design of a game is where most of the thinking and decision-making occurs.
 
-Refactoring the code can happen after the game works.  
+2. Create a simple UI to show the game "board" and stats
+    - I built a simple text version of the UI
+    - I didn't want to change the game mechanics to suit the visual representation, or the game might suck. Mechanics make games fun.
+3. Implement the mechanics
+    - YOU ARE HERE
+4. Refactor the working game
+    - Probably a good idea before upgrading the graphics, etc.
+    - I want a sensible and organised game to plug into my graphics engine
+5. Make better graphics
+    - C# lets me use Godot. We'll see.
+6. Make sounds
+7. Make music
 
-The design of a game is where most of the thinking and decision-making occurs.  
 
-If I have to change the game design to suit the visual representation, then the game will suck. 
-
-Press ? to get help if you decide to run this.  
-
-The bench has all the available treatments at the start of a level.  
-
-Move towards it to cycle the contents.  
+## Playing Instructions
+- Press ? to get onscreen help
+- The bench has all the available treatments at the start of a level
+- Move into the bench to cycle the contents
+- Space to pick up and put down treatments
 
 
 

@@ -11,6 +11,8 @@ The trick is not to spend too much time on the display before the game mechanics
 
 That's easier said than done, but the design was mostly done before the first line of code was written. 
 
+Refactoring the code can happen after the game works.  
+
 The design of a game is where most of the thinking and decision-making occurs.  
 
 If I have to change the game design to suit the visual representation, then the game will suck. 

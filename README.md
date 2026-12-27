@@ -33,6 +33,6 @@ Since it is easy to get bogged down in any of the aspects of the game's  develop
 - The bench has all the available treatments at the start of a level
 - Move into the bench to cycle the contents
 - Space to pick up and put down treatments
-
+- When a player performs an action with a treatment, game objects have their stats recalculated
 
 

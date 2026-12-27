@@ -900,7 +900,10 @@ string GetSpaceDescriptionShort(int x, int y)
 
 		/* Patient affects Game */
 		// Brain Function 0? Dead
-
+		if (patient.brainFunction == 0)
+		{
+			gameOver = true;
+		}
 
 		// has the end of level or game conditions been met?
 		if (!gameOver && countingTurn)

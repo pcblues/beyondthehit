@@ -791,34 +791,8 @@ string GetSpaceDescriptionShort(int x, int y)
 
 	void GameValueChangeEngine()
 	{
-
-		// change the values of the patient.bodyparts
-		foreach (BodyPart bodyPart in patient.bodyParts)
-		{
-			// change the values of the treatments			
-			// assume only one treatment per bodypart?
-			if (bodyPart.holding.Count > 0)
-			{
-				Treatment treatment = bodyPart.holding.First();
-				TreatmentType treatmentType = treatment.treatmentType;
-				InjuryType injuryType = bodyPart.injuryType;
-
-				// change the value of the bodypart
-
-				// depending on the injurytype damage
-
-				// and the treatment effectiveness
-
-				// change the value of the patient's healing
-
-
-			}
-
-		}
-
-		// change the values of the patient
-		// has the patient died?
-
+		/* Treatment Holders affects Treatment */
+		
 		// change the values of treatmentholders
 		foreach (TreatmentHolder treatmentHolder in treatmentHolders)
 		{
@@ -826,22 +800,109 @@ string GetSpaceDescriptionShort(int x, int y)
 
 			// microwave?
 
+			// Recharge Time Left
+			// Effective Time Left
 
 		};
 
 
 
+		/* Chair affects Player */
+		
 
-		// change the values of the player
+		// Exhaustion
 
-		// are they sitting in the chair?
+		/* Patient-BodyPart-Treament affects BodyPart */
+		
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			// assume only one treatment per bodypart?
+			if (bodyPart.holding.Count > 0)
+			{
+				Treatment treatment = bodyPart.holding[0];
+				TreatmentType treatmentType = treatment.treatmentType;
+				InjuryType injuryType = bodyPart.injuryType;
+			}
+		}
 
-		// are they becoming exhausted?
+		// Tourniquet
 
-		// have the victory or failure conditions been met?
+		/* Patient-BodyPart-Treament affects Treatment */
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			// assume only one treatment per bodypart?
+			if (bodyPart.holding.Count > 0)
+			{
+				Treatment treatment = bodyPart.holding[0];
+				TreatmentType treatmentType = treatment.treatmentType;
+				InjuryType injuryType = bodyPart.injuryType;
+			}
+		}
+
+
+		/* Patient-BodyPart affects Patient */
+		
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			// assume only one treatment per bodypart?
+			if (bodyPart.holding.Count > 0)
+			{
+				Treatment treatment = bodyPart.holding[0];
+				TreatmentType treatmentType = treatment.treatmentType;
+				InjuryType injuryType = bodyPart.injuryType;
+			}
+		}
+
+		/* Patient-BodyPart affects BodyPart */
+		
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			// assume only one treatment per bodypart?
+			if (bodyPart.holding.Count > 0)
+			{
+				Treatment treatment = bodyPart.holding[0];
+				TreatmentType treatmentType = treatment.treatmentType;
+				InjuryType injuryType = bodyPart.injuryType;
+			}
+		}
+		// We want impact of this to start next turn so treatment has a chance to work
+		// at least once
+
+		// Start Bleeding
+		// Start being Infected
+
+		/* Patient-BodyPart-Treatment affects Patient */
+		
+		foreach (BodyPart bodyPart in patient.bodyParts)
+		{
+			// assume only one treatment per bodypart?
+			if (bodyPart.holding.Count > 0)
+			{
+				Treatment treatment = bodyPart.holding[0];
+				TreatmentType treatmentType = treatment.treatmentType;
+				InjuryType injuryType = bodyPart.injuryType;
+			}
+		}
+
+		// Defib 
+
+		/* Patient affects Patient */
+
+		// Heart Attack 
+		// Blood Pressure to 0
+		// Heart Rate to 0
+
+		// Blood Pressure reduces Brain Oxygen
+
+
+		/* Player affects Player  */
+		// Exhaustion
+
+		/* Patient affects Game */
+		// Brain Function 0? Dead
+
 
 		// has the end of level or game conditions been met?
-
 		if (!gameOver && countingTurn)
 		{
 			gameTurn++;

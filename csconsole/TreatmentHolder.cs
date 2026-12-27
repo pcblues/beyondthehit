@@ -46,7 +46,7 @@ internal class TreatmentHolder
 			startx = TreatmentConstants.spBenchx;
 			starty = TreatmentConstants.spBenchy;
 			isEmpty = true;
-			
+
 			// put the treatments that this treatmentholder can carry
 			// we can still put multiple treatments on the bench at the start
 			// we just can't put them back on a non-empty bench

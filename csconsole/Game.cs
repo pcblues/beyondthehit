@@ -74,15 +74,15 @@ internal class Game
 
 		// Add TreatmentHolders
 		// depending on level
-		TreatmentHolder bench = new (TreatmentConstants.thtBench);
+		TreatmentHolder bench = new (TreatmentHolderType.Bench);
 		treatmentHolders.Add(bench);
 
-		treatmentHolders.Add(new (TreatmentConstants.thtMicrowave));
-		treatmentHolders.Add(new (TreatmentConstants.thtSink));
-		treatmentHolders.Add(new (TreatmentConstants.thtTreatment1));
-		treatmentHolders.Add(new (TreatmentConstants.thtTreatment2));
-		treatmentHolders.Add(new (TreatmentConstants.thtTreatment3));
-		treatmentHolders.Add(new (TreatmentConstants.thtTreatment4));
+		treatmentHolders.Add(new (TreatmentHolderType.Microwave));
+		treatmentHolders.Add(new (TreatmentHolderType.Sink));
+		treatmentHolders.Add(new (TreatmentHolderType.Treatment1));
+		treatmentHolders.Add(new (TreatmentHolderType.Treatment2));
+		treatmentHolders.Add(new (TreatmentHolderType.Treatment3));
+		treatmentHolders.Add(new (TreatmentHolderType.Treatment4));
 
 		InitTreatmentPlacement();
 	}
@@ -493,7 +493,7 @@ internal class Game
 			// Bandage
 			// Gauze			
 
-			TreatmentHolder bench = FindTreatmentHolder(TreatmentConstants.thtBench);
+			TreatmentHolder bench = FindTreatmentHolder(TreatmentHolderType.Bench);
 
 			// Add Treatments to bench
 			bench.holding.Add(new Treatment(TreatmentConstants.ttTourniquet));
@@ -516,9 +516,9 @@ internal class Game
 
 	}
 
-	internal TreatmentHolder FindTreatmentHolder(int treatmentHolderType)
+	internal TreatmentHolder FindTreatmentHolder(TreatmentHolderType treatmentHolderType)
 	{
-		TreatmentHolder result = new(TreatmentConstants.thtNone);
+		TreatmentHolder result = new(TreatmentHolderType.None);
 
 		foreach (TreatmentHolder treatmentHolder in treatmentHolders)
 		{
@@ -809,11 +809,12 @@ string GetSpaceDescriptionShort(int x, int y)
 	void GameValueChangeEngine()
 	{
 		/* Treatment Holders affects Treatment */
-		
+
 		// change the values of treatmentholders
 		foreach (TreatmentHolder treatmentHolder in treatmentHolders)
 		{
 			// sink?
+			
 
 			// microwave?
 
@@ -826,10 +827,10 @@ string GetSpaceDescriptionShort(int x, int y)
 
 		/* Chair affects Player */
 		// Exhaustion
-		
+
 
 		/* Patient-BodyPart-Treament affects BodyPart */
-		
+
 		foreach (BodyPart bodyPart in patient.bodyParts)
 		{
 			// assume only one treatment per bodypart?
@@ -857,7 +858,7 @@ string GetSpaceDescriptionShort(int x, int y)
 
 
 		/* Patient-BodyPart affects Patient */
-		
+
 		foreach (BodyPart bodyPart in patient.bodyParts)
 		{
 			// assume only one treatment per bodypart?
@@ -870,7 +871,7 @@ string GetSpaceDescriptionShort(int x, int y)
 		}
 
 		/* Patient-BodyPart affects BodyPart */
-		
+
 		foreach (BodyPart bodyPart in patient.bodyParts)
 		{
 			// assume only one treatment per bodypart?
@@ -888,7 +889,7 @@ string GetSpaceDescriptionShort(int x, int y)
 		// Start being Infected
 
 		/* Patient-BodyPart-Treatment affects Patient */
-		
+
 		foreach (BodyPart bodyPart in patient.bodyParts)
 		{
 			// assume only one treatment per bodypart?

@@ -1,8 +1,19 @@
 // File: 	TreatmentHolder.cs
 // Author: 	Mark Osborne
-using System.Runtime.InteropServices;
 
 namespace beyondthehit;
+
+internal enum TreatmentHolderType
+	{
+		None,
+		Bench,
+		Microwave,
+		Sink,
+		Treatment1,
+		Treatment2,
+		Treatment3,
+		Treatment4
+	}
 
 internal class TreatmentHolder
 {
@@ -13,7 +24,7 @@ internal class TreatmentHolder
 	*/
 
 	internal BoardSpace space = new();
-	internal int thType = TreatmentConstants.thtNone;
+	internal TreatmentHolderType thType = TreatmentHolderType.None;
 	internal int startx;
 	internal int starty;
 	internal string title = "INVALID";
@@ -36,10 +47,10 @@ internal class TreatmentHolder
 	internal int totalTreatments = 1000;
 
 
-	internal TreatmentHolder(int treatmentHolderType){
+	internal TreatmentHolder(TreatmentHolderType treatmentHolderType){
 
-		if (treatmentHolderType == TreatmentConstants.thtBench){
-			thType = TreatmentConstants.thtBench;
+		if (treatmentHolderType == TreatmentHolderType.Bench){
+			thType = TreatmentHolderType.Bench;
 			title = "Bench";
 			description = "Store treatments here";
 			space.spaceType = BoardConstants.stbench;
@@ -58,8 +69,8 @@ internal class TreatmentHolder
 			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
 
 
-		} else if (treatmentHolderType == TreatmentConstants.thtMicrowave){
-			thType = TreatmentConstants.thtMicrowave;
+		} else if (treatmentHolderType == TreatmentHolderType.Microwave){
+			thType = TreatmentHolderType.Microwave;
 			title = "Microwave";
 			description = "Disinfect gauze and bandages";
 			putAdjective = " in ";
@@ -74,8 +85,8 @@ internal class TreatmentHolder
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
 			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
 
-		} else if (treatmentHolderType == TreatmentConstants.thtSink){
-			thType = TreatmentConstants.thtSink;
+		} else if (treatmentHolderType == TreatmentHolderType.Sink){
+			thType = TreatmentHolderType.Sink;
 			title = "Sink";
 			description = "Clean Gauze and Bandages here";
 			putAdjective = " in ";
@@ -92,8 +103,8 @@ internal class TreatmentHolder
 			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
 			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
 
-		} else if (treatmentHolderType == TreatmentConstants.thtTreatment1){
-			thType = TreatmentConstants.thtTreatment1;
+		} else if (treatmentHolderType == TreatmentHolderType.Treatment1){
+			thType = TreatmentHolderType.Treatment1;
 			title = "Treatment1";
 			description = "Holder for treatment";
 			space.spaceType = BoardConstants.sttreatment1;
@@ -114,8 +125,8 @@ internal class TreatmentHolder
 
 
 
-		} else if (treatmentHolderType == TreatmentConstants.thtTreatment2){
-			thType = TreatmentConstants.thtTreatment2;
+		} else if (treatmentHolderType == TreatmentHolderType.Treatment2){
+			thType = TreatmentHolderType.Treatment2;
 			title = "Treatment2";
 			description = "Holder for treatment";
 			space.spaceType = BoardConstants.sttreatment2;
@@ -134,8 +145,8 @@ internal class TreatmentHolder
 			holds.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
 			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
 
-		} else if (treatmentHolderType == TreatmentConstants.thtTreatment3){
-			thType = TreatmentConstants.thtTreatment3;
+		} else if (treatmentHolderType == TreatmentHolderType.Treatment3){
+			thType = TreatmentHolderType.Treatment3;
 			title = "Treatment3";
 			description = "Holder for treatment";
 			space.spaceType = BoardConstants.sttreatment3;
@@ -156,8 +167,8 @@ internal class TreatmentHolder
 			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
 
 
-		} else if (treatmentHolderType == TreatmentConstants.thtTreatment4){
-			thType = TreatmentConstants.thtTreatment4;
+		} else if (treatmentHolderType == TreatmentHolderType.Treatment4){
+			thType = TreatmentHolderType.Treatment4;
 			title = "Treatment4";
 			description = "Holder for treatment";
 			space.spaceType = BoardConstants.sttreatment4;

@@ -1,4 +1,4 @@
-# Beyond the Hit Game
+# Beyond the Hit (Game)
 
 "In a quiet country town, a distracted teenager is hit by a truck while crossing the road.\
 The teenager flies through the window and lands on the local doctor's operating table.\

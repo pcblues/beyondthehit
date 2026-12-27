@@ -136,12 +136,12 @@ internal class Treatment{
 	double effectivenessTimeLeft = 0;
  */
 
- 	double rechargeTime = 0;
- 	double rechargeTimeLeft = 0;
-	double effectiveTimeLeft = 0;
-	double effectiveTime = 0;
-	double maxDoctorExhaustion = 0;
-	string rechargeAction = "";
+ 	internal double rechargeTime = 0;
+ 	internal double rechargeTimeLeft = 0;
+	internal double effectiveTimeLeft = 0;
+	internal double effectiveTime = 0;
+	internal double maxDoctorExhaustion = 10000;
+	internal string rechargeAction = "";
 
 
 	internal TreatmentType treatmentType;

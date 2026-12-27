@@ -163,12 +163,20 @@ internal class Game
 						}
 						if (canAccept)
 						{
-							player.holding.Remove(treatment);
-							treatmentHolder.holding.Add(treatment);
-							// TODO: fix adjectives based on treatmentholder?
-							lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
-							treatmentHolder.putAdjective + treatmentHolder.title;
-							countingTurn = true;
+							// check player exhaustion
+							if (player.exhaustion <= treatmentHolder.maxDoctorExhaustion)
+							{
+								player.holding.Remove(treatment);
+								treatmentHolder.holding.Add(treatment);
+								lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
+								treatmentHolder.putAdjective + treatmentHolder.title;
+								countingTurn = true;
+							}
+							else
+							{
+								lastPlayerActionStatus = "You are too exhausted." +
+								$" Sit down and wait to get your exhaustion under {treatmentHolder.maxDoctorExhaustion+1}";
+							}
 						}
 						else
 						{
@@ -201,13 +209,22 @@ internal class Game
 						}
 						if (canAccept)
 						{
-							player.holding.Remove(treatment);
-							bodyPart.holding.Add(treatment);
-							countingTurn = true;
-							// TODO: fix adjectives based on treatmentholder?
-							lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
-							" on " + bodyPart.title;
-
+							// check player exhaustion
+							if (player.exhaustion <= treatment.maxDoctorExhaustion)
+							{
+								player.holding.Remove(treatment);
+								bodyPart.holding.Add(treatment);
+								countingTurn = true;
+								// TODO: fix adjectives based on treatmentholder?
+								lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
+								" on " + bodyPart.title;
+							}
+							else
+							{
+								lastPlayerActionStatus = "You are too exhausted." +
+								" Sit down and wait to get your exhaustion under" +
+								$" { treatment.maxDoctorExhaustion + 1}";
+							}
 						}
 						else
 						{
@@ -808,9 +825,8 @@ string GetSpaceDescriptionShort(int x, int y)
 
 
 		/* Chair affects Player */
-		
-
 		// Exhaustion
+		
 
 		/* Patient-BodyPart-Treament affects BodyPart */
 		

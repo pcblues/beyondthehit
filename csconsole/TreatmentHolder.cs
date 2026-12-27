@@ -22,6 +22,7 @@ internal class TreatmentHolder
 	internal bool isEmpty;
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity;
+	internal int maxDoctorExhaustion = 10000;
 	internal double timeLeft = 0;    // time before item becomes clean, soaked, etc.
 	internal double replaceTime = 5;  // time for item to be sterilised, clean, soaked, etc.
 	// which treatmentTypes the TreatmentHolder holds
@@ -84,6 +85,7 @@ internal class TreatmentHolder
 			starty = TreatmentConstants.spSinky;
 			isEmpty = true;
 			holdingCapacity = 1;
+			maxDoctorExhaustion = 15;
 
 			// put the treatments that this treatmentholder can carry
 

@@ -66,7 +66,7 @@ internal class TreatmentHolder
 
 
 			// Add TreatmentTypes
-			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
+			holds.Add(new TreatmentType(TreatmentTypeType.Defib));
 
 
 		} else if (treatmentHolderType == TreatmentHolderType.Microwave){
@@ -82,8 +82,8 @@ internal class TreatmentHolder
 			holdingCapacity = 1;
 
 			// put the treatments that this treatmentholder can carry
-			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
-			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
+			holds.Add(new TreatmentType(TreatmentTypeType.Bandage));
+			holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
 
 		} else if (treatmentHolderType == TreatmentHolderType.Sink){
 			thType = TreatmentHolderType.Sink;
@@ -100,8 +100,8 @@ internal class TreatmentHolder
 
 			// put the treatments that this treatmentholder can carry
 
-			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
-			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
+			holds.Add(new TreatmentType(TreatmentTypeType.Bandage));
+			holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
 
 		} else if (treatmentHolderType == TreatmentHolderType.Treatment1){
 			thType = TreatmentHolderType.Treatment1;
@@ -116,12 +116,12 @@ internal class TreatmentHolder
 
 			// put the treatments that this treatmentholder can carry
 
-			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
-			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
-			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
+			holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));
+			holds.Add(new TreatmentType(TreatmentTypeType.Bandage));
+			holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Defib));
 
 
 
@@ -138,12 +138,12 @@ internal class TreatmentHolder
 
 			// put the treatments that this treatmentholder can carry
 
-			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
-			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
-			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
+			holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));
+			holds.Add(new TreatmentType(TreatmentTypeType.Bandage));
+			holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Defib));
 
 		} else if (treatmentHolderType == TreatmentHolderType.Treatment3){
 			thType = TreatmentHolderType.Treatment3;
@@ -159,12 +159,12 @@ internal class TreatmentHolder
 
 			// put the treatments that this treatmentholder can carry
 
-			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
-			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
-			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
+			holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));
+			holds.Add(new TreatmentType(TreatmentTypeType.Bandage));
+			holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Defib));
 
 
 		} else if (treatmentHolderType == TreatmentHolderType.Treatment4){
@@ -180,12 +180,12 @@ internal class TreatmentHolder
 
 			// put the treatments that this treatmentholder can carry
 
-			holds.Add(new TreatmentType(TreatmentConstants.ttTourniquet));
-			holds.Add(new TreatmentType(TreatmentConstants.ttBandage));
-			holds.Add(new TreatmentType(TreatmentConstants.ttGauze));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntiseptic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttAntibiotic));
-			holds.Add(new TreatmentType(TreatmentConstants.ttDefib));
+			holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));
+			holds.Add(new TreatmentType(TreatmentTypeType.Bandage));
+			holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
+			holds.Add(new TreatmentType(TreatmentTypeType.Defib));
 
 		}
 	}

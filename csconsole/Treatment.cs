@@ -2,6 +2,18 @@
 // Author: 	Mark Osborne
 namespace beyondthehit;
 
+internal enum TreatmentTypeType
+{
+	None,
+ 	Tourniquet,
+	Bandage,
+	Gauze,
+	Antiseptic,
+	Antibiotic,
+	Defib
+
+}
+
 static class TreatmentConstants {
 
 	// TreatmentHolder positions
@@ -24,13 +36,13 @@ static class TreatmentConstants {
 	// Treatment Type - tt
 
 	//internal const int ttNone 		  =20;
-	internal const int ttTourniquet   =21;
+/* 	internal const int ttTourniquet   =21;
 	internal const int ttBandage      =22;
 	internal const int ttGauze        =23;
 	internal const int ttAntiseptic   =24;
 	internal const int ttAntibiotic   =25;
 	internal const int ttDefib        =26; // only one
-
+ */
 
 
 
@@ -39,7 +51,7 @@ static class TreatmentConstants {
 
 
 internal class  TreatmentType{
-	internal int ttype;
+	internal TreatmentTypeType ttype;
 	internal string title;
 	internal string description;
 	internal string character;
@@ -48,50 +60,50 @@ internal class  TreatmentType{
 
 
 	internal TreatmentType(){
-		ttype = 0;
+		ttype = TreatmentTypeType.None;
 		title = "Unknown";
 		description = "Unknown";
 		character = "?";
 	}
-	internal TreatmentType(int treatmentType)
+	internal TreatmentType(TreatmentTypeType treatmentType)
 	{
-		ttype = 0;
+		ttype = TreatmentTypeType.None;
 		title = "Unknown";
 		description = "Unknown";
 		character = "?";
 
-		if (treatmentType == TreatmentConstants.ttTourniquet) {
-			ttype = TreatmentConstants.ttTourniquet;
+		if (treatmentType == TreatmentTypeType.Tourniquet) {
+			ttype = TreatmentTypeType.Tourniquet;
 			title = "Tourniquet";
 			description = "Apply to limbs to cut blood supply.";
 			character = BoardConstants.tctorniquet;
 			treatmentStem = 0;
-		} else if (treatmentType == TreatmentConstants.ttBandage) {
-			ttype = TreatmentConstants.ttBandage;
+		} else if (treatmentType == TreatmentTypeType.Bandage) {
+			ttype = TreatmentTypeType.Bandage;
 			title = "Bandage";
 			description = "Apply to limbs (not compound fractures) to prevent blood loss.";
 			character = BoardConstants.tcbandage;
 			treatmentStem = 0;
-		} else if (treatmentType == TreatmentConstants.ttGauze) {
-			ttype = TreatmentConstants.ttGauze;
+		} else if (treatmentType == TreatmentTypeType.Gauze) {
+			ttype = TreatmentTypeType.Gauze;
 			title = "Gauze and Bandage";
 			description = "Apply to stomach and compound fractures to prevent blood loss.";
 			character = BoardConstants.tcgauze;
 			treatmentStem = 1;
-		} else if (treatmentType == TreatmentConstants.ttAntiseptic) {
-			ttype = TreatmentConstants.ttAntiseptic;
+		} else if (treatmentType == TreatmentTypeType.Antiseptic) {
+			ttype = TreatmentTypeType.Antiseptic;
 			title = "Antiseptic";
 			description = "Apply to limbs to staunch infection.";
 			character = BoardConstants.tcantiseptic;
 			treatmentStem = 0;
-		} else if (treatmentType == TreatmentConstants.ttAntibiotic) {
-			ttype = TreatmentConstants.ttAntibiotic;
+		} else if (treatmentType == TreatmentTypeType.Antibiotic) {
+			ttype = TreatmentTypeType.Antibiotic;
 			title = "Antibiotic";
 			description = "Apply to stomach to stop infection of whole body.";
 			character = BoardConstants.tcantibiotics;
 			treatmentStem = 0;
-		} else if (treatmentType == TreatmentConstants.ttDefib) {
-			ttype = TreatmentConstants.ttDefib;
+		} else if (treatmentType == TreatmentTypeType.Defib) {
+			ttype = TreatmentTypeType.Defib;
 			title = "Defibrillator";
 			description = "Apply to heart to restart it.";
 			character = BoardConstants.tcdefib;
@@ -126,12 +138,12 @@ internal class Treatment{
 
 	internal TreatmentType treatmentType;
 
-	internal Treatment (int treatmentTypeID)
+	internal Treatment (TreatmentTypeType treatmentTypeType)
 	{
 		// Set defaults
 		// TODO: how to not check for invalid characteristics? Zero them?
-		treatmentType = new TreatmentType(treatmentTypeID);
-		if (treatmentTypeID == TreatmentConstants.ttBandage)
+		treatmentType = new TreatmentType(treatmentTypeType);
+		if (treatmentTypeType == TreatmentTypeType.Bandage)
 		{
 			rechargeAction = "Wash";
 			rechargeTime = 5;
@@ -140,7 +152,7 @@ internal class Treatment{
 			effectiveTime = 5;
 			maxDoctorExhaustion = 10;
 		}
-		else if (treatmentTypeID == TreatmentConstants.ttGauze)
+		else if (treatmentTypeType == TreatmentTypeType.Gauze)
 		{
 			rechargeAction = "Disinfect";
 			rechargeTime = 3;
@@ -149,7 +161,7 @@ internal class Treatment{
 			effectiveTime = 5;
 			maxDoctorExhaustion = 10;
 		}
-		else if (treatmentTypeID == TreatmentConstants.ttTourniquet)
+		else if (treatmentTypeType == TreatmentTypeType.Tourniquet)
 		{
 			rechargeTime = 0;
  			rechargeTimeLeft = 0;
@@ -157,7 +169,7 @@ internal class Treatment{
 			effectiveTime = -1;
 			maxDoctorExhaustion = 7;
 		}
-		else if (treatmentTypeID == TreatmentConstants.ttAntibiotic)
+		else if (treatmentTypeType == TreatmentTypeType.Antibiotic)
 		{
 			rechargeTime = 0;
  			rechargeTimeLeft = 0;
@@ -165,7 +177,7 @@ internal class Treatment{
 			effectiveTime = 5;
 			maxDoctorExhaustion = 0;
 		}
-		else if (treatmentTypeID == TreatmentConstants.ttAntiseptic)
+		else if (treatmentTypeType == TreatmentTypeType.Antiseptic)
 		{
 			rechargeTime = 0;
  			rechargeTimeLeft = 0;
@@ -173,7 +185,7 @@ internal class Treatment{
 			effectiveTime = 5;
 			maxDoctorExhaustion = 0;
 		}
-		else if (treatmentTypeID == TreatmentConstants.ttDefib)
+		else if (treatmentTypeType == TreatmentTypeType.Defib)
 		{
 			rechargeAction = "Recharge";
 			rechargeTime = 0;

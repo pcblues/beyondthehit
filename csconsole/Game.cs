@@ -496,13 +496,13 @@ internal class Game
 			TreatmentHolder bench = FindTreatmentHolder(TreatmentHolderType.Bench);
 
 			// Add Treatments to bench
-			bench.holding.Add(new Treatment(TreatmentConstants.ttTourniquet));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttBandage));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttGauze));
-			bench.holding.Add(new Treatment(TreatmentConstants.ttDefib));
+			bench.holding.Add(new Treatment(TreatmentTypeType.Tourniquet));
+			bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
+			bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
+			bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
+			bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
+			bench.holding.Add(new Treatment(TreatmentTypeType.Gauze));
+			bench.holding.Add(new Treatment(TreatmentTypeType.Defib));
 			bench.isEmpty = false;
 
 
@@ -814,7 +814,7 @@ string GetSpaceDescriptionShort(int x, int y)
 		foreach (TreatmentHolder treatmentHolder in treatmentHolders)
 		{
 			// sink?
-			
+
 
 			// microwave?
 

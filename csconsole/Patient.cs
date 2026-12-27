@@ -148,7 +148,7 @@ internal class BodyPart
 {
     internal BoardSpace space = new()
     {
-        spaceType = BoardConstants.stempty,
+        spaceType = SpaceType.Empty,
         character = BoardConstants.tcblank,
         description = BoardConstants.sdblank
     };
@@ -200,7 +200,7 @@ internal class BodyPart
             injuryType = new InjuryType(PatientConstants.itPuncture);
             space.character = BoardConstants.tcstomach;
             space.description = title + " - "+injuryType.description;
-            space.spaceType = BoardConstants.ststomach;
+            space.spaceType = SpaceType.Stomach;
             startx = PatientConstants.spStomachx;
             starty = PatientConstants.spStomachy;
 
@@ -215,7 +215,7 @@ internal class BodyPart
             space.character = BoardConstants.tcheart;
             title = "Heart";
             space.description = title;
-            space.spaceType = BoardConstants.stheart;
+            space.spaceType = SpaceType.Heart;
             startx = PatientConstants.spHeartx;
             starty = PatientConstants.spHearty;
 
@@ -230,7 +230,7 @@ internal class BodyPart
             space.character = BoardConstants.tcarmleft;
             title = "Left Arm";
             space.description = title + " - "+injuryType.description;
-            space.spaceType = BoardConstants.starmLeft;
+            space.spaceType = SpaceType.ArmLeft;
             startx = PatientConstants.spArmLeftx;
             starty = PatientConstants.spArmLefty;
 
@@ -248,7 +248,7 @@ internal class BodyPart
             space.character = BoardConstants.tcarmright;
             title = "Right Arm";
             space.description = title + " - "+injuryType.description;
-            space.spaceType = BoardConstants.starmRight;
+            space.spaceType = SpaceType.ArmRight;
 
             startx = PatientConstants.spArmRightx;
             starty = PatientConstants.spArmRighty;
@@ -267,7 +267,7 @@ internal class BodyPart
             space.character = BoardConstants.tclegleft;
             title = "Left Leg";
             space.description = title + " - "+injuryType.description;
-            space.spaceType = BoardConstants.stlegLeft;
+            space.spaceType = SpaceType.LegLeft;
             startx = PatientConstants.spLegLeftx;
             starty = PatientConstants.spLegLefty;
 
@@ -285,7 +285,7 @@ internal class BodyPart
             space.character = BoardConstants.tclegright;
             title = "Right Leg";
             space.description = title + " - "+injuryType.description;
-            space.spaceType = BoardConstants.stlegRight;
+            space.spaceType = SpaceType.LegRight;
             startx = PatientConstants.spLegRightx;
             starty = PatientConstants.spLegRighty;
 

@@ -53,7 +53,7 @@ internal class TreatmentHolder
 			thType = TreatmentHolderType.Bench;
 			title = "Bench";
 			description = "Store treatments here";
-			space.spaceType = BoardConstants.stbench;
+			space.spaceType = SpaceType.Bench;
 			space.character = BoardConstants.tcbench;
 			startx = TreatmentConstants.spBenchx;
 			starty = TreatmentConstants.spBenchy;
@@ -74,7 +74,7 @@ internal class TreatmentHolder
 			title = "Microwave";
 			description = "Disinfect gauze and bandages";
 			putAdjective = " in ";
-			space.spaceType = BoardConstants.stmicrowave;
+			space.spaceType = SpaceType.Microwave;
 			space.character = BoardConstants.tcmicrowave;
 			startx = TreatmentConstants.spMicrowavex;
 			starty = TreatmentConstants.spMicrowavey;
@@ -90,7 +90,7 @@ internal class TreatmentHolder
 			title = "Sink";
 			description = "Clean Gauze and Bandages here";
 			putAdjective = " in ";
-			space.spaceType = BoardConstants.stsink;
+			space.spaceType = SpaceType.Sink;
 			space.character = BoardConstants.tcsink;
 			startx = TreatmentConstants.spSinkx;
 			starty = TreatmentConstants.spSinky;
@@ -107,7 +107,7 @@ internal class TreatmentHolder
 			thType = TreatmentHolderType.Treatment1;
 			title = "Treatment1";
 			description = "Holder for treatment";
-			space.spaceType = BoardConstants.sttreatment1;
+			space.spaceType = SpaceType.Treatment1;
 			space.character = BoardConstants.tctreatment1;
 			startx = TreatmentConstants.spTreatment1x;
 			starty = TreatmentConstants.spTreatment1y;
@@ -129,7 +129,7 @@ internal class TreatmentHolder
 			thType = TreatmentHolderType.Treatment2;
 			title = "Treatment2";
 			description = "Holder for treatment";
-			space.spaceType = BoardConstants.sttreatment2;
+			space.spaceType = SpaceType.Treatment2;
 			space.character = BoardConstants.tctreatment2;
 			startx = TreatmentConstants.spTreatment2x;
 			starty = TreatmentConstants.spTreatment2y;
@@ -149,7 +149,7 @@ internal class TreatmentHolder
 			thType = TreatmentHolderType.Treatment3;
 			title = "Treatment3";
 			description = "Holder for treatment";
-			space.spaceType = BoardConstants.sttreatment3;
+			space.spaceType = SpaceType.Treatment3;
 			space.character = BoardConstants.tctreatment3;
 			startx = TreatmentConstants.spTreatment3x;
 			starty = TreatmentConstants.spTreatment3y;
@@ -171,7 +171,7 @@ internal class TreatmentHolder
 			thType = TreatmentHolderType.Treatment4;
 			title = "Treatment4";
 			description = "Holder for treatment";
-			space.spaceType = BoardConstants.sttreatment4;
+			space.spaceType = SpaceType.Treatment4;
 			space.character = BoardConstants.tctreatment4;
 			startx = TreatmentConstants.spTreatment4x;
 			starty = TreatmentConstants.spTreatment4y;

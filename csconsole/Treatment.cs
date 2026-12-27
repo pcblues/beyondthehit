@@ -32,21 +32,6 @@ static class TreatmentConstants {
 	internal const int spTreatment4x = 9;
 	internal const int spTreatment4y = 6;
 
-
-	// Treatment Type - tt
-
-	//internal const int ttNone 		  =20;
-/* 	internal const int ttTourniquet   =21;
-	internal const int ttBandage      =22;
-	internal const int ttGauze        =23;
-	internal const int ttAntiseptic   =24;
-	internal const int ttAntibiotic   =25;
-	internal const int ttDefib        =26; // only one
- */
-
-
-
-
 }
 
 

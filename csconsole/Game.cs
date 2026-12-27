@@ -338,7 +338,8 @@ internal class Game
 					player.lastSpacey = player.spacey;
 
 					// check if legal
-					if (board.bspaces[player.spacex + possiblex, player.spacey + possibley].spaceType == BoardConstants.stempty)
+					if (board.bspaces[player.spacex + possiblex, 
+					  player.spacey + possibley].spaceType == SpaceType.Empty)
 					{
 						player.spacex += possiblex;
 						player.spacey += possibley;

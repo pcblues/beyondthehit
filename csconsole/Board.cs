@@ -2,6 +2,28 @@
 // Author: 	Mark Osborne
 namespace beyondthehit;
 
+enum SpaceType
+{
+	INVALID,
+	Player,
+	ArmLeft,
+	ArmRight,
+	LegLeft,
+	LegRight,
+	Stomach,
+	Heart,
+	Treatment1,
+	Treatment2,
+	Treatment3,
+	Treatment4,
+	Bench,
+	Chair,
+	Microwave,
+	Sink,
+	Block,
+	Empty
+
+}
 
 internal static class BoardConstants
 {
@@ -14,7 +36,7 @@ internal static class BoardConstants
 	internal const string sdhead = "Head";
 
 	// spacetype - st
-	internal const int stINVALID = -100;
+/* 	internal const int stINVALID = -100;
 	internal const int stplayer = 1;
 	internal const int starmLeft =2;
 	internal const int starmRight =3;
@@ -32,7 +54,7 @@ internal static class BoardConstants
 	internal const int stsink =15;
 	internal const int stblock =16;
 	internal const int stempty =17;
-
+ */
 
 	// piece and space characters tc - text character
 	internal const string tcINVALID     = "?";
@@ -71,18 +93,18 @@ internal static class BoardConstants
 
 	// static board items
 	internal static BoardSpace bsBlock = new () {
-		spaceType = BoardConstants.stblock,
+		spaceType = SpaceType.Block,
 		character = BoardConstants.tcblocked,
 		description = BoardConstants.sdblock
 	};
 
 	internal static BoardSpace bsHead = new () {
-		spaceType = BoardConstants.stempty,
+		spaceType = SpaceType.Empty,
 		character = BoardConstants.tchead,
 		description = BoardConstants.sdhead
 	};
     internal static BoardSpace bsEmpty = new () {
-		spaceType = BoardConstants.stempty,
+		spaceType = SpaceType.Empty,
 		character = BoardConstants.tcblank,
 		description = BoardConstants.sdblank
 	};
@@ -91,12 +113,12 @@ internal static class BoardConstants
 // Board Space
 internal class BoardSpace
 {
-	internal int spaceType;
+	internal SpaceType spaceType;
 	internal string character;
 	internal string description;
 
 	internal BoardSpace(){
-		spaceType = BoardConstants.stINVALID;
+		spaceType = SpaceType.INVALID;
 		character = BoardConstants.tcINVALID;
 		description = "INVALID";
 	}
@@ -112,19 +134,19 @@ internal class Board
 
 	// static board items
 	internal BoardSpace bsBlock = new() {
-		spaceType = BoardConstants.stblock,
+		spaceType = SpaceType.Block,
 		character = BoardConstants.tcblocked,
 		description = BoardConstants.sdblock
 	};
 
 	internal BoardSpace bsEmpty = new() {
-		spaceType = BoardConstants.stempty,
+		spaceType = SpaceType.Empty,
 		character = BoardConstants.tcblank,
 		description = BoardConstants.sdblank
 	};
 
 	internal BoardSpace bsHead = new () {
-		spaceType = BoardConstants.stempty,
+		spaceType = SpaceType.Empty,
 		character = BoardConstants.tchead,
 		description = BoardConstants.sdhead
 	};

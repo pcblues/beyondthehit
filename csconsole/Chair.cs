@@ -28,7 +28,7 @@ internal class Chair
 		description = "Sit here to rest";
 		space = new BoardSpace()
 		{
-			spaceType = BoardConstants.stchair,
+			spaceType = SpaceType.Chair,
 			character = BoardConstants.tcchair,
 			description = "Chair"
 		};

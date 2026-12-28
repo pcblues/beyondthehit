@@ -15,17 +15,21 @@ Since it is easy to get bogged down in any of the aspects of the game's  develop
     - The design of a game is where most of the thinking and decision-making occurs.
 
 2. Create a simple UI to show the game "board" and stats
-    - I built a simple text version of the UI
-    - I didn't want to change the game mechanics to suit the visual representation, or the game might suck. Mechanics make games fun.
-3. Implement the mechanics
+    - I built a simple text version of the UI.
+    - I didn't want to change the game mechanics to suit the visual representation, or the game might suck. Good mechanics make games fun.
+3. Refactor constants
+    - I initially started the project in C#, but moved it to AppGameKit Studio (the agk folder) because I thought I would learn the game engine while I wrote the game.
+    - AGK Studio lets you use their BASIC-like scripting language, or C++. I chose the scripting language in order to make progress rather than learn C++ as well.
+    - This meant all the constants had simple types and had to be grouped using naming conventions in a single namespace (Oof!)
+    - Having to learn how to use a new graphic engine just to print out debug info and a simple version of the game screen made me realise the game should be working before I worry about the UI.
+    - So we are back in C# where I refactored the constants into their own enum and static class types as required.
+4. Implement the mechanics
     - YOU ARE HERE
-4. Refactor the working game
+5. Refactor the working game
     - Probably a good idea before upgrading the graphics, etc.
-    - I want a sensible and organised game to plug into my graphics engine
-5. Make better graphics
+    - I want sensible and organised game code to plug into a game engine.
+6. Make graphics, sound and music
     - C# lets me use Godot. We'll see.
-6. Make sounds
-7. Make music
 
 
 ## Playing Instructions

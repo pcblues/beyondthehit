@@ -16,12 +16,16 @@ internal class Program
         Console.WriteLine("In some country town, some kid is crossing the road...");
         Console.WriteLine("looking closely at his mobile phone.");
         Console.WriteLine("A truck hits him, but doesn't stop.");
-        Console.WriteLine("He flies through the air, crashing through the front window of your small general practice.");
-        Console.WriteLine("He lands on your operating table.");
+        Console.WriteLine("He flies through the air, crashing through the front window of a small general practice.");
+        Console.WriteLine("He lands on the operating table.");
         Console.WriteLine("He is really messed up.");
+        Console.WriteLine("But the doctor is away and you are the housekeeper!");
+
         Console.WriteLine("");
-        Console.WriteLine("You call the regional hospital to get an air ambulance.");
-        Console.WriteLine("They can't get to you for 24 hours.");
+        Console.WriteLine("You find the number for the regional hospital.");
+        Console.WriteLine("They will send an air ambulance.");
+        Console.WriteLine("But they can't get to you for 24 hours.");
+        Console.WriteLine("Then the phone cut out. The internet won't work.");
         Console.WriteLine("");
         Console.WriteLine("You have to keep him alive until they arrive.");
         Console.WriteLine("You have to stabilise him in the first hour.");

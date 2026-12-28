@@ -2,7 +2,8 @@
 
 "In a quiet country town, a distracted teenager is hit by a truck while crossing the road.\
 The teenager flies through the window and lands on the local doctor's operating table.\
-You, the doctor has to keep him alive until the air ambulance arrives..."
+The doctor is away, and you are his housekeeper!
+You have to keep this poor victim alive until the air ambulance arrives..."
 
 ## Approach
 

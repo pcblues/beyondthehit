@@ -16,7 +16,7 @@ internal class Screen
 	internal void DrawScreen()
 	{
 
-		if (isProtoType == true) { // it knows true = 1
+		if (isProtoType) { // it knows true = 1
 			//Console.WriteLine("Prototype UI");
 		}
 
@@ -38,12 +38,12 @@ internal class Screen
 		string [,] dboard;
 
 
-		dboard = new string [BoardConstants.boardWidth, BoardConstants.boardHeight];
+		dboard = new string [BoardConstants.Width, BoardConstants.Height];
 
 
 		// draw board
-		for (int y=0; y< BoardConstants.boardHeight; y++) {
-			for (int x=0; x< BoardConstants.boardWidth; x++){
+		for (int y=0; y< BoardConstants.Height; y++) {
+			for (int x=0; x< BoardConstants.Width; x++){
 				BoardSpace boardspace = game.board.bspaces[x,y];
 				dboard[x,y] = boardspace.character;
 			}
@@ -88,7 +88,7 @@ internal class Screen
 
 		// place char player holding
 		// only show if target space blank
-		if (dboard[game.player.targetx,game.player.targety] == BoardConstants.tcblank)
+		if (dboard[game.player.targetx,game.player.targety] == BoardCharacter.Blank)
 		{
 			foreach (Treatment treatment in game.player.holding)
 			{
@@ -103,9 +103,9 @@ internal class Screen
 		Console.WriteLine(game.GetTurnInfo());
 
 		// draw board
-		for (int y=0; y< BoardConstants.boardHeight; y++) {
+		for (int y=0; y< BoardConstants.Height; y++) {
 			string line="";
-			for (int x=0; x< BoardConstants.boardWidth; x++){
+			for (int x=0; x< BoardConstants.Width; x++){
 				line += dboard[x,y];
 			}
 			Console.WriteLine(line);

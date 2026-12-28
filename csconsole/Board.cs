@@ -25,102 +25,89 @@ enum SpaceType
 
 }
 
+internal static class SpaceDescription
+{
+	internal static string Block => "Wall";
+	internal static string Blank => "Floor";
+	internal static string Head => "Head";
+}
+
+internal static class BoardCharacter
+{
+	internal static string INVALID     => "?";
+	internal static string LegRight    => "\\";
+	internal static string LegLeft     => "/";
+	internal static string Stomach     => "o";
+	internal static string ArmRight    => "-";
+	internal static string ArmLeft     => "-";
+	internal static string Heart       => "&";
+	internal static string Chair       => "h";
+	internal static string Microwave   => "m";
+	internal static string Sink        => "s";
+	internal static string Bench       => "=";
+	internal static string Floor       => " ";
+	internal static string Blocked     => ".";
+	internal static string Treatment1  => "1";
+	internal static string Treatment2  => "2";
+	internal static string Treatment3  => "3";
+	internal static string Treatment4  => "4";
+	internal static string Blank       => " ";
+	internal static string Head        => "@";
+}
+
+internal static class TreatmentCharacter
+{
+	internal static string Bandage     => "B";
+	internal static string Gauze       => "G";
+	internal static string Torniquet   => "T";
+	internal static string Antibiotics => "A";
+	internal static string Antiseptic  => "S";
+	internal static string Defib       => "D";
+}
+
+internal static class PlayerCharacter
+{
+	internal static string PlayerUp    => "^";
+	internal static string PlayerDown  => "v";
+	internal static string PlayerLeft  => "<";
+	internal static string PlayerRight => ">";
+}
+
 internal static class BoardConstants
 {
-	internal const int boardWidth=11;
-	internal const int boardHeight=8;
+	internal static int Width => 11;
+	internal static int Height => 8;
 
-	// spacedescription - sd
-	internal const string sdblock = "Wall";
-	internal const string sdblank = "Floor";
-	internal const string sdhead = "Head";
-
-	// spacetype - st
-/* 	internal const int stINVALID = -100;
-	internal const int stplayer = 1;
-	internal const int starmLeft =2;
-	internal const int starmRight =3;
-	internal const int stlegLeft =4;
-	internal const int stlegRight =5;
-	internal const int ststomach =6;
-	internal const int stheart = 7;
-	internal const int sttreatment1 =8;
-	internal const int sttreatment2 =9;
-	internal const int sttreatment3 =10;
-	internal const int sttreatment4 =11;
-	internal const int stbench =12;
-	internal const int stchair =13;
-	internal const int stmicrowave =14;
-	internal const int stsink =15;
-	internal const int stblock =16;
-	internal const int stempty =17;
- */
-
-	// piece and space characters tc - text character
-	internal const string tcINVALID     = "?";
-	internal const string tclegright    = "\\";
-	internal const string tclegleft     = "/";
-	internal const string tcstomach     = "o";
-	internal const string tcarmright    = "-";
-	internal const string tcarmleft     = "-";
-	internal const string tcheart       = "&";
-	internal const string tcchair       = "h";
-	internal const string tcmicrowave   = "m";
-	internal const string tcsink        = "s";
-	internal const string tcbench       = "=";
-	internal const string tcfloor       = " ";
-	internal const string tcblocked     = ".";
-	internal const string tctreatment1  = "1";
-	internal const string tctreatment2  = "2";
-	internal const string tctreatment3  = "3";
-	internal const string tctreatment4  = "4";
-	internal const string tcblank       = " ";
-	internal const string tchead        = "@";
-
-	internal const string tcbandage = "B";
-	internal const string tcgauze = "G";
-	internal const string tctorniquet = "T";
-	internal const string tcantibiotics = "A";
-	internal const string tcantiseptic = "S";
-	internal const string tcdefib = "D";
-
-	// pc - player character
-	internal const string pcplayerup    = "^";
-	internal const string pcplayerdown  = "v";
-	internal const string pcplayerleft  = "<";
-	internal const string pcplayerright = ">";
-
+	internal static string DescriptionInvalid = "INVALID";
 
 	// static board items
+	// TODO: Make these factories later?
 	internal static BoardSpace bsBlock = new () {
 		spaceType = SpaceType.Block,
-		character = BoardConstants.tcblocked,
-		description = BoardConstants.sdblock
+		character = BoardCharacter.Blocked,
+		description = SpaceDescription.Block
 	};
 
 	internal static BoardSpace bsHead = new () {
 		spaceType = SpaceType.Empty,
-		character = BoardConstants.tchead,
-		description = BoardConstants.sdhead
+		character = BoardCharacter.Head,
+		description = SpaceDescription.Head
 	};
     internal static BoardSpace bsEmpty = new () {
 		spaceType = SpaceType.Empty,
-		character = BoardConstants.tcblank,
-		description = BoardConstants.sdblank
+		character = BoardCharacter.Blank,
+		description = SpaceDescription.Blank
 	};
 }
 
 // Board Space
 internal class BoardSpace
 {
-	internal SpaceType spaceType;
-	internal string character;
-	internal string description;
+	internal SpaceType spaceType = SpaceType.INVALID;
+	internal string character = BoardCharacter.INVALID;
+	internal string description = BoardConstants.DescriptionInvalid;
 
 	internal BoardSpace(){
-		spaceType = SpaceType.INVALID;
-		character = BoardConstants.tcINVALID;
-		description = "INVALID";
 	}
 
 }
@@ -129,26 +116,26 @@ internal class BoardSpace
 internal class Board
 {
 
-	internal BoardSpace[,] bspaces= new BoardSpace[BoardConstants.boardWidth, BoardConstants.boardHeight]; // x, y
+	internal BoardSpace[,] bspaces= new BoardSpace[BoardConstants.Width, BoardConstants.Height]; // x, y
 
 
 	// static board items
 	internal BoardSpace bsBlock = new() {
 		spaceType = SpaceType.Block,
-		character = BoardConstants.tcblocked,
-		description = BoardConstants.sdblock
+		character = BoardCharacter.Blocked,
+		description = SpaceDescription.Block
 	};
 
 	internal BoardSpace bsEmpty = new() {
 		spaceType = SpaceType.Empty,
-		character = BoardConstants.tcblank,
-		description = BoardConstants.sdblank
+		character = BoardCharacter.Blank,
+		description = SpaceDescription.Blank
 	};
 
 	internal BoardSpace bsHead = new () {
 		spaceType = SpaceType.Empty,
-		character = BoardConstants.tchead,
-		description = BoardConstants.sdhead
+		character = BoardCharacter.Head,
+		description = SpaceDescription.Head
 	};
 
 	internal Board()

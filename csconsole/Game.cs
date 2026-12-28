@@ -1,28 +1,27 @@
 // File: 	Game.cs
 // Author: 	Mark Osborne
-using static beyondthehit.BoardConstants;
 using static beyondthehit.KeyCodes;
-using static beyondthehit.PatientConstants;
-using System;
-using System.IO.Compression;
-using System.Reflection.Metadata;
-using Microsoft.VisualBasic;
-using System.Formats.Tar;
 
 namespace beyondthehit;
 
+internal static class PlayerInput
+{
+ 	internal static int NoInput   => 1;
+	internal static int MoveUp    => 2;
+	internal static int MoveDown  => 3;
+	internal static int MoveLeft  => 4;
+	internal static int MoveRight => 5;
+	internal static int DoAction  => 6;
+}
+
+internal static class GameConstants
+{
+	internal static int Level1 => 1;
+	internal static int Level2 => 2;
+}
 
 internal class Game
 {
-	const int noInput   = 1;
-	const int moveUp    = 2;
-	const int moveDown  = 3;
-	const int moveLeft  = 4;
-	const int moveRight = 5;
-	const int doAction  = 6;
-
-	const int level1 = 1;
-	const int level2 = 2;
 
 	internal bool countingTurn = false;
 	internal DateTime startTime = DateTime.Now;
@@ -41,7 +40,7 @@ internal class Game
 
 	internal Board board;
 
-	internal int currentLevel = level1;
+	internal int currentLevel = GameConstants.Level1;
 
     int input;
 	int lastInput;
@@ -111,22 +110,14 @@ internal class Game
 	{
 		// check for game function key presses 
 		// space/enter action handled in ProcessAction
-		switch (input)
+		if (input == KeyCodes.KEY_DIVIDE || input == KeyCodes.KEY_QMARK)
 		{
-			// /,? 	show help
-			case KeyCodes.KEY_DIVIDE:
-			case KeyCodes.KEY_QMARK:
-				showHelp = true;
-				break;
-
-			// h  hide treatments
-			case KeyCodes.KEY_H:
-				showBoard = true;
-				break;
-
-	    }
-
-
+			showHelp = true;
+		}
+		else if (input == KeyCodes.KEY_H)
+		{
+			showBoard = true;
+		}
 	}
 
 	// base player's action on contents of facing square and item currently held
@@ -289,9 +280,9 @@ internal class Game
 
 	// move or process action
 	internal void ProcessPlayerInput(){
-		if (input != noInput)
+		if (input != PlayerInput.NoInput)
 		{
-			if (input == doAction) {
+			if (input == PlayerInput.DoAction) {
 				ProcessPlayerAction();
 			}
 			// waiting will progress turn counter
@@ -307,28 +298,29 @@ internal class Game
 				int possiblex  = 0;
 				int possibley  = 0;
 
-                switch (input)
+				if (input == PlayerInput.MoveUp)
 				{
-					case moveUp:
-						possiblex = 0;
-						possibley = -1;
-						mightmove = true;
-						break;
-					case moveDown:
-						possiblex = 0;
-						possibley = 1;
-						mightmove = true;
-						break;
-					case moveLeft:
-						possiblex = -1;
-						possibley = 0;
-						mightmove = true;
-						break;
-					case moveRight:
-						possiblex = 1;
-						possibley = 0;
-						mightmove = true;
-						break;
+					possiblex = 0;
+					possibley = -1;
+					mightmove = true;
+				}
+				else if (input == PlayerInput.MoveDown)
+				{
+					possiblex = 0;
+					possibley = 1;
+					mightmove = true;
+				}
+				else if (input == PlayerInput.MoveLeft)
+				{
+					possiblex = -1;
+					possibley = 0;
+					mightmove = true;
+				}
+				else if (input == PlayerInput.MoveRight)
+				{
+					possiblex = 1;
+					possibley = 0;
+					mightmove = true;
 				}
 
 				if (mightmove)
@@ -361,17 +353,17 @@ internal class Game
 						// next player char
 						string nextPlayerChar = "";
 						if (player.spacex < targetx) {
-							nextPlayerChar = BoardConstants.pcplayerright;
+							nextPlayerChar = PlayerCharacter.PlayerRight;
 						}
 						if (player.spacex > targetx) {
-							nextPlayerChar = BoardConstants.pcplayerleft;
+							nextPlayerChar = PlayerCharacter.PlayerLeft;
 						}
 						if (player.spacey < targety) {
-							nextPlayerChar = BoardConstants.pcplayerdown;
+							nextPlayerChar = PlayerCharacter.PlayerDown;
 						}
 						if (player.spacey > targety)
 						{
-							nextPlayerChar = BoardConstants.pcplayerup;
+							nextPlayerChar = PlayerCharacter.PlayerUp;
 						}
 						bool rotated = (nextPlayerChar != player.playerChar);
 
@@ -419,23 +411,24 @@ internal class Game
 
 				// select player char
 				if (player.spacex < player.targetx) {
-					player.playerChar = BoardConstants.pcplayerright;
+					player.playerChar = PlayerCharacter.PlayerRight;
 				}
 				if (player.spacex > player.targetx) {
-					player.playerChar = BoardConstants.pcplayerleft;
+					player.playerChar = PlayerCharacter.PlayerLeft;
 				}
 				if (player.spacey < player.targety) {
-					player.playerChar = BoardConstants.pcplayerdown;
+					player.playerChar = PlayerCharacter.PlayerDown;
 				}
 				if (player.spacey > player.targety)
                 {
-					player.playerChar = BoardConstants.pcplayerup;
+					player.playerChar = PlayerCharacter.PlayerUp;
 				}
 
 				// will update game.player from copy of board
-				if ((player.spacex == ChairConstants.spChairx) && (player.spacey== ChairConstants.spChairy)) {
+				if ((player.spacex == ChairConstants.Chairx) && 
+					(player.spacey == ChairConstants.Chairy)) {
 					player.isSitting = true;
-					player.playerChar = BoardConstants.pcplayerright;
+					player.playerChar = PlayerCharacter.PlayerRight;
 					player.targetx = player.spacex+1;
 					player.targety = player.spacey+0;
 				}
@@ -465,15 +458,15 @@ internal class Game
 		}
 
 		if (thisInput == KeyCodes.KEY_A || thisInput == KeyCodes.KEY_LEFT ) {
-			thisInput = moveLeft;
+			thisInput = PlayerInput.MoveLeft;
 		} else if (thisInput == KeyCodes.KEY_D || thisInput == KeyCodes.KEY_RIGHT ) {
-			thisInput = moveRight;
+			thisInput = PlayerInput.MoveRight;
 		} else if (thisInput == KeyCodes.KEY_S || thisInput == KeyCodes.KEY_DOWN ) {
-			thisInput = moveDown;
+			thisInput = PlayerInput.MoveDown;
 		} else if (thisInput == KeyCodes.KEY_W || thisInput == KeyCodes.KEY_UP ) {
-			thisInput = moveUp;
+			thisInput = PlayerInput.MoveUp;
 		} else if (thisInput == KeyCodes.KEY_SPACE || thisInput == KeyCodes.KEY_ENTER ) {
-			thisInput = doAction;
+			thisInput = PlayerInput.DoAction;
 
 		}
 		return thisInput;
@@ -487,7 +480,7 @@ internal class Game
 
 	void InitTreatmentPlacement()
 	{
-		if (currentLevel == level1)
+		if (currentLevel == GameConstants.Level1)
 		{
 			// Available level 1
 			// Tourniquet
@@ -508,7 +501,7 @@ internal class Game
 
 
 		}
-		if (currentLevel == level2)
+		if (currentLevel == GameConstants.Level2)
 		{
 			// Available level 2
 			// Antiseptic
@@ -724,7 +717,7 @@ string GetSpaceDescriptionShort(int x, int y)
 			input == KeyCodes.KEY_3 )
 		{
 			information += "PATIENT:" + Environment.NewLine + Environment.NewLine;
-			information += patient.GetInformation(spacer);
+			information += patient.GetInformation();
 			information += Environment.NewLine;
 		}
 
@@ -744,17 +737,17 @@ string GetSpaceDescriptionShort(int x, int y)
 		{
 			if (input == KeyCodes.KEY_TICK ||
 				(input == KeyCodes.KEY_4 &&
-				bodyPart.bodyParttype==PatientConstants.bptArmLeft) ||
+				bodyPart.bodyPartType==BodyPartType.ArmLeft) ||
 				(input == KeyCodes.KEY_5 &&
-				bodyPart.bodyParttype==PatientConstants.bptArmRight) ||
+				bodyPart.bodyPartType==BodyPartType.ArmRight) ||
 				(input == KeyCodes.KEY_6 &&
-				bodyPart.bodyParttype==PatientConstants.bptLegLeft) ||
+				bodyPart.bodyPartType==BodyPartType.LegLeft) ||
 				(input == KeyCodes.KEY_7 &&
-				bodyPart.bodyParttype==PatientConstants.bptLegRight) ||
+				bodyPart.bodyPartType==BodyPartType.LegRight) ||
 				(input == KeyCodes.KEY_8 &&
-				bodyPart.bodyParttype==PatientConstants.bptStomach) ||
+				bodyPart.bodyPartType==BodyPartType.Stomach) ||
 				(input == KeyCodes.KEY_9 &&
-				bodyPart.bodyParttype==PatientConstants.bptHeart)
+				bodyPart.bodyPartType==BodyPartType.Heart)
 				)
 			{
 			information += bodyPart.GetInformation(spacer);

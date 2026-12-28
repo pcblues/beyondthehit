@@ -1,47 +1,56 @@
 // File: Patient.cs
 // Author: 	Mark Osborne
-using System.ComponentModel;
-using System.IO.Pipelines;
-using System.Numerics;
-using System.Xml;
-using Microsoft.VisualBasic;
 
 namespace beyondthehit;
+
+enum InjuryTypeType
+{
+    Gash,
+    CompoundFracture,
+    Puncture,
+    HeartCondition,
+    INVALID,
+}
+
+enum BodyPartType  {
+    ArmLeft,
+    ArmRight,
+    LegLeft,
+    LegRight,
+    Stomach,
+    Heart,
+}
 
 internal static class PatientConstants
 {
 
-    // injury types - it
-    internal const int itGash = 10;
-    internal const int itCompoundFracture = 11;
-    internal const int itPuncture = 12;
-    internal const int itHeartCondition = 13;
-
-
-    // body part types - bpt
-    internal const int bptArmLeft = 1;
-    internal const int bptArmRight = 2;
-    internal const int bptLegLeft = 3;
-    internal const int bptLegRight = 4;
-    internal const int bptStomach = 5;
-    internal const int bptHeart = 6;
+    // start values 
+    internal static int  DefaultBodyTemperature = 37;
+    internal static int  DefaultBloodPressure = 50;
+    internal static int  DefaultBrainFunction = 80;
+    internal static int  DefaultBrainOxygen = 80;
+    internal static int  DefaultHeartRate = 70;
+    internal static bool DefaultHasAntibiotic = false;
+    internal static int  DefaultAntibioticTimer = 0;
+    internal static bool DefaultHasDefib = false;
+    internal static int  DefaultHeartAttackProbability = 10;
 
 
     // start positions
-    internal const int spHeadx = 5;
-    internal const int spHeady = 2;
-    internal const int spArmLeftx = 4;
-    internal const int spArmLefty = 3;
-    internal const int spLegLeftx = 4;
-    internal const int spLegLefty = 5;
-    internal const int spArmRightx = 6;
-    internal const int spArmRighty = 3;
-    internal const int spLegRightx = 6;
-    internal const int spLegRighty = 5;
-    internal const int spStomachx = 6;
-    internal const int spStomachy = 4;
-    internal const int spHeartx = 4;
-    internal const int spHearty = 4;
+    internal static int Headx => 5;
+    internal static int Heady => 2;
+    internal static int ArmLeftx => 4;
+    internal static int ArmLefty => 3;
+    internal static int LegLeftx => 4;
+    internal static int LegLefty => 5;
+    internal static int ArmRightx => 6;
+    internal static int ArmRighty => 3;
+    internal static int LegRightx => 6;
+    internal static int LegRighty => 5;
+    internal static int Stomachx => 6;
+    internal static int Stomachy => 4;
+    internal static int Heartx => 4;
+    internal static int Hearty => 4;
 
 }
 
@@ -63,23 +72,23 @@ internal class Patient
     internal Patient()
     {
         // TODO create constants
-        bodyTemperature = 37;
-        bloodPressure = 50;
-        brainFunction = 80;
-        brainOxygen = 80;
-        heartRate = 70;
-        hasAntibiotic = false;
-        antibioticTimer = 0;
-        hasDefib = false;
-        heartAttackProbability = 10;
+        bodyTemperature = PatientConstants.DefaultBodyTemperature;
+        bloodPressure = PatientConstants.DefaultBloodPressure;
+        brainFunction = PatientConstants.DefaultBrainFunction;
+        brainOxygen = PatientConstants.DefaultBrainOxygen;
+        heartRate = PatientConstants.DefaultHeartRate;
+        hasAntibiotic = PatientConstants.DefaultHasAntibiotic;
+        antibioticTimer = PatientConstants.DefaultAntibioticTimer;
+        hasDefib = PatientConstants.DefaultHasDefib;
+        heartAttackProbability = PatientConstants.DefaultHeartAttackProbability;
 
         // Add body parts
-        bodyParts.Add(new BodyPart(PatientConstants.bptArmLeft));
-        bodyParts.Add(new BodyPart(PatientConstants.bptArmRight));
-        bodyParts.Add(new BodyPart(PatientConstants.bptLegLeft));
-        bodyParts.Add(new BodyPart(PatientConstants.bptLegRight));
-        bodyParts.Add(new BodyPart(PatientConstants.bptStomach));
-        bodyParts.Add(new BodyPart(PatientConstants.bptHeart));
+        bodyParts.Add(new BodyPart(BodyPartType.ArmLeft));
+        bodyParts.Add(new BodyPart(BodyPartType.ArmRight));
+        bodyParts.Add(new BodyPart(BodyPartType.LegLeft));
+        bodyParts.Add(new BodyPart(BodyPartType.LegRight));
+        bodyParts.Add(new BodyPart(BodyPartType.Stomach));
+        bodyParts.Add(new BodyPart(BodyPartType.Heart));
 
 
 
@@ -100,7 +109,7 @@ internal class Patient
             "Has Defib: " + hasDefib.ToString() + "\n" +
             "Heart Attack Probability: " + heartAttackProbability.ToString();
     }
-    internal string GetInformation(string spacer)
+    internal string GetInformation()
     {
         string information = "";
         information += PatientStatus() + Environment.NewLine;
@@ -113,32 +122,36 @@ internal class Patient
 internal class InjuryType
 {
 
-    internal int injuryType;
     internal string description="";
     internal double untreatedDamage=0;
 
 
-    internal InjuryType(int injuryType)
+    internal InjuryType(InjuryTypeType injuryType)
     {
-        if (injuryType == PatientConstants.itGash)
+        if (injuryType == InjuryTypeType.Gash)
         {
 		    description = "Gash";
     		untreatedDamage = 2 ;
         }
-        else if (injuryType == PatientConstants.itCompoundFracture)
+        else if (injuryType == InjuryTypeType.CompoundFracture)
         {
 		    description = "Compound Fracture";
     		untreatedDamage = 4 ;
         }
-        else if (injuryType == PatientConstants.itPuncture)
+        else if (injuryType == InjuryTypeType.Puncture)
         {
 		    description = "Puncture";
     		untreatedDamage = 3 ;
         }
-        else if (injuryType == PatientConstants.itHeartCondition)
+        else if (injuryType == InjuryTypeType.HeartCondition)
         {
 		    description = "Heart Condition";
     		untreatedDamage = 10 ;
+        }
+        else if (injuryType == InjuryTypeType.INVALID)
+        {
+            description = "INVALID";
+            untreatedDamage = 1000;
         }
     }
 }
@@ -146,14 +159,16 @@ internal class InjuryType
 
 internal class BodyPart
 {
-    internal BoardSpace space = new()
+
+    // TODO: should we generate this from a factory later?
+     internal BoardSpace space = new()
     {
         spaceType = SpaceType.Empty,
-        character = BoardConstants.tcblank,
-        description = BoardConstants.sdblank
+        character = BoardCharacter.Blank,
+        description = SpaceDescription.Blank
     };
 
-    internal int bodyParttype;
+    internal BodyPartType bodyPartType;
     internal string title;
 
     internal InjuryType injuryType;
@@ -189,50 +204,51 @@ internal class BodyPart
             spacer + spacer + "Bleeding Base Probability: " + bleedingBaseProbability.ToString();
     }
 
-    internal BodyPart(int bpType)
+    internal BodyPart(BodyPartType bpType)
     {
+        title = "";
+        injuryType = new InjuryType(InjuryTypeType.INVALID);
 
-
-        if (bpType == PatientConstants.bptStomach)
+        if (bpType == BodyPartType.Stomach)
         {
-            bodyParttype = bpType;
+            bodyPartType = bpType;
             title = "Stomach";
-            injuryType = new InjuryType(PatientConstants.itPuncture);
-            space.character = BoardConstants.tcstomach;
+            injuryType = new InjuryType(InjuryTypeType.Puncture);
+            space.character = BoardCharacter.Stomach;
             space.description = title + " - "+injuryType.description;
             space.spaceType = SpaceType.Stomach;
-            startx = PatientConstants.spStomachx;
-            starty = PatientConstants.spStomachy;
+            startx = PatientConstants.Stomachx;
+            starty = PatientConstants.Stomachy;
 
             // add treatments body part accepts
             holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
 
         }
-        else if (bpType == PatientConstants.bptHeart)
+        else if (bpType == BodyPartType.Heart)
         {
-            bodyParttype = bpType;
-            injuryType = new InjuryType(PatientConstants.itHeartCondition);
-            space.character = BoardConstants.tcheart;
+            bodyPartType = bpType;
+            injuryType = new InjuryType(InjuryTypeType.HeartCondition);
+            space.character = BoardCharacter.Heart;
             title = "Heart";
             space.description = title;
             space.spaceType = SpaceType.Heart;
-            startx = PatientConstants.spHeartx;
-            starty = PatientConstants.spHearty;
+            startx = PatientConstants.Heartx;
+            starty = PatientConstants.Hearty;
 
             // add treatments body part accepts
             holds.Add(new TreatmentType(TreatmentTypeType.Defib));
 
         }
-        else if (bpType == PatientConstants.bptArmLeft)
+        else if (bpType == BodyPartType.ArmLeft)
         {
-            bodyParttype = bpType;
-            injuryType = new InjuryType(PatientConstants.itGash);
-            space.character = BoardConstants.tcarmleft;
+            bodyPartType = bpType;
+            injuryType = new InjuryType(InjuryTypeType.Gash);
+            space.character = BoardCharacter.ArmLeft;
             title = "Left Arm";
             space.description = title + " - "+injuryType.description;
             space.spaceType = SpaceType.ArmLeft;
-            startx = PatientConstants.spArmLeftx;
-            starty = PatientConstants.spArmLefty;
+            startx = PatientConstants.ArmLeftx;
+            starty = PatientConstants.ArmLefty;
 
             // add treatments body part accepts
             holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));
@@ -241,17 +257,17 @@ internal class BodyPart
             holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
 
         }
-        else if (bpType == PatientConstants.bptArmRight)
+        else if (bpType == BodyPartType.ArmRight)
         {
-            bodyParttype = bpType;
-            injuryType = new InjuryType(PatientConstants.itGash);
-            space.character = BoardConstants.tcarmright;
+            bodyPartType = bpType;
+            injuryType = new InjuryType(InjuryTypeType.Gash);
+            space.character = BoardCharacter.ArmRight;
             title = "Right Arm";
             space.description = title + " - "+injuryType.description;
             space.spaceType = SpaceType.ArmRight;
 
-            startx = PatientConstants.spArmRightx;
-            starty = PatientConstants.spArmRighty;
+            startx = PatientConstants.ArmRightx;
+            starty = PatientConstants.ArmRighty;
 
             // add treatments body part accepts
             holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));
@@ -260,16 +276,16 @@ internal class BodyPart
             holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
 
         }
-        else if (bpType == PatientConstants.bptLegLeft)
+        else if (bpType == BodyPartType.LegLeft)
         {
-            bodyParttype = bpType;
-            injuryType = new InjuryType(PatientConstants.itCompoundFracture);
-            space.character = BoardConstants.tclegleft;
+            bodyPartType = bpType;
+            injuryType = new InjuryType(InjuryTypeType.CompoundFracture);
+            space.character = BoardCharacter.LegLeft;
             title = "Left Leg";
             space.description = title + " - "+injuryType.description;
             space.spaceType = SpaceType.LegLeft;
-            startx = PatientConstants.spLegLeftx;
-            starty = PatientConstants.spLegLefty;
+            startx = PatientConstants.LegLeftx;
+            starty = PatientConstants.LegLefty;
 
             // add treatments body part accepts
             holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));
@@ -278,16 +294,16 @@ internal class BodyPart
             holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
 
         }
-        else if (bpType == PatientConstants.bptLegRight)
+        else if (bpType == BodyPartType.LegRight)
         {
-            bodyParttype = bpType;
-            injuryType = new InjuryType(PatientConstants.itGash);
-            space.character = BoardConstants.tclegright;
+            bodyPartType = bpType;
+            injuryType = new InjuryType(InjuryTypeType.Gash);
+            space.character = BoardCharacter.LegRight;
             title = "Right Leg";
             space.description = title + " - "+injuryType.description;
             space.spaceType = SpaceType.LegRight;
-            startx = PatientConstants.spLegRightx;
-            starty = PatientConstants.spLegRighty;
+            startx = PatientConstants.LegRightx;
+            starty = PatientConstants.LegRighty;
 
             // add treatments body part accepts
             holds.Add(new TreatmentType(TreatmentTypeType.Tourniquet));

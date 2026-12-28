@@ -1,6 +1,7 @@
 // File: 	TreatmentHolder.cs
 // Author: 	Mark Osborne
 
+using static beyondthehit.TreatmentHolderPosition;
 namespace beyondthehit;
 
 internal enum TreatmentHolderType
@@ -14,6 +15,28 @@ internal enum TreatmentHolderType
 		Treatment3,
 		Treatment4
 	}
+
+	internal static class TreatmentHolderPosition {
+
+	// TreatmentHolder positions
+	internal static int Sinkx => 1;
+	internal static int Sinky => 3;
+	internal static int Benchx => 1;
+	internal static int Benchy => 4;
+	internal static int Microwavex => 1;
+	internal static int Microwavey => 5;
+	internal static int Treatment1x => 9;
+	internal static int Treatment1y => 3;
+	internal static int Treatment2x => 9;
+	internal static int Treatment2y => 4;
+	internal static int Treatment3x => 9;
+	internal static int Treatment3y => 5;
+	internal static int Treatment4x => 9;
+	internal static int Treatment4y => 6;
+
+}
+
+
 
 internal class TreatmentHolder
 {
@@ -54,9 +77,9 @@ internal class TreatmentHolder
 			title = "Bench";
 			description = "Store treatments here";
 			space.spaceType = SpaceType.Bench;
-			space.character = BoardConstants.tcbench;
-			startx = TreatmentConstants.spBenchx;
-			starty = TreatmentConstants.spBenchy;
+			space.character = BoardCharacter.Bench;
+			startx = TreatmentHolderPosition.Benchx;
+			starty = TreatmentHolderPosition.Benchy;
 			isEmpty = true;
 
 			// put the treatments that this treatmentholder can carry
@@ -75,9 +98,9 @@ internal class TreatmentHolder
 			description = "Disinfect gauze and bandages";
 			putAdjective = " in ";
 			space.spaceType = SpaceType.Microwave;
-			space.character = BoardConstants.tcmicrowave;
-			startx = TreatmentConstants.spMicrowavex;
-			starty = TreatmentConstants.spMicrowavey;
+			space.character = BoardCharacter.Microwave;
+			startx = TreatmentHolderPosition.Microwavex;
+			starty = TreatmentHolderPosition.Microwavey;
 			isEmpty = true;
 			holdingCapacity = 1;
 
@@ -91,9 +114,9 @@ internal class TreatmentHolder
 			description = "Clean Gauze and Bandages here";
 			putAdjective = " in ";
 			space.spaceType = SpaceType.Sink;
-			space.character = BoardConstants.tcsink;
-			startx = TreatmentConstants.spSinkx;
-			starty = TreatmentConstants.spSinky;
+			space.character = BoardCharacter.Sink;
+			startx = TreatmentHolderPosition.Sinkx;
+			starty = TreatmentHolderPosition.Sinky;
 			isEmpty = true;
 			holdingCapacity = 1;
 			maxDoctorExhaustion = 15;
@@ -108,9 +131,9 @@ internal class TreatmentHolder
 			title = "Treatment1";
 			description = "Holder for treatment";
 			space.spaceType = SpaceType.Treatment1;
-			space.character = BoardConstants.tctreatment1;
-			startx = TreatmentConstants.spTreatment1x;
-			starty = TreatmentConstants.spTreatment1y;
+			space.character = BoardCharacter.Treatment1;
+			startx = TreatmentHolderPosition.Treatment1x;
+			starty = TreatmentHolderPosition.Treatment1y;
 			isEmpty = true;
 			holdingCapacity = 1;
 
@@ -130,9 +153,9 @@ internal class TreatmentHolder
 			title = "Treatment2";
 			description = "Holder for treatment";
 			space.spaceType = SpaceType.Treatment2;
-			space.character = BoardConstants.tctreatment2;
-			startx = TreatmentConstants.spTreatment2x;
-			starty = TreatmentConstants.spTreatment2y;
+			space.character = BoardCharacter.Treatment2;
+			startx = TreatmentHolderPosition.Treatment2x;
+			starty = TreatmentHolderPosition.Treatment2y;
 			isEmpty = true;
 			holdingCapacity = 1;
 
@@ -150,9 +173,9 @@ internal class TreatmentHolder
 			title = "Treatment3";
 			description = "Holder for treatment";
 			space.spaceType = SpaceType.Treatment3;
-			space.character = BoardConstants.tctreatment3;
-			startx = TreatmentConstants.spTreatment3x;
-			starty = TreatmentConstants.spTreatment3y;
+			space.character = BoardCharacter.Treatment3;
+			startx = TreatmentHolderPosition.Treatment3x;
+			starty = TreatmentHolderPosition.Treatment3y;
 			isEmpty = true;
 			holdingCapacity = 1;
 
@@ -172,9 +195,9 @@ internal class TreatmentHolder
 			title = "Treatment4";
 			description = "Holder for treatment";
 			space.spaceType = SpaceType.Treatment4;
-			space.character = BoardConstants.tctreatment4;
-			startx = TreatmentConstants.spTreatment4x;
-			starty = TreatmentConstants.spTreatment4y;
+			space.character = BoardCharacter.Treatment4;
+			startx = TreatmentHolderPosition.Treatment4x;
+			starty = TreatmentHolderPosition.Treatment4y;
 			isEmpty = true;
 			holdingCapacity = 1;
 
@@ -200,50 +223,6 @@ internal class TreatmentHolder
 
 
 
-
-
-	/*
-	type Microwave
-		timeLeft as Integer
-		usedBy as Integer [treatmentCount]
-	endtype
-
-	type Sink
-		timeLeft as Integer
-		useBy as Integer [treatmentCount]
-	endtype
-
-	type Bench
-		holding as Treatment
-	endtype
-
-	type Chair
-		full as Integer 
-	endtype
-
-	type TreatmentTable
-		contains as Treatment
-	endtype	
-	*/
-
-
-	// generate treatments 
-	void GenerateTreatments(){
-		// check if ready to generate
-		// check if more treatments to give
-		// check holder if empty
-		// add new treatment
-	}
-
-
-	void Receive() {
-		// bool received= false;
-	}
-
-
-	void Give() {
-		// bool received= false;
-	}
 
 
 }

@@ -7,7 +7,7 @@ internal class Player
 	internal int spacex, spacey, lastSpacex, lastSpacey;
 	internal int targetx;
 	internal int targety;
-	internal string playerChar = ">"; // initial facing
+	internal string playerChar = PlayerCharacter.PlayerRight; // initial facing
 	internal List<Treatment> holding = [];
 	internal int holdingCapacity = 1;
 	internal double exhaustion;
@@ -15,8 +15,8 @@ internal class Player
 
 	internal Player() {
 		// begin sitting on chair facing right
-		spacex = ChairConstants.spChairx;
-		spacey = ChairConstants.spChairy;
+		spacex = ChairConstants.Chairx;
+		spacey = ChairConstants.Chairy;
 		targetx = spacex + 1;
 		targety = spacey;
 		lastSpacex = spacex;

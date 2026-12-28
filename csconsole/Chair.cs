@@ -4,11 +4,9 @@ namespace beyondthehit;
 
 internal static class ChairConstants
 {
-	internal const string ccChair = "h";
-
 	// Chair position
-	internal const int spChairx = 1;
-	internal const int  spChairy =6;
+	internal static int Chairx => 1;
+	internal static int Chairy =>6;
 
 }
 
@@ -29,12 +27,12 @@ internal class Chair
 		space = new BoardSpace()
 		{
 			spaceType = SpaceType.Chair,
-			character = BoardConstants.tcchair,
+			character = BoardCharacter.Chair,
 			description = "Chair"
 		};
 
-		startx = ChairConstants.spChairx;
-		starty = ChairConstants.spChairy;
+		startx = ChairConstants.Chairx;
+		starty = ChairConstants.Chairy;
 		isEmpty = 1;
 
 		}

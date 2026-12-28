@@ -14,26 +14,6 @@ internal enum TreatmentTypeType
 
 }
 
-static class TreatmentConstants {
-
-	// TreatmentHolder positions
-	internal const int spSinkx = 1;
-	internal const int spSinky = 3;
-	internal const int spBenchx = 1;
-	internal const int spBenchy = 4;
-	internal const int spMicrowavex = 1;
-	internal const int spMicrowavey = 5;
-	internal const int spTreatment1x = 9;
-	internal const int spTreatment1y = 3;
-	internal const int spTreatment2x = 9;
-	internal const int spTreatment2y = 4;
-	internal const int spTreatment3x = 9;
-	internal const int spTreatment3y = 5;
-	internal const int spTreatment4x = 9;
-	internal const int spTreatment4y = 6;
-
-}
-
 
 internal class  TreatmentType{
 	internal TreatmentTypeType ttype;
@@ -61,37 +41,37 @@ internal class  TreatmentType{
 			ttype = TreatmentTypeType.Tourniquet;
 			title = "Tourniquet";
 			description = "Apply to limbs to cut blood supply.";
-			character = BoardConstants.tctorniquet;
+			character = TreatmentCharacter.Torniquet;
 			treatmentStem = 0;
 		} else if (treatmentType == TreatmentTypeType.Bandage) {
 			ttype = TreatmentTypeType.Bandage;
 			title = "Bandage";
 			description = "Apply to limbs (not compound fractures) to prevent blood loss.";
-			character = BoardConstants.tcbandage;
+			character = TreatmentCharacter.Bandage;
 			treatmentStem = 0;
 		} else if (treatmentType == TreatmentTypeType.Gauze) {
 			ttype = TreatmentTypeType.Gauze;
 			title = "Gauze and Bandage";
 			description = "Apply to stomach and compound fractures to prevent blood loss.";
-			character = BoardConstants.tcgauze;
+			character = TreatmentCharacter.Gauze;
 			treatmentStem = 1;
 		} else if (treatmentType == TreatmentTypeType.Antiseptic) {
 			ttype = TreatmentTypeType.Antiseptic;
 			title = "Antiseptic";
 			description = "Apply to limbs to staunch infection.";
-			character = BoardConstants.tcantiseptic;
+			character = TreatmentCharacter.Antiseptic;
 			treatmentStem = 0;
 		} else if (treatmentType == TreatmentTypeType.Antibiotic) {
 			ttype = TreatmentTypeType.Antibiotic;
 			title = "Antibiotic";
 			description = "Apply to stomach to stop infection of whole body.";
-			character = BoardConstants.tcantibiotics;
+			character = TreatmentCharacter.Antibiotics;
 			treatmentStem = 0;
 		} else if (treatmentType == TreatmentTypeType.Defib) {
 			ttype = TreatmentTypeType.Defib;
 			title = "Defibrillator";
 			description = "Apply to heart to restart it.";
-			character = BoardConstants.tcdefib;
+			character = TreatmentCharacter.Defib;
 			treatmentStem = 0;
 		}
 	}

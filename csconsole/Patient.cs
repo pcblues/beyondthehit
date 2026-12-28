@@ -12,7 +12,8 @@ enum InjuryTypeType
     INVALID,
 }
 
-enum BodyPartType  {
+enum BodyPartType
+{
     ArmLeft,
     ArmRight,
     LegLeft,
@@ -25,15 +26,15 @@ internal static class PatientConstants
 {
 
     // start values 
-    internal static int  DefaultBodyTemperature = 37;
-    internal static int  DefaultBloodPressure = 50;
-    internal static int  DefaultBrainFunction = 80;
-    internal static int  DefaultBrainOxygen = 80;
-    internal static int  DefaultHeartRate = 70;
+    internal static int DefaultBodyTemperature = 37;
+    internal static int DefaultBloodPressure = 50;
+    internal static int DefaultBrainFunction = 80;
+    internal static int DefaultBrainOxygen = 80;
+    internal static int DefaultHeartRate = 70;
     internal static bool DefaultHasAntibiotic = false;
-    internal static int  DefaultAntibioticTimer = 0;
+    internal static int DefaultAntibioticTimer = 0;
     internal static bool DefaultHasDefib = false;
-    internal static int  DefaultHeartAttackProbability = 10;
+    internal static int DefaultHeartAttackProbability = 10;
 
 
     // start positions
@@ -122,31 +123,31 @@ internal class Patient
 internal class InjuryType
 {
 
-    internal string description="";
-    internal double untreatedDamage=0;
+    internal string description = "";
+    internal double untreatedDamage = 0;
 
 
     internal InjuryType(InjuryTypeType injuryType)
     {
         if (injuryType == InjuryTypeType.Gash)
         {
-		    description = "Gash";
-    		untreatedDamage = 2 ;
+            description = "Gash";
+            untreatedDamage = 2;
         }
         else if (injuryType == InjuryTypeType.CompoundFracture)
         {
-		    description = "Compound Fracture";
-    		untreatedDamage = 4 ;
+            description = "Compound Fracture";
+            untreatedDamage = 4;
         }
         else if (injuryType == InjuryTypeType.Puncture)
         {
-		    description = "Puncture";
-    		untreatedDamage = 3 ;
+            description = "Puncture";
+            untreatedDamage = 3;
         }
         else if (injuryType == InjuryTypeType.HeartCondition)
         {
-		    description = "Heart Condition";
-    		untreatedDamage = 10 ;
+            description = "Heart Condition";
+            untreatedDamage = 10;
         }
         else if (injuryType == InjuryTypeType.INVALID)
         {
@@ -161,7 +162,7 @@ internal class BodyPart
 {
 
     // TODO: should we generate this from a factory later?
-     internal BoardSpace space = new()
+    internal BoardSpace space = new()
     {
         spaceType = SpaceType.Empty,
         character = BoardCharacter.Blank,
@@ -215,7 +216,7 @@ internal class BodyPart
             title = "Stomach";
             injuryType = new InjuryType(InjuryTypeType.Puncture);
             space.character = BoardCharacter.Stomach;
-            space.description = title + " - "+injuryType.description;
+            space.description = title + " - " + injuryType.description;
             space.spaceType = SpaceType.Stomach;
             startx = PatientConstants.Stomachx;
             starty = PatientConstants.Stomachy;
@@ -245,7 +246,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.Gash);
             space.character = BoardCharacter.ArmLeft;
             title = "Left Arm";
-            space.description = title + " - "+injuryType.description;
+            space.description = title + " - " + injuryType.description;
             space.spaceType = SpaceType.ArmLeft;
             startx = PatientConstants.ArmLeftx;
             starty = PatientConstants.ArmLefty;
@@ -263,7 +264,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.Gash);
             space.character = BoardCharacter.ArmRight;
             title = "Right Arm";
-            space.description = title + " - "+injuryType.description;
+            space.description = title + " - " + injuryType.description;
             space.spaceType = SpaceType.ArmRight;
 
             startx = PatientConstants.ArmRightx;
@@ -282,7 +283,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.CompoundFracture);
             space.character = BoardCharacter.LegLeft;
             title = "Left Leg";
-            space.description = title + " - "+injuryType.description;
+            space.description = title + " - " + injuryType.description;
             space.spaceType = SpaceType.LegLeft;
             startx = PatientConstants.LegLeftx;
             starty = PatientConstants.LegLefty;
@@ -300,7 +301,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.Gash);
             space.character = BoardCharacter.LegRight;
             title = "Right Leg";
-            space.description = title + " - "+injuryType.description;
+            space.description = title + " - " + injuryType.description;
             space.spaceType = SpaceType.LegRight;
             startx = PatientConstants.LegRightx;
             starty = PatientConstants.LegRighty;

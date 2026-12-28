@@ -6,11 +6,12 @@ namespace beyondthehit;
 // use struct or record?
 internal class UIScreen
 {
-	public bool isProtoType;
+    public bool isProtoType;
 
-	internal UIScreen(bool isProtoTyp) {
-		isProtoType = isProtoTyp;
-	}
+    internal UIScreen(bool isProtoTyp)
+    {
+        isProtoType = isProtoTyp;
+    }
 }
 
 

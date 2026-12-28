@@ -57,7 +57,8 @@ internal class TreatmentHolder
     internal bool isEmpty;
     internal List<Treatment> holding = [];
     internal int holdingCapacity;
-    internal int maxDoctorExhaustion = 10000;
+	internal int maxExhaustion = 10000;
+	internal int exhaustsBy  = 0;
     internal double timeLeft = 0;    // time before item becomes clean, soaked, etc.
     internal double replaceTime = 5;  // time for item to be sterilised, clean, soaked, etc.
                                       // which treatmentTypes the TreatmentHolder holds
@@ -66,9 +67,6 @@ internal class TreatmentHolder
     // do as functions, isholding, right type, etc.
     // canGive as integer
     // canReceive as integer
-
-    // assume only one of this type?
-    internal int totalTreatments = 1000;
 
 
     internal TreatmentHolder(TreatmentHolderType treatmentHolderType)
@@ -126,7 +124,8 @@ internal class TreatmentHolder
             starty = TreatmentHolderPosition.Sinky;
             isEmpty = true;
             holdingCapacity = 1;
-            maxDoctorExhaustion = 15;
+			maxExhaustion = 15;
+			exhaustsBy = 1; // for washing the bandage
 
             // put the treatments that this treatmentholder can carry
 

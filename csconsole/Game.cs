@@ -128,8 +128,9 @@ internal class Game
         // are they at their limit?
         // can they accept this type?
 
+		// PUTTING TREATMENT
+    	
         Treatment treatment;
-        // TODO: factor out functions to the classes later when you encapsulate the object data
         if (player.holding.Count > 0)
         {
             // assume player only holds one treatment
@@ -156,19 +157,20 @@ internal class Game
                         if (canAccept)
                         {
                             // check player exhaustion
-                            if (player.exhaustion <= treatmentHolder.maxDoctorExhaustion)
+                            if (player.exhaustion <= treatmentHolder.maxExhaustion)
                             {
                                 player.holding.Remove(treatment);
                                 treatmentHolder.holding.Add(treatment);
                                 lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
                                 treatmentHolder.putAdjective + treatmentHolder.title;
                                 countingTurn = true;
+								player.exhaustion += treatmentHolder.exhaustsBy;
                             }
                             else
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
-                                $" Sit down and wait to get your exhaustion under {treatmentHolder.maxDoctorExhaustion + 1}";
-                            }
+                                $" Sit down and wait to get your exhaustion under {treatmentHolder.maxExhaustion + 1}";
+							}
                         }
                         else
                         {
@@ -182,6 +184,7 @@ internal class Game
                 }
             }
 
+            
             foreach (BodyPart bodyPart in patient.bodyParts)
             {
                 if ((bodyPart.startx == player.targetx) && (bodyPart.starty == player.targety))
@@ -202,7 +205,7 @@ internal class Game
                         if (canAccept)
                         {
                             // check player exhaustion
-                            if (player.exhaustion <= treatment.maxDoctorExhaustion)
+                            if (player.exhaustion <= treatment.maxExhaustion)
                             {
                                 player.holding.Remove(treatment);
                                 bodyPart.holding.Add(treatment);
@@ -210,12 +213,13 @@ internal class Game
                                 // TODO: fix adjectives based on treatmentholder?
                                 lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
                                 " on " + bodyPart.title;
-                            }
+    							player.exhaustion += treatment.exhaustsBy;
+                        }
                             else
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
                                 " Sit down and wait to get your exhaustion under" +
-                                $" {treatment.maxDoctorExhaustion + 1}";
+                                $" {treatment.maxExhaustion + 1}";
                             }
                         }
                         else
@@ -230,7 +234,10 @@ internal class Game
                 }
             }
 
-        }
+		}
+
+		// PICKING UP TREATMENT
+
         else    // if you are not holding an item, then act on the item you are facing
         {
             // check if the receiving space has items (treatment holders or body parts only)
@@ -416,7 +423,7 @@ internal class Game
 
                 }
 
-                // select player char
+                // select player character based on facing direction
                 if (player.spacex < player.targetx)
                 {
                     player.playerChar = PlayerCharacter.PlayerRight;
@@ -434,7 +441,7 @@ internal class Game
                     player.playerChar = PlayerCharacter.PlayerUp;
                 }
 
-                // will update game.player from copy of board
+				// handle player on chair space (face right, isSitting)
                 if ((player.spacex == ChairConstants.Chairx) &&
                     (player.spacey == ChairConstants.Chairy))
                 {
@@ -442,7 +449,11 @@ internal class Game
                     player.playerChar = PlayerCharacter.PlayerRight;
                     player.targetx = player.spacex + 1;
                     player.targety = player.spacey + 0;
-                }
+				}
+				else
+				{
+					player.isSitting = false;
+				}
 
             }
 
@@ -878,8 +889,13 @@ internal class Game
 
 
 
-        /* Chair affects Player */
-        // Exhaustion
+		/* Chair affects Player */
+		// Exhaustion
+		if (player.isSitting && player.exhaustion >= 0)
+		{
+			player.exhaustion--;
+		}
+
 
 
         /* Patient-BodyPart-Treament affects BodyPart */

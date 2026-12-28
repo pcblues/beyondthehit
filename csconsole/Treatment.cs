@@ -94,24 +94,12 @@ internal class TreatmentType
 internal class Treatment
 {
 
-    // put these three under one class? 
-    // just factor the types of values
-    // rechargeTime, rechargeTimeLeft,effectiveTimeLeft, effectiveTime, maxDoctorExhaustion
-
-    /* 	double chargeTime = 0;
-        double disinfectTime = 0;
-        double washTime = 0;
-        double effectivenessTime = 0;
-        double disinfectTimeLeft = 0;
-        double washTimeLeft = 0;
-        double effectivenessTimeLeft = 0;
-     */
-
     internal double rechargeTime = 0;
     internal double rechargeTimeLeft = 0;
     internal double effectiveTimeLeft = 0;
     internal double effectiveTime = 0;
-    internal double maxDoctorExhaustion = 10000;
+    internal double maxExhaustion = 10000;
+    internal double exhaustsBy = 0;
     internal string rechargeAction = "";
 
 
@@ -120,7 +108,7 @@ internal class Treatment
     internal Treatment(TreatmentTypeType treatmentTypeType)
     {
         // Set defaults
-        // TODO: how to not check for invalid characteristics? Zero them?
+        // TODO: put limits,descriptions into TreatmentType, e.g. rechargeAction, rechargeTime 
         treatmentType = new TreatmentType(treatmentTypeType);
         if (treatmentTypeType == TreatmentTypeType.Bandage)
         {
@@ -129,7 +117,8 @@ internal class Treatment
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
             effectiveTime = 5;
-            maxDoctorExhaustion = 10;
+            maxExhaustion = 10;
+            exhaustsBy = 1;
         }
         else if (treatmentTypeType == TreatmentTypeType.Gauze)
         {
@@ -138,7 +127,8 @@ internal class Treatment
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
             effectiveTime = 5;
-            maxDoctorExhaustion = 10;
+            maxExhaustion = 10;
+            exhaustsBy = 2;
         }
         else if (treatmentTypeType == TreatmentTypeType.Tourniquet)
         {
@@ -146,7 +136,8 @@ internal class Treatment
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
             effectiveTime = -1;
-            maxDoctorExhaustion = 7;
+            maxExhaustion = 7;
+            exhaustsBy  =3;
         }
         else if (treatmentTypeType == TreatmentTypeType.Antibiotic)
         {
@@ -154,7 +145,7 @@ internal class Treatment
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
             effectiveTime = 5;
-            maxDoctorExhaustion = 0;
+            maxExhaustion = 0;
         }
         else if (treatmentTypeType == TreatmentTypeType.Antiseptic)
         {
@@ -162,7 +153,7 @@ internal class Treatment
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
             effectiveTime = 5;
-            maxDoctorExhaustion = 0;
+            maxExhaustion = 0;
         }
         else if (treatmentTypeType == TreatmentTypeType.Defib)
         {
@@ -171,7 +162,8 @@ internal class Treatment
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
             effectiveTime = 0;
-            maxDoctorExhaustion = 15;
+            maxExhaustion = 15;
+            exhaustsBy = 1;
         }
     }
 
@@ -197,7 +189,7 @@ internal class Treatment
 
         information += spacer + spacer + $"{rechargeAction} Time: {rechargeTimeLeft}/{rechargeTime}" + Environment.NewLine;
         information += spacer + spacer + $"Effectiveness Time: {effectiveTimeLeft}/{effectiveTime}" + Environment.NewLine;
-        information += spacer + spacer + $"Max Doctor Exhaustion: {maxDoctorExhaustion}" + Environment.NewLine + Environment.NewLine;
+        information += spacer + spacer + $"Max Exhaustion: {maxExhaustion}" + Environment.NewLine + Environment.NewLine;
         return information;
     }
 }

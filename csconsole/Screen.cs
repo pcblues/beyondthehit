@@ -38,10 +38,7 @@ internal class Screen
     void DrawBoard()
     {
 
-        string[,] dboard;
-
-
-        dboard = new string[BoardConstants.Width, BoardConstants.Height];
+        string[,] dboard = new string[BoardConstants.Width, BoardConstants.Height];
 
 
         // draw board

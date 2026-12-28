@@ -129,7 +129,7 @@ internal class Game
         // can they accept this type?
 
 		// PUTTING TREATMENT
-    	
+
         Treatment treatment;
         if (player.holding.Count > 0)
         {
@@ -184,7 +184,6 @@ internal class Game
                 }
             }
 
-            
             foreach (BodyPart bodyPart in patient.bodyParts)
             {
                 if ((bodyPart.startx == player.targetx) && (bodyPart.starty == player.targety))
@@ -615,7 +614,7 @@ internal class Game
             if (treatmentHolder.startx == x &&
                 treatmentHolder.starty == y)
             {
-                desc += treatmentHolder.GetInformation("");
+                desc += treatmentHolder.GetInformation();
             }
         }
 
@@ -656,7 +655,7 @@ internal class Game
             if (treatmentHolder.startx == x &&
                 treatmentHolder.starty == y)
             {
-                desc += treatmentHolder.GetInformation("");
+                desc += treatmentHolder.GetInformation();
                 foreach (Treatment treatment in treatmentHolder.holding)
                 {
                     //desc += "  - " + treatment.treatmentType.description+
@@ -743,7 +742,7 @@ internal class Game
             information += "TREATMENT HOLDERS:" + Environment.NewLine + Environment.NewLine;
             foreach (TreatmentHolder treatmentHolder in treatmentHolders)
             {
-                information += treatmentHolder.GetInformation("");
+                information += treatmentHolder.GetInformation();
 
                 foreach (Treatment treatment in treatmentHolder.holding)
                 {

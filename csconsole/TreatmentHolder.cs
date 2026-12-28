@@ -227,7 +227,7 @@ internal class TreatmentHolder
         }
     }
 
-    internal string GetInformation(string spacer)
+    internal string GetInformation()
     {
 
         string information = title + " (" + space.character +

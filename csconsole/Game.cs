@@ -204,7 +204,7 @@ internal class Game
                         if (canAccept)
                         {
                             // check player exhaustion
-                            if (player.exhaustion <= treatment.maxExhaustion)
+                            if (player.exhaustion <= treatment.treatmentType.MaxExhaustion)
                             {
                                 player.holding.Remove(treatment);
                                 bodyPart.holding.Add(treatment);
@@ -212,13 +212,13 @@ internal class Game
                                 // TODO: fix adjectives based on treatmentholder?
                                 lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
                                 " on " + bodyPart.title;
-    							player.exhaustion += treatment.exhaustsBy;
+    							player.exhaustion += treatment.treatmentType.ExhaustsBy;
                         }
                             else
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
                                 " Sit down and wait to get your exhaustion under" +
-                                $" {treatment.maxExhaustion + 1}";
+                                $" {treatment.treatmentType.MaxExhaustion + 1}";
                             }
                         }
                         else
@@ -527,7 +527,7 @@ internal class Game
             bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
             bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
             bench.holding.Add(new Treatment(TreatmentTypeType.Gauze));
-            bench.holding.Add(new Treatment(TreatmentTypeType.Defib));
+            bench.holding.Add(new Treatment(TreatmentTypeType.Defibrillator));
             bench.isEmpty = false;
 
 
@@ -856,7 +856,7 @@ internal class Game
                 if (treatmentHolder.holding.Count > 1)
                 {
                     Treatment treatment = treatmentHolder.holding[0];
-                    if (treatment.effectiveTimeLeft < treatment.effectiveTime)
+                    if (treatment.effectiveTimeLeft < treatment.treatmentType.EffectiveTime)
                     {
                         treatment.effectiveTimeLeft++;
                     }
@@ -871,14 +871,14 @@ internal class Game
                 if (treatmentHolder.holding.Count > 1)
                 {
 					Treatment treatment = treatmentHolder.holding[0];
-					if (treatment.treatmentType.treatmentTypeType is TreatmentTypeType.Defib)
+					if (treatment.treatmentType.treatmentTypeType is TreatmentTypeType.Defibrillator)
 					{
 						if (treatment.rechargeTimeLeft > 0)
 						{
 							treatment.rechargeTimeLeft--;
 						} else
 						{
-							treatment.effectiveTimeLeft = treatment.effectiveTime;
+							treatment.effectiveTimeLeft = treatment.treatmentType.EffectiveTime;
 						}
 					}
                 }

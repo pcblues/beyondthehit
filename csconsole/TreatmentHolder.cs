@@ -90,7 +90,7 @@ internal class TreatmentHolder
 
 
             // Add TreatmentTypes
-            holds.Add(new TreatmentType(TreatmentTypeType.Defib));
+            holds.Add(new TreatmentType(TreatmentTypeType.Defibrillator));
 
 
         }
@@ -152,7 +152,7 @@ internal class TreatmentHolder
             holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
             holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
             holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
-            holds.Add(new TreatmentType(TreatmentTypeType.Defib));
+            holds.Add(new TreatmentType(TreatmentTypeType.Defibrillator));
 
 
 
@@ -176,7 +176,7 @@ internal class TreatmentHolder
             holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
             holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
             holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
-            holds.Add(new TreatmentType(TreatmentTypeType.Defib));
+            holds.Add(new TreatmentType(TreatmentTypeType.Defibrillator));
 
         }
         else if (treatmentHolderType == TreatmentHolderTypeType.Treatment3)
@@ -199,7 +199,7 @@ internal class TreatmentHolder
             holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
             holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
             holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
-            holds.Add(new TreatmentType(TreatmentTypeType.Defib));
+            holds.Add(new TreatmentType(TreatmentTypeType.Defibrillator));
 
 
         }
@@ -222,7 +222,7 @@ internal class TreatmentHolder
             holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
             holds.Add(new TreatmentType(TreatmentTypeType.Antiseptic));
             holds.Add(new TreatmentType(TreatmentTypeType.Antibiotic));
-            holds.Add(new TreatmentType(TreatmentTypeType.Defib));
+            holds.Add(new TreatmentType(TreatmentTypeType.Defibrillator));
 
         }
     }

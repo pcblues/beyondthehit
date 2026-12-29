@@ -10,21 +10,34 @@ internal enum TreatmentTypeType
     Gauze,
     Antiseptic,
     Antibiotic,
-    Defib
+    Defibrillator
 
 }
 
 
 internal class TreatmentType
 {
+	internal int RechargeTime { get => rechargeTime; }
+	internal int MaxExhaustion { get => maxExhaustion; }
+	internal int EffectiveTime { get => effectiveTime; }
+	internal int ExhaustsBy { get => exhaustsBy; }
+	internal string RechargeAction {get => rechargeAction;}
+
+    int rechargeTime = 0;
+    int maxExhaustion = 10000;
+    int effectiveTime = 0;
+    int exhaustsBy = 0;
+    string rechargeAction = "";
+
+
     internal TreatmentTypeType treatmentTypeType;
     internal string title;
     internal string description;
     internal string character;
-    // does it stop injury getting worse?
+    // TODO: does it stop injury getting worse?
     internal int treatmentStem;
 
-
+    
     internal TreatmentType()
     {
         treatmentTypeType = TreatmentTypeType.None;
@@ -45,7 +58,12 @@ internal class TreatmentType
             title = "Tourniquet";
             description = "Apply to limbs to cut blood supply.";
             character = TreatmentCharacter.Torniquet;
-            treatmentStem = 0;
+			treatmentStem = 0;
+			rechargeTime = 0;
+			// todo: make tourniquet get dirty?
+            effectiveTime = -1;
+            maxExhaustion = 7;
+			exhaustsBy = 3;
         }
         else if (treatmentType == TreatmentTypeType.Bandage)
         {
@@ -53,7 +71,14 @@ internal class TreatmentType
             title = "Bandage";
             description = "Apply to limbs (not compound fractures) to prevent blood loss.";
             character = TreatmentCharacter.Bandage;
-            treatmentStem = 0;
+			treatmentStem = 0;
+            rechargeTime = 5;
+            effectiveTime = 5;
+            maxExhaustion = 10;
+			exhaustsBy = 1;
+			rechargeAction = "Wash";
+
+			
         }
         else if (treatmentType == TreatmentTypeType.Gauze)
         {
@@ -61,7 +86,14 @@ internal class TreatmentType
             title = "Gauze and Bandage";
             description = "Apply to stomach and compound fractures to prevent blood loss.";
             character = TreatmentCharacter.Gauze;
-            treatmentStem = 1;
+			treatmentStem = 1;
+            rechargeTime = 3;
+            effectiveTime = 5;
+            maxExhaustion = 10;
+			exhaustsBy = 2;
+            rechargeAction = "Disinfect";
+		
+			
         }
         else if (treatmentType == TreatmentTypeType.Antiseptic)
         {
@@ -69,7 +101,11 @@ internal class TreatmentType
             title = "Antiseptic";
             description = "Apply to limbs to staunch infection.";
             character = TreatmentCharacter.Antiseptic;
-            treatmentStem = 0;
+			treatmentStem = 0;
+            rechargeTime = 0;
+            effectiveTime = 5;
+            maxExhaustion = 0;
+			
         }
         else if (treatmentType == TreatmentTypeType.Antibiotic)
         {
@@ -77,15 +113,25 @@ internal class TreatmentType
             title = "Antibiotic";
             description = "Apply to stomach to stop infection of whole body.";
             character = TreatmentCharacter.Antibiotics;
-            treatmentStem = 0;
+			treatmentStem = 0;
+            rechargeTime = 0;
+            effectiveTime = 5;
+            maxExhaustion = 0;
+			
         }
-        else if (treatmentType == TreatmentTypeType.Defib)
+        else if (treatmentType == TreatmentTypeType.Defibrillator)
         {
-            treatmentTypeType = TreatmentTypeType.Defib;
+            treatmentTypeType = TreatmentTypeType.Defibrillator;
             title = "Defibrillator";
             description = "Apply to heart to restart it.";
             character = TreatmentCharacter.Defib;
-            treatmentStem = 0;
+			treatmentStem = 0;
+            rechargeTime = 0;
+            effectiveTime = 0;
+            maxExhaustion = 15;
+            exhaustsBy = 1;
+            rechargeAction = "Recharge";
+		
         }
     }
 }
@@ -94,13 +140,9 @@ internal class TreatmentType
 internal class Treatment
 {
 
-    internal double rechargeTime = 0;
-    internal double rechargeTimeLeft = 0;
-    internal double effectiveTimeLeft = 0;
-    internal double effectiveTime = 0;
-    internal double maxExhaustion = 10000;
-    internal double exhaustsBy = 0;
-    internal string rechargeAction = "";
+    
+	internal int rechargeTimeLeft = 0;
+    internal int effectiveTimeLeft = 0;
 
 
     internal TreatmentType treatmentType;
@@ -112,58 +154,33 @@ internal class Treatment
         treatmentType = new TreatmentType(treatmentTypeType);
         if (treatmentTypeType == TreatmentTypeType.Bandage)
         {
-            rechargeAction = "Wash";
-            rechargeTime = 5;
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
-            effectiveTime = 5;
-            maxExhaustion = 10;
-            exhaustsBy = 1;
         }
         else if (treatmentTypeType == TreatmentTypeType.Gauze)
         {
-            rechargeAction = "Disinfect";
-            rechargeTime = 3;
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
-            effectiveTime = 5;
-            maxExhaustion = 10;
-            exhaustsBy = 2;
         }
         else if (treatmentTypeType == TreatmentTypeType.Tourniquet)
         {
-            rechargeTime = 0;
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
-            effectiveTime = -1;
-            maxExhaustion = 7;
-            exhaustsBy  =3;
         }
         else if (treatmentTypeType == TreatmentTypeType.Antibiotic)
         {
-            rechargeTime = 0;
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
-            effectiveTime = 5;
-            maxExhaustion = 0;
         }
         else if (treatmentTypeType == TreatmentTypeType.Antiseptic)
         {
-            rechargeTime = 0;
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
-            effectiveTime = 5;
-            maxExhaustion = 0;
         }
-        else if (treatmentTypeType == TreatmentTypeType.Defib)
+        else if (treatmentTypeType == TreatmentTypeType.Defibrillator)
         {
-            rechargeAction = "Recharge";
-            rechargeTime = 0;
             rechargeTimeLeft = 0;
             effectiveTimeLeft = 0;
-            effectiveTime = 0;
-            maxExhaustion = 15;
-            exhaustsBy = 1;
         }
     }
 
@@ -187,9 +204,15 @@ internal class Treatment
             " (" + treatmentType.character + ") " +
             treatmentType.description + Environment.NewLine;
 		// TODO: show information depending on whether treatment is recharged or refilled or not
-        information += spacer + spacer + $"{rechargeAction} Time: {rechargeTimeLeft}/{rechargeTime}" + Environment.NewLine;
-        information += spacer + spacer + $"Effectiveness Time: {effectiveTimeLeft}/{effectiveTime}" + Environment.NewLine;
-        information += spacer + spacer + $"Max Exhaustion: {maxExhaustion}" + Environment.NewLine + Environment.NewLine;
+		information += spacer + spacer + 
+			$"{treatmentType.RechargeAction} Time: {rechargeTimeLeft}/{treatmentType.RechargeTime}" + 
+			Environment.NewLine;
+		information += spacer + spacer + 
+			$"Effectiveness Time: {effectiveTimeLeft}/{treatmentType.EffectiveTime}" + 
+			Environment.NewLine;
+		information += spacer + spacer + 
+			$"Max Exhaustion: {treatmentType.MaxExhaustion}" +
+			 Environment.NewLine + Environment.NewLine;
         return information;
     }
 }

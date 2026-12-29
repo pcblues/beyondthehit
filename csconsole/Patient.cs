@@ -123,6 +123,8 @@ internal class Patient
 internal class InjuryType
 {
 
+
+
     internal string description = "";
     internal double untreatedDamage = 0;
 
@@ -237,7 +239,7 @@ internal class BodyPart
             starty = PatientConstants.Hearty;
 
             // add treatments body part accepts
-            holds.Add(new TreatmentType(TreatmentTypeType.Defib));
+            holds.Add(new TreatmentType(TreatmentTypeType.Defibrillator));
 
         }
         else if (bpType == BodyPartType.ArmLeft)

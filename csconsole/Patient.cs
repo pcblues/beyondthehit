@@ -121,35 +121,6 @@ internal class Patient
 
     }
 
-    internal string GetChangeAmount(int thisAmount, int lastAmount, bool lastNull )
-    {
-        /* 
-            Usage:
-            
-            information += GetChangeAmount(
-            exhaustion,
-            lastPlayer == null ? exhaustion : lastPlayer.exhaustion,
-            lastPlayer == null);
-         */
-
-        string changeText = "";
-        if (!lastNull)
-        {
-            changeText = " (no change)";
-            int change = thisAmount - lastAmount;
-            string changeSign = "";
-            if (change > 0)
-            {
-                changeSign = "+";
-            }
-            if (change != 0)
-            {
-                changeText = $" ({changeSign}{change})";
-            }
-        }
-        return changeText;
-    }
-
 }
 
 
@@ -378,35 +349,6 @@ internal class BodyPart
         return information;
     }
 
-    // TODO Put helper functions in their own static class?
-    internal string GetChangeAmount(int thisAmount, int lastAmount, bool lastNull )
-    {
-        /* 
-            Usage:
-            
-            information += GetChangeAmount(
-            exhaustion,
-            lastPlayer == null ? exhaustion : lastPlayer.exhaustion,
-            lastPlayer == null);
-         */
-
-        string changeText = "";
-        if (!lastNull)
-        {
-            changeText = " (no change)";
-            int change = thisAmount - lastAmount;
-            string changeSign = "";
-            if (change > 0)
-            {
-                changeSign = "+";
-            }
-            if (change != 0)
-            {
-                changeText = $" ({changeSign}{change})";
-            }
-        }
-        return changeText;
-    }
 
 }
 

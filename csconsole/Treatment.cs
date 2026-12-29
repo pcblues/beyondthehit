@@ -65,12 +65,12 @@ internal class TreatmentType
             description = "Apply to limbs to cut blood supply.";
             character = TreatmentCharacter.Tourniquet;
 			rechargeTime = 0;
-			// todo: make tourniquet get dirty?
-            effectiveTime = -1;
+            effectiveTime = 5;
             maxExhaustion = 7;
             exhaustsBy = 3;
             bodyPartDamage = 5;
             bleedStopper = true;
+			rechargeAction = "Wash";
         }
         else if (treatmentType == TreatmentTypeType.Bandage)
         {
@@ -216,8 +216,7 @@ internal class Treatment
 			$"Effectiveness Time: {effectiveTimeLeft}/{treatmentType.EffectiveTime}" +
 			Environment.NewLine;
 		information += spacer + spacer +
-			$"Max Exhaustion: {treatmentType.MaxExhaustion}" +
-			 Environment.NewLine;
+			$"Max Exhaustion: {treatmentType.MaxExhaustion}";
         return information;
     }
 }

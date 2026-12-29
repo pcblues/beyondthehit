@@ -187,8 +187,8 @@ internal class Game
                             {
                                 player.holding.Remove(treatment);
                                 treatmentHolder.holding.Add(treatment);
-                                lastPlayerActionStatus = "Put " + treatment.treatmentType.Title +
-                                treatmentHolder.putAdjective + treatmentHolder.title;
+                                lastPlayerActionStatus = treatment.treatmentType.Title +
+                                " put" + treatmentHolder.putAdjective + treatmentHolder.title;
                                 countingTurn = true;
 								player.exhaustion += treatmentHolder.exhaustsBy;
                             }
@@ -196,7 +196,7 @@ internal class Game
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
                                 " Sit down and wait to get your exhaustion under " +
-                                $"{ treatmentHolder.maxExhaustion + 1}";
+                                $"{ treatmentHolder.maxExhaustion + 1}.";
 							}
                         }
                         else
@@ -239,8 +239,8 @@ internal class Game
                                 bodyPart.holding.Add(treatment);
                                 countingTurn = true;
                                 // TODO: fix adjectives based on treatmentholder?
-                                lastPlayerActionStatus = "Put " + treatment.treatmentType.Title +
-                                " on " + bodyPart.title;
+                                lastPlayerActionStatus = treatment.treatmentType.Title +
+                                " put on " + bodyPart.title;
     							player.exhaustion += treatment.treatmentType.ExhaustsBy;
                         }
                             else
@@ -622,7 +622,16 @@ internal class Game
                 if (treatmentHolder.holding.Count > 0)
                 {
                     Treatment treatment = treatmentHolder.holding[^1];
-                    desc += treatment.GetInformation(" ");
+                    desc += Environment.NewLine + treatment.GetInformation("    ");
+                    // when more than one treatment, display short version of rest
+                    if (treatmentHolder.holding.Count > 1)
+                    {
+                        for (int i = treatmentHolder.holding.Count-2; i>=0; i--)
+                        {
+                            treatment = treatmentHolder.holding[i];
+                            desc += Environment.NewLine + treatment.GetInformationShort("    ");
+                        }
+                    }
                 }
             }
         }
@@ -636,14 +645,23 @@ internal class Game
                 if (bodyPart.holding.Count > 0)
                 {
                     Treatment treatment = bodyPart.holding[^1];
-                    desc += treatment.GetInformation(" ");
+                    desc += Environment.NewLine + treatment.GetInformation("    ");
+                    // when more than one treatment, display short version of rest
+                    if (bodyPart.holding.Count > 1)
+                    {
+                        for (int i = bodyPart.holding.Count-2; i>=0; i--)
+                        {
+                            treatment = bodyPart.holding[i];
+                            desc += Environment.NewLine + treatment.GetInformationShort("    ");
+                        }
+                    }
                 }
             }
         }
 
         if (desc.Length == 0)
         {
-            desc = " Nothing";
+            desc = " - Nothing";
         }
         return desc;
     }
@@ -707,10 +725,6 @@ internal class Game
                 treatmentHolder.starty == y)
             {
                 desc += treatmentHolder.GetInformation();
-                foreach (Treatment treatment in treatmentHolder.holding)
-                {
-                    desc += Environment.NewLine + treatment.GetInformationShort("  ");
-                }
             }
         }
 
@@ -721,10 +735,6 @@ internal class Game
                 bodyPart.starty == y)
             {
                 desc += bodyPart.space.description ;
-                foreach (Treatment treatment in bodyPart.holding)
-                {
-                    desc += Environment.NewLine + treatment.GetInformationShort("  ") ;
-                }
             }
         }
 
@@ -783,7 +793,7 @@ internal class Game
             information += "Current Level: " + currentLevel.ToString() + Environment.NewLine;
             information += "Start Time: " + startTime.ToString() + Environment.NewLine;
             information += "Show Hints: " + showHints.ToString() + Environment.NewLine;
-            information += Environment.NewLine + Environment.NewLine;
+            information += Environment.NewLine;
 
         }
 
@@ -793,11 +803,11 @@ internal class Game
             information += "TREATMENT HOLDERS:" + Environment.NewLine + Environment.NewLine;
             foreach (TreatmentHolder treatmentHolder in treatmentHolders)
             {
-                information += treatmentHolder.GetInformation() + Environment.NewLine;
+                information += treatmentHolder.GetInformation();
 
                 foreach (Treatment treatment in treatmentHolder.holding)
                 {
-                    information += treatment.GetInformation(spacer);
+                    information += Environment.NewLine + treatment.GetInformation(spacer);
                 }
                 information += Environment.NewLine;
             }
@@ -843,9 +853,20 @@ internal class Game
             {
                 information += bodyPart.GetInformation(spacer);
             }
-
         }
 
+/*         // Need an extra line here for layout
+        if (input == KeyCodes.KEY_TICK ||
+            input == KeyCodes.KEY_4 ||
+            input == KeyCodes.KEY_5 ||
+            input == KeyCodes.KEY_6 ||
+            input == KeyCodes.KEY_7 ||
+            input == KeyCodes.KEY_8 ||
+            input == KeyCodes.KEY_9)
+        {
+            information += Environment.NewLine;
+        }
+ */
         if (input == KeyCodes.KEY_TICK ||
             input == KeyCodes.KEY_2)
         {
@@ -865,15 +886,18 @@ internal class Game
         result += "Player Facing:      " + player.targetx + "," + player.targety +
             " - " + GetSpaceDescription(player.targetx, player.targety)+
             Environment.NewLine;
-        result += "Facing Treatment:   " + player.targetx + "," + player.targety +
-                    " -" + GetSpaceDescriptionTopTreatment(player.targetx, player.targety);
+        result += "Treatments Facing:  " + player.targetx + "," + player.targety +
+                    GetSpaceDescriptionTopTreatment(player.targetx, player.targety);
         return result;
     }
 
     internal string GetTurnInfo()
     {
         string information = "";
-        information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;
+        if (lastPlayerActionStatus != "")
+        {
+            information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;            
+        }
         information += $"Game Turn:          {gameTurn}" + Environment.NewLine;
         information += GetPlayerPositionInformation() + Environment.NewLine;
         information += player.GetInformation("",true);

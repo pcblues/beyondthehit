@@ -36,32 +36,33 @@ internal class Player
     internal string GetInformation(string spacer, bool turnOnly)
     {
         string information = "";
-        information += $"Player Exhaustion:  {exhaustion}";
+        if (holding.Count > 0)
+        {
+            Treatment treatment = holding[0];
+            information += "Player Holding:" + Environment.NewLine +
+                treatment.GetInformation("    ");
+            information += Environment.NewLine;
+        }
+
+        information+= $"Player Exhaustion:  {exhaustion}";
         string exhaustionChangeText = "";
         if (lastPlayer != null)
         {
             // TODO Put into own helper function?
             exhaustionChangeText = " (no change)";
             int exhaustionChange = exhaustion - lastPlayer.exhaustion;
+            string exhaustionChangeSign = "";
+            if (exhaustionChange > 0)
+            {
+                exhaustionChangeSign = "+";
+            }
             if (exhaustionChange != 0)
             {
-                exhaustionChangeText = $" ({exhaustionChange})";
+                exhaustionChangeText = $" ({exhaustionChangeSign}{exhaustionChange})";
             }
         }
-        information += exhaustionChangeText + Environment.NewLine;
-        if (holding.Count > 0)
-        {
-            Treatment treatment = holding[0];
-            information += "Player Holding:     " + treatment.GetInformationShort("");
-        }
+        information += exhaustionChangeText;
 
-        if (!turnOnly)
-        {
-            foreach (Treatment treatment in holding)
-            {
-                information += treatment.GetInformation(spacer + spacer);
-            }
-        }
         return information;
     }
 

@@ -323,28 +323,28 @@ internal class BodyPart
     string BodyPartString(string spacer)
     {
         return
-            spacer + spacer + "Health: " + health.ToString() + "\n" +
-            spacer + spacer + "Is Alive: " + isAlive.ToString() + "\n" +
-            spacer + spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
-            spacer + spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
-            spacer + spacer + "Is Infected: " + isInfected.ToString() + "\n" +
-            spacer + spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
-            spacer + spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
-            spacer + spacer + "Infection Base Probability: " + injuryType.InfectionBaseProbability.ToString() + "\n" +
-            spacer + spacer + "Bleeding Base Probability: " + injuryType.BleedingBaseProbability.ToString();
+            spacer + "Health: " + health.ToString() + "\n" +
+            spacer + "Is Alive: " + isAlive.ToString() + "\n" +
+            spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
+            spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
+            spacer + "Is Infected: " + isInfected.ToString() + "\n" +
+            spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
+            spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
+            spacer + "Infection Base Probability: " + injuryType.InfectionBaseProbability.ToString() + "\n" +
+            spacer + "Bleeding Base Probability: " + injuryType.BleedingBaseProbability.ToString();
     }
 
     internal string GetInformation(string spacer)
     {
         string information = "";
-        information += spacer + space.description +
+        information += space.description +
             " (" + space.character + ")" + Environment.NewLine;
-        information += BodyPartString(spacer) + Environment.NewLine;
+        information += BodyPartString(spacer) ;
         foreach (Treatment treatment in holding)
         {
-            information += treatment.GetInformation(spacer + spacer);
+            information += Environment.NewLine + treatment.GetInformation(spacer);
         }
-        information += Environment.NewLine;
+        information += Environment.NewLine + Environment.NewLine;
         return information;
     }
 

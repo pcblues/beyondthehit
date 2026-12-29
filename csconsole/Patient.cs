@@ -59,15 +59,15 @@ internal class Patient
 {
     // will allocation be kept while in game?
 
-    internal double bodyTemperature;
-    internal double bloodPressure;
-    internal double brainFunction;
-    internal double brainOxygen;
-    internal double heartRate;
+    internal int bodyTemperature;
+    internal int bloodPressure;
+    internal int brainFunction;
+    internal int brainOxygen;
+    internal int heartRate;
     internal bool hasAntibiotic;
-    internal double antibioticTimer;
+    internal int antibioticTimer;
     internal bool hasDefib;
-    internal double heartAttackProbability;
+    internal int heartAttackProbability;
     internal List<BodyPart> bodyParts = [];
 
     internal Patient()
@@ -127,7 +127,7 @@ internal class InjuryType
     internal int InfectionBaseProbability { get => infectionBaseProbability;}
     internal int BleedingBaseProbability { get => bleedingBaseProbability;}
     internal string Description { get => description;}
-    internal double UntreatedDamage { get => untreatedDamage;}
+    internal int UntreatedDamage { get => untreatedDamage;}
 
 
     // note currently same for each type of injury
@@ -136,7 +136,7 @@ internal class InjuryType
     int infectionBaseProbability = 10;
     int bleedingBaseProbability = 10;
     string description = "";
-    double untreatedDamage = 0;
+    int untreatedDamage = 0;
 
 
     internal InjuryType(InjuryTypeType injuryType)

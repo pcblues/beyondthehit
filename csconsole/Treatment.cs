@@ -27,7 +27,8 @@ internal class TreatmentType
     internal string Title{get => title;}
     internal string Description{get => description;}
     internal string Character { get => character; }
-    internal int BodyPartDamage { get => bodyPartDamage;}
+    internal int BodyPartDamage { get => bodyPartDamage; }
+    internal bool BleedStopper { get => bleedStopper;}
 
     int rechargeTime = 0;
     int maxExhaustion = 10000;
@@ -35,14 +36,13 @@ internal class TreatmentType
     int exhaustsBy = 0;
     string rechargeAction = "";
     int bodyPartDamage = 0;
+    bool bleedStopper = false;
 
 
     TreatmentTypeType treatmentTypeType;
     string title;
     string description;
     string character;
-    // TODO: does it stop injury getting worse?
-    int treatmentStem;
 
     internal TreatmentType()
     {
@@ -64,13 +64,13 @@ internal class TreatmentType
             title = "Tourniquet";
             description = "Apply to limbs to cut blood supply.";
             character = TreatmentCharacter.Torniquet;
-			treatmentStem = 0;
 			rechargeTime = 0;
 			// todo: make tourniquet get dirty?
             effectiveTime = -1;
             maxExhaustion = 7;
             exhaustsBy = 3;
             bodyPartDamage = 5;
+            bleedStopper = true;
         }
         else if (treatmentType == TreatmentTypeType.Bandage)
         {
@@ -78,7 +78,6 @@ internal class TreatmentType
             title = "Bandage";
             description = "Apply to limbs (not compound fractures) to prevent blood loss.";
             character = TreatmentCharacter.Bandage;
-			treatmentStem = 0;
             rechargeTime = 5;
             effectiveTime = 5;
             maxExhaustion = 10;
@@ -92,7 +91,6 @@ internal class TreatmentType
             title = "Gauze and Bandage";
             description = "Apply to stomach and compound fractures to prevent blood loss.";
             character = TreatmentCharacter.Gauze;
-			treatmentStem = 1;
             rechargeTime = 3;
             effectiveTime = 5;
             maxExhaustion = 10;
@@ -107,7 +105,6 @@ internal class TreatmentType
             title = "Antiseptic";
             description = "Apply to limbs to staunch infection.";
             character = TreatmentCharacter.Antiseptic;
-			treatmentStem = 0;
             rechargeTime = 0;
             effectiveTime = 5;
             maxExhaustion = 0;
@@ -119,7 +116,6 @@ internal class TreatmentType
             title = "Antibiotic";
             description = "Apply to stomach to stop infection of whole body.";
             character = TreatmentCharacter.Antibiotics;
-			treatmentStem = 0;
             rechargeTime = 0;
             effectiveTime = 5;
             maxExhaustion = 0;
@@ -131,7 +127,6 @@ internal class TreatmentType
             title = "Defibrillator";
             description = "Apply to heart to restart it.";
             character = TreatmentCharacter.Defib;
-			treatmentStem = 0;
             rechargeTime = 0;
             effectiveTime = 0;
             maxExhaustion = 15;

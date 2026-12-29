@@ -175,7 +175,7 @@ internal class Game
                         }
                         else
                         {
-                            lastPlayerActionStatus = "You can't put a " + 
+                            lastPlayerActionStatus = "You can't put a " +
                             treatment.treatmentType.Title + " there.";
                         }
                     }
@@ -198,7 +198,7 @@ internal class Game
                         bool canAccept = false;
                         foreach (TreatmentType treatmentType in bodyPart.holds)
                         {
-                            if (treatmentType.TreatmentTypeType == 
+                            if (treatmentType.TreatmentTypeType ==
                                 treatment.treatmentType.TreatmentTypeType)
                             {
                                 canAccept = true;
@@ -226,7 +226,7 @@ internal class Game
                         }
                         else
                         {
-                            lastPlayerActionStatus = "You can't put a " + 
+                            lastPlayerActionStatus = "You can't put a " +
                             treatment.treatmentType.Title + " there.";
                         }
                     }
@@ -713,13 +713,13 @@ internal class Game
             information += spacer + spacer + "Leg:               / \\" + Environment.NewLine;
             information += spacer + spacer + "Heart:             &" + Environment.NewLine;
             information += spacer + spacer + "Stomach:           o" + Environment.NewLine;
-            information += Environment.NewLine + spacer + "TREATMENT HOLDERS: " + 
+            information += Environment.NewLine + spacer + "TREATMENT HOLDERS: " +
                 Environment.NewLine;
             information += spacer + spacer + "Bench:             =" + Environment.NewLine;
             information += spacer + spacer + "Microwave:         m" + Environment.NewLine;
             information += spacer + spacer + "Sink:              s" + Environment.NewLine;
             information += spacer + spacer + "Treatment Area:    1 2 3 4" + Environment.NewLine;
-            information += Environment.NewLine + spacer + "TREATMENTS: " + 
+            information += Environment.NewLine + spacer + "TREATMENTS: " +
                 Environment.NewLine + Environment.NewLine;
             information += spacer + spacer + "Bandage:           B" + Environment.NewLine;
             information += spacer + spacer + "Gauze:             G" + Environment.NewLine;
@@ -881,7 +881,7 @@ internal class Game
                 if (treatmentHolder.holding.Count > 1)
                 {
 					Treatment treatment = treatmentHolder.holding[0];
-                    if (treatment.treatmentType.TreatmentTypeType 
+                    if (treatment.treatmentType.TreatmentTypeType
                         is TreatmentTypeType.Defibrillator)
 					{
 						if (treatment.rechargeTimeLeft > 0)
@@ -919,7 +919,7 @@ internal class Game
                 TreatmentType treatmentType = treatment.treatmentType;
 				InjuryType injuryType = bodyPart.injuryType;
 				// Bandage/Gauze
-                if (treatment.treatmentType.TreatmentTypeType is 
+                if (treatment.treatmentType.TreatmentTypeType is
                     TreatmentTypeType.Bandage or TreatmentTypeType.Gauze)
                 {
                     // if effective, block bleeding
@@ -938,37 +938,103 @@ internal class Game
                         bodyPart.health -= treatment.treatmentType.BodyPartDamage;
                     }
                 }
-                
+
             }
         }
 
 
-        /* Patient-BodyPart affects BodyPart */
+        /* Patient-BodyPart/Injury affects BodyPart */
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
-            // assume only one treatment per bodypart?
+
+            // Could start bleeding again
+            bool doNewBleedCheck = true;
+            int bleedingProbability = bodyPart.injuryType.BleedingBaseProbability;
+
+            // assume only one treatment per bodypart
             if (bodyPart.holding.Count > 0)
             {
                 Treatment treatment = bodyPart.holding[0];
-                TreatmentType treatmentType = treatment.treatmentType;
-                InjuryType injuryType = bodyPart.injuryType;
+
+                if (treatment.treatmentType.BleedStopper)
+                {
+                    doNewBleedCheck = false;
+                }
+                else
+                {
+                // bleeding probability affected by effectiveness of treatment
+                bleedingProbability -= treatment.effectiveTimeLeft;
+                }
+
+                // Damage from treatment
+                bodyPart.health -= treatment.treatmentType.BodyPartDamage;
             }
-        // Start Bleeding
-        // Start being Infected
+
+            // Start Bleeding?
+            if (doNewBleedCheck && !bodyPart.isBleeding)
+            {
+                // modify change of bleeding based on remaining effectiveness
+                Random rand = new();
+                int bleedChance = rand.Next(101);
+                if (bleedChance <= bleedingProbability)
+                {
+                    bodyPart.isBleeding = true;
+                }
+            }
+            // Start being Infected?
+
+            // Damage from injury
+            if (bodyPart.isBleeding)
+            {
+                bodyPart.health -= bodyPart.injuryType.UntreatedDamage;
+            }
+
+            // Check BodyPart alive
+            if (bodyPart.health <= 0)
+            {
+                bodyPart.isAlive = false;
+            }
+
+        }
+
+        /* Patient-BodyPart affects Treatment */
+
+        // assume only one treatment per bodypart
+        foreach (BodyPart bodyPart in patient.bodyParts)
+        {
+            if (bodyPart.holding.Count > 0)
+            {
+                Treatment treatment = bodyPart.holding[0];
+                // bleeding ruins the effectiveness of the treatment
+                if (bodyPart.isBleeding)
+                {
+                    treatment.effectiveTimeLeft=0;
+                }
+            }
         }
 
 
         /* Patient-BodyPart affects Patient */
 
+        int numberBleedingParts=0;
+
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
-            // assume only one treatment per bodypart?
-            if (bodyPart.holding.Count > 0)
+            if (bodyPart.isBleeding)
             {
-                Treatment treatment = bodyPart.holding[0];
-                TreatmentType treatmentType = treatment.treatmentType;
-                InjuryType injuryType = bodyPart.injuryType;
+                numberBleedingParts++;
             }
+
+        }
+
+        // bloodPressure goes down by number of bleeds or up by one
+        if (numberBleedingParts > 0)
+        {
+            patient.bloodPressure-=numberBleedingParts;
+        }
+        else
+        {
+            patient.bloodPressure ++;
         }
 
 

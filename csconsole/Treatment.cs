@@ -144,6 +144,8 @@ internal class Treatment
 	internal int rechargeTimeLeft = 0;
     internal int effectiveTimeLeft = 0;
 
+    internal Treatment? lastTreatment;
+
 
     internal TreatmentType treatmentType;
 

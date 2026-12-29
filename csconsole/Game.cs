@@ -53,6 +53,8 @@ internal class Game
 
     internal Player player = new();
     internal Patient patient = new();
+
+
     internal List<TreatmentType> treatmentTypes = [];
     internal List<Treatment> treatments = [];
     internal List<TreatmentHolder> treatmentHolders = [];
@@ -92,6 +94,7 @@ internal class Game
         {
             countingTurn = false;
             screen.DrawScreen();
+            UpdateLastGameObjects();
             lastPlayerActionStatus = "";
             lastInput = input;
             input = GetInput();
@@ -104,6 +107,30 @@ internal class Game
             }
         }
         GameReport();
+    }
+
+    // Update the last version of objects we want to use for reporting
+    void UpdateLastGameObjects()
+    {
+        // TODO we should make these function calls to keep the last objects private
+        // Player
+        player.lastPlayer = (Player)MemberwiseClone();
+
+        // Patient
+        patient.lastPatient = (Patient)MemberwiseClone();
+
+        // BodyParts
+        foreach (BodyPart bodyPart in patient.bodyParts)
+        {
+            bodyPart.lastBodyPart = (BodyPart)MemberwiseClone();
+        }
+
+        // Treatments
+        foreach (Treatment treatment in treatments)
+        {
+            treatment.lastTreatment = (Treatment)MemberwiseClone();
+        }
+
     }
 
     // update values, etc. after screen draw, input, player move/action
@@ -527,14 +554,35 @@ internal class Game
 
             TreatmentHolder bench = FindTreatmentHolder(TreatmentHolderTypeType.Bench);
 
-            // Add Treatments to bench
-            bench.holding.Add(new Treatment(TreatmentTypeType.Tourniquet));
-            bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
-            bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
-            bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
-            bench.holding.Add(new Treatment(TreatmentTypeType.Bandage));
-            bench.holding.Add(new Treatment(TreatmentTypeType.Gauze));
-            bench.holding.Add(new Treatment(TreatmentTypeType.Defibrillator));
+            // Add Treatments to bench / game list
+            Treatment newTreatment = new(TreatmentTypeType.Tourniquet);
+            bench.holding.Add(newTreatment);
+            treatments.Add(newTreatment);
+
+            newTreatment = new(TreatmentTypeType.Bandage);
+            bench.holding.Add(newTreatment);
+            treatments.Add(newTreatment);
+
+            newTreatment = new(TreatmentTypeType.Bandage);
+            bench.holding.Add(newTreatment);
+            treatments.Add(newTreatment);
+
+            newTreatment = new(TreatmentTypeType.Bandage);
+            bench.holding.Add(newTreatment);
+            treatments.Add(newTreatment);
+
+            newTreatment = new(TreatmentTypeType.Bandage);
+            bench.holding.Add(newTreatment);
+            treatments.Add(newTreatment);
+
+            newTreatment = new(TreatmentTypeType.Gauze);
+            bench.holding.Add(newTreatment);
+            treatments.Add(newTreatment);
+
+            newTreatment = new(TreatmentTypeType.Defibrillator);
+            bench.holding.Add(newTreatment);
+            treatments.Add(newTreatment);
+
             bench.isEmpty = false;
 
 

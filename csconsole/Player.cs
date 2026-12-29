@@ -13,6 +13,8 @@ internal class Player
     internal double exhaustion;
     internal bool isSitting;
 
+    internal Player? lastPlayer;
+
     internal Player()
     {
         // begin sitting on chair facing right

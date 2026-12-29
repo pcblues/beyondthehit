@@ -70,9 +70,10 @@ internal class Patient
     internal int heartAttackProbability;
     internal List<BodyPart> bodyParts = [];
 
+    internal Patient? lastPatient;
+
     internal Patient()
     {
-        // TODO create constants
         bodyTemperature = PatientConstants.DefaultBodyTemperature;
         bloodPressure = PatientConstants.DefaultBloodPressure;
         brainFunction = PatientConstants.DefaultBrainFunction;
@@ -91,10 +92,8 @@ internal class Patient
         bodyParts.Add(new BodyPart(BodyPartType.Stomach));
         bodyParts.Add(new BodyPart(BodyPartType.Heart));
 
-
-
-
     }
+
 
     internal string PatientStatus()
     {
@@ -197,6 +196,8 @@ internal class BodyPart
 
     // define the treatments that a body part accepts
     internal List<TreatmentType> holds = [];
+
+    internal BodyPart? lastBodyPart;
 
 
     string BodyPartString(string spacer)

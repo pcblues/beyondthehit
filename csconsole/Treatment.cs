@@ -17,7 +17,7 @@ internal enum TreatmentTypeType
 
 internal class TreatmentType
 {
-    internal TreatmentTypeType ttype;
+    internal TreatmentTypeType treatmentTypeType;
     internal string title;
     internal string description;
     internal string character;
@@ -27,21 +27,21 @@ internal class TreatmentType
 
     internal TreatmentType()
     {
-        ttype = TreatmentTypeType.None;
+        treatmentTypeType = TreatmentTypeType.None;
         title = "Unknown";
         description = "Unknown";
         character = "?";
     }
     internal TreatmentType(TreatmentTypeType treatmentType)
     {
-        ttype = TreatmentTypeType.None;
+        treatmentTypeType = TreatmentTypeType.None;
         title = "Unknown";
         description = "Unknown";
         character = "?";
 
         if (treatmentType == TreatmentTypeType.Tourniquet)
         {
-            ttype = TreatmentTypeType.Tourniquet;
+            treatmentTypeType = TreatmentTypeType.Tourniquet;
             title = "Tourniquet";
             description = "Apply to limbs to cut blood supply.";
             character = TreatmentCharacter.Torniquet;
@@ -49,7 +49,7 @@ internal class TreatmentType
         }
         else if (treatmentType == TreatmentTypeType.Bandage)
         {
-            ttype = TreatmentTypeType.Bandage;
+            treatmentTypeType = TreatmentTypeType.Bandage;
             title = "Bandage";
             description = "Apply to limbs (not compound fractures) to prevent blood loss.";
             character = TreatmentCharacter.Bandage;
@@ -57,7 +57,7 @@ internal class TreatmentType
         }
         else if (treatmentType == TreatmentTypeType.Gauze)
         {
-            ttype = TreatmentTypeType.Gauze;
+            treatmentTypeType = TreatmentTypeType.Gauze;
             title = "Gauze and Bandage";
             description = "Apply to stomach and compound fractures to prevent blood loss.";
             character = TreatmentCharacter.Gauze;
@@ -65,7 +65,7 @@ internal class TreatmentType
         }
         else if (treatmentType == TreatmentTypeType.Antiseptic)
         {
-            ttype = TreatmentTypeType.Antiseptic;
+            treatmentTypeType = TreatmentTypeType.Antiseptic;
             title = "Antiseptic";
             description = "Apply to limbs to staunch infection.";
             character = TreatmentCharacter.Antiseptic;
@@ -73,7 +73,7 @@ internal class TreatmentType
         }
         else if (treatmentType == TreatmentTypeType.Antibiotic)
         {
-            ttype = TreatmentTypeType.Antibiotic;
+            treatmentTypeType = TreatmentTypeType.Antibiotic;
             title = "Antibiotic";
             description = "Apply to stomach to stop infection of whole body.";
             character = TreatmentCharacter.Antibiotics;
@@ -81,7 +81,7 @@ internal class TreatmentType
         }
         else if (treatmentType == TreatmentTypeType.Defib)
         {
-            ttype = TreatmentTypeType.Defib;
+            treatmentTypeType = TreatmentTypeType.Defib;
             title = "Defibrillator";
             description = "Apply to heart to restart it.";
             character = TreatmentCharacter.Defib;
@@ -186,7 +186,7 @@ internal class Treatment
         string information = spacer + treatmentType.title +
             " (" + treatmentType.character + ") " +
             treatmentType.description + Environment.NewLine;
-
+		// TODO: show information depending on whether treatment is recharged or refilled or not
         information += spacer + spacer + $"{rechargeAction} Time: {rechargeTimeLeft}/{rechargeTime}" + Environment.NewLine;
         information += spacer + spacer + $"Effectiveness Time: {effectiveTimeLeft}/{effectiveTime}" + Environment.NewLine;
         information += spacer + spacer + $"Max Exhaustion: {maxExhaustion}" + Environment.NewLine + Environment.NewLine;

@@ -4,7 +4,7 @@
 using static beyondthehit.TreatmentHolderPosition;
 namespace beyondthehit;
 
-internal enum TreatmentHolderType
+internal enum TreatmentHolderTypeType
 {
     None,
     Bench,
@@ -48,7 +48,7 @@ internal class TreatmentHolder
 	*/
 
     internal BoardSpace space = new();
-    internal TreatmentHolderType thType = TreatmentHolderType.None;
+    internal TreatmentHolderTypeType TreatmentHolderType = TreatmentHolderTypeType.None;
     internal int startx;
     internal int starty;
     internal string title = "INVALID";
@@ -69,12 +69,12 @@ internal class TreatmentHolder
     // canReceive as integer
 
 
-    internal TreatmentHolder(TreatmentHolderType treatmentHolderType)
+    internal TreatmentHolder(TreatmentHolderTypeType treatmentHolderType)
     {
 
-        if (treatmentHolderType == TreatmentHolderType.Bench)
+        if (treatmentHolderType == TreatmentHolderTypeType.Bench)
         {
-            thType = TreatmentHolderType.Bench;
+            TreatmentHolderType = TreatmentHolderTypeType.Bench;
             title = "Bench";
             description = "Store treatments here";
             space.spaceType = SpaceType.Bench;
@@ -94,9 +94,9 @@ internal class TreatmentHolder
 
 
         }
-        else if (treatmentHolderType == TreatmentHolderType.Microwave)
+        else if (treatmentHolderType == TreatmentHolderTypeType.Microwave)
         {
-            thType = TreatmentHolderType.Microwave;
+            TreatmentHolderType = TreatmentHolderTypeType.Microwave;
             title = "Microwave";
             description = "Disinfect gauze and bandages";
             putAdjective = " in ";
@@ -112,9 +112,9 @@ internal class TreatmentHolder
             holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
 
         }
-        else if (treatmentHolderType == TreatmentHolderType.Sink)
+        else if (treatmentHolderType == TreatmentHolderTypeType.Sink)
         {
-            thType = TreatmentHolderType.Sink;
+            TreatmentHolderType = TreatmentHolderTypeType.Sink;
             title = "Sink";
             description = "Clean Gauze and Bandages here";
             putAdjective = " in ";
@@ -133,9 +133,9 @@ internal class TreatmentHolder
             holds.Add(new TreatmentType(TreatmentTypeType.Gauze));
 
         }
-        else if (treatmentHolderType == TreatmentHolderType.Treatment1)
+        else if (treatmentHolderType == TreatmentHolderTypeType.Treatment1)
         {
-            thType = TreatmentHolderType.Treatment1;
+            TreatmentHolderType = TreatmentHolderTypeType.Treatment1;
             title = "Treatment1";
             description = "Holder for treatment";
             space.spaceType = SpaceType.Treatment1;
@@ -157,9 +157,9 @@ internal class TreatmentHolder
 
 
         }
-        else if (treatmentHolderType == TreatmentHolderType.Treatment2)
+        else if (treatmentHolderType == TreatmentHolderTypeType.Treatment2)
         {
-            thType = TreatmentHolderType.Treatment2;
+            TreatmentHolderType = TreatmentHolderTypeType.Treatment2;
             title = "Treatment2";
             description = "Holder for treatment";
             space.spaceType = SpaceType.Treatment2;
@@ -179,9 +179,9 @@ internal class TreatmentHolder
             holds.Add(new TreatmentType(TreatmentTypeType.Defib));
 
         }
-        else if (treatmentHolderType == TreatmentHolderType.Treatment3)
+        else if (treatmentHolderType == TreatmentHolderTypeType.Treatment3)
         {
-            thType = TreatmentHolderType.Treatment3;
+            TreatmentHolderType = TreatmentHolderTypeType.Treatment3;
             title = "Treatment3";
             description = "Holder for treatment";
             space.spaceType = SpaceType.Treatment3;
@@ -203,9 +203,9 @@ internal class TreatmentHolder
 
 
         }
-        else if (treatmentHolderType == TreatmentHolderType.Treatment4)
+        else if (treatmentHolderType == TreatmentHolderTypeType.Treatment4)
         {
-            thType = TreatmentHolderType.Treatment4;
+            TreatmentHolderType = TreatmentHolderTypeType.Treatment4;
             title = "Treatment4";
             description = "Holder for treatment";
             space.spaceType = SpaceType.Treatment4;

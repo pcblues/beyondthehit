@@ -73,15 +73,15 @@ internal class Game
 
         // Add TreatmentHolders
         // depending on level
-        TreatmentHolder bench = new(TreatmentHolderType.Bench);
+        TreatmentHolder bench = new(TreatmentHolderTypeType.Bench);
         treatmentHolders.Add(bench);
 
-        treatmentHolders.Add(new(TreatmentHolderType.Microwave));
-        treatmentHolders.Add(new(TreatmentHolderType.Sink));
-        treatmentHolders.Add(new(TreatmentHolderType.Treatment1));
-        treatmentHolders.Add(new(TreatmentHolderType.Treatment2));
-        treatmentHolders.Add(new(TreatmentHolderType.Treatment3));
-        treatmentHolders.Add(new(TreatmentHolderType.Treatment4));
+        treatmentHolders.Add(new(TreatmentHolderTypeType.Microwave));
+        treatmentHolders.Add(new(TreatmentHolderTypeType.Sink));
+        treatmentHolders.Add(new(TreatmentHolderTypeType.Treatment1));
+        treatmentHolders.Add(new(TreatmentHolderTypeType.Treatment2));
+        treatmentHolders.Add(new(TreatmentHolderTypeType.Treatment3));
+        treatmentHolders.Add(new(TreatmentHolderTypeType.Treatment4));
 
         InitTreatmentPlacement();
     }
@@ -149,7 +149,7 @@ internal class Game
                         bool canAccept = false;
                         foreach (TreatmentType treatmentType in treatmentHolder.holds)
                         {
-                            if (treatmentType.ttype == treatment.treatmentType.ttype)
+                            if (treatmentType.treatmentTypeType == treatment.treatmentType.treatmentTypeType)
                             {
                                 canAccept = true;
                             }
@@ -196,7 +196,7 @@ internal class Game
                         bool canAccept = false;
                         foreach (TreatmentType treatmentType in bodyPart.holds)
                         {
-                            if (treatmentType.ttype == treatment.treatmentType.ttype)
+                            if (treatmentType.treatmentTypeType == treatment.treatmentType.treatmentTypeType)
                             {
                                 canAccept = true;
                             }
@@ -518,7 +518,7 @@ internal class Game
             // Bandage
             // Gauze			
 
-            TreatmentHolder bench = FindTreatmentHolder(TreatmentHolderType.Bench);
+            TreatmentHolder bench = FindTreatmentHolder(TreatmentHolderTypeType.Bench);
 
             // Add Treatments to bench
             bench.holding.Add(new Treatment(TreatmentTypeType.Tourniquet));
@@ -541,13 +541,13 @@ internal class Game
 
     }
 
-    internal TreatmentHolder FindTreatmentHolder(TreatmentHolderType treatmentHolderType)
+    internal TreatmentHolder FindTreatmentHolder(TreatmentHolderTypeType treatmentHolderType)
     {
-        TreatmentHolder result = new(TreatmentHolderType.None);
+        TreatmentHolder result = new(TreatmentHolderTypeType.None);
 
         foreach (TreatmentHolder treatmentHolder in treatmentHolders)
         {
-            if (treatmentHolder.thType == treatmentHolderType)
+            if (treatmentHolder.TreatmentHolderType == treatmentHolderType)
             {
                 result = treatmentHolder;
             }
@@ -850,8 +850,8 @@ internal class Game
 			// sink or microwave
         	// refill over time mechanic
 			// "is" is a compile-time check
-            if (treatmentHolder.thType is
-                TreatmentHolderType.Sink or TreatmentHolderType.Microwave)
+            if (treatmentHolder.TreatmentHolderType is
+                TreatmentHolderTypeType.Sink or TreatmentHolderTypeType.Microwave)
             {
                 if (treatmentHolder.holding.Count > 1)
                 {
@@ -866,12 +866,12 @@ internal class Game
 			// Defibrillator
 			// recharged when ready mechanic
             // TODO: reset recharge time when defib is used
-            if (treatmentHolder.thType is TreatmentHolderType.Bench )
+            if (treatmentHolder.TreatmentHolderType is TreatmentHolderTypeType.Bench )
             {
                 if (treatmentHolder.holding.Count > 1)
                 {
 					Treatment treatment = treatmentHolder.holding[0];
-					if (treatment.treatmentType.ttype is TreatmentTypeType.Defib)
+					if (treatment.treatmentType.treatmentTypeType is TreatmentTypeType.Defib)
 					{
 						if (treatment.rechargeTimeLeft > 0)
 						{
@@ -901,16 +901,19 @@ internal class Game
 
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
-            // assume only one treatment per bodypart?
+            // assume max one treatment per bodypart
             if (bodyPart.holding.Count > 0)
             {
                 Treatment treatment = bodyPart.holding[0];
                 TreatmentType treatmentType = treatment.treatmentType;
-                InjuryType injuryType = bodyPart.injuryType;
+				InjuryType injuryType = bodyPart.injuryType;
+				// Bandage/Gauze
+				//if (treatment.treatmentType)
+				// Defibrillator
+				// Tourniquet
             }
         }
 
-        // Tourniquet
 
         /* Patient-BodyPart-Treament affects Treatment */
         foreach (BodyPart bodyPart in patient.bodyParts)

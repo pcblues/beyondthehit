@@ -29,7 +29,6 @@ internal class TreatmentType
     internal string Character { get => character; }
     internal int BodyPartDamage { get => bodyPartDamage;}
 
-	
     int rechargeTime = 0;
     int maxExhaustion = 10000;
     int effectiveTime = 0;
@@ -45,7 +44,6 @@ internal class TreatmentType
     // TODO: does it stop injury getting worse?
     int treatmentStem;
 
-    
     internal TreatmentType()
     {
         treatmentTypeType = TreatmentTypeType.None;
@@ -87,7 +85,6 @@ internal class TreatmentType
 			exhaustsBy = 1;
 			rechargeAction = "Wash";
 
-			
         }
         else if (treatmentType == TreatmentTypeType.Gauze)
         {
@@ -101,8 +98,8 @@ internal class TreatmentType
             maxExhaustion = 10;
 			exhaustsBy = 2;
             rechargeAction = "Disinfect";
-		
-			
+
+
         }
         else if (treatmentType == TreatmentTypeType.Antiseptic)
         {
@@ -114,7 +111,7 @@ internal class TreatmentType
             rechargeTime = 0;
             effectiveTime = 5;
             maxExhaustion = 0;
-			
+
         }
         else if (treatmentType == TreatmentTypeType.Antibiotic)
         {
@@ -126,7 +123,7 @@ internal class TreatmentType
             rechargeTime = 0;
             effectiveTime = 5;
             maxExhaustion = 0;
-			
+
         }
         else if (treatmentType == TreatmentTypeType.Defibrillator)
         {
@@ -140,7 +137,7 @@ internal class TreatmentType
             maxExhaustion = 15;
             exhaustsBy = 1;
             rechargeAction = "Recharge";
-		
+
         }
     }
 }
@@ -149,7 +146,6 @@ internal class TreatmentType
 internal class Treatment
 {
 
-    
 	internal int rechargeTimeLeft = 0;
     internal int effectiveTimeLeft = 0;
 
@@ -213,13 +209,13 @@ internal class Treatment
             " (" + treatmentType.Character + ") " +
             treatmentType.Description + Environment.NewLine;
 		// TODO: show information depending on whether treatment is recharged or refilled or not
-		information += spacer + spacer + 
-			$"{treatmentType.RechargeAction} Time: {rechargeTimeLeft}/{treatmentType.RechargeTime}" + 
+		information += spacer + spacer +
+			$"{treatmentType.RechargeAction} Time: {rechargeTimeLeft}/{treatmentType.RechargeTime}" +
 			Environment.NewLine;
-		information += spacer + spacer + 
-			$"Effectiveness Time: {effectiveTimeLeft}/{treatmentType.EffectiveTime}" + 
+		information += spacer + spacer +
+			$"Effectiveness Time: {effectiveTimeLeft}/{treatmentType.EffectiveTime}" +
 			Environment.NewLine;
-		information += spacer + spacer + 
+		information += spacer + spacer +
 			$"Max Exhaustion: {treatmentType.MaxExhaustion}" +
 			 Environment.NewLine + Environment.NewLine;
         return information;

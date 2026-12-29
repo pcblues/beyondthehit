@@ -123,126 +123,105 @@ internal class Board
     internal BoardSpace[,] bspaces = new BoardSpace[BoardConstants.Width, BoardConstants.Height]; // x, y
 
 
-    // static board items
-    internal BoardSpace bsBlock = new()
-    {
-        spaceType = SpaceType.Block,
-        character = BoardCharacter.Blocked,
-        description = SpaceDescription.Block
-    };
-
-    internal BoardSpace bsEmpty = new()
-    {
-        spaceType = SpaceType.Empty,
-        character = BoardCharacter.Blank,
-        description = SpaceDescription.Blank
-    };
-
-    internal BoardSpace bsHead = new()
-    {
-        spaceType = SpaceType.Empty,
-        character = BoardCharacter.Head,
-        description = SpaceDescription.Head
-    };
 
     internal Board()
     {
 
-        bspaces[0, 0] = bsEmpty;
-        bspaces[1, 0] = bsEmpty;
-        bspaces[2, 0] = bsEmpty;
-        bspaces[3, 0] = bsEmpty;
-        bspaces[4, 0] = bsEmpty;
-        bspaces[5, 0] = bsEmpty;
-        bspaces[6, 0] = bsEmpty;
-        bspaces[7, 0] = bsEmpty;
-        bspaces[8, 0] = bsEmpty;
-        bspaces[9, 0] = bsEmpty;
-        bspaces[10, 0] = bsEmpty;
+        bspaces[0, 0] = BoardConstants.bsEmpty;
+        bspaces[1, 0] = BoardConstants.bsEmpty;
+        bspaces[2, 0] = BoardConstants.bsEmpty;
+        bspaces[3, 0] = BoardConstants.bsEmpty;
+        bspaces[4, 0] = BoardConstants.bsEmpty;
+        bspaces[5, 0] = BoardConstants.bsEmpty;
+        bspaces[6, 0] = BoardConstants.bsEmpty;
+        bspaces[7, 0] = BoardConstants.bsEmpty;
+        bspaces[8, 0] = BoardConstants.bsEmpty;
+        bspaces[9, 0] = BoardConstants.bsEmpty;
+        bspaces[10, 0] = BoardConstants.bsEmpty;
 
-        bspaces[0, 1] = bsEmpty;
-        bspaces[1, 1] = bsEmpty;
-        bspaces[2, 1] = bsEmpty;
-        bspaces[3, 1] = bsEmpty;
-        bspaces[4, 1] = bsEmpty;
-        bspaces[5, 1] = bsEmpty;
-        bspaces[6, 1] = bsEmpty;
-        bspaces[7, 1] = bsEmpty;
-        bspaces[8, 1] = bsEmpty;
-        bspaces[9, 1] = bsEmpty;
-        bspaces[10, 1] = bsEmpty;
+        bspaces[0, 1] = BoardConstants.bsEmpty;
+        bspaces[1, 1] = BoardConstants.bsEmpty;
+        bspaces[2, 1] = BoardConstants.bsEmpty;
+        bspaces[3, 1] = BoardConstants.bsEmpty;
+        bspaces[4, 1] = BoardConstants.bsEmpty;
+        bspaces[5, 1] = BoardConstants.bsEmpty;
+        bspaces[6, 1] = BoardConstants.bsEmpty;
+        bspaces[7, 1] = BoardConstants.bsEmpty;
+        bspaces[8, 1] = BoardConstants.bsEmpty;
+        bspaces[9, 1] = BoardConstants.bsEmpty;
+        bspaces[10, 1] = BoardConstants.bsEmpty;
 
-        bspaces[0, 2] = bsBlock;
-        bspaces[1, 2] = bsBlock;
-        bspaces[2, 2] = bsBlock;
-        bspaces[3, 2] = bsBlock;
-        bspaces[4, 2] = bsBlock;
-        bspaces[5, 2] = bsHead;
-        bspaces[6, 2] = bsBlock;
-        bspaces[7, 2] = bsBlock;
-        bspaces[8, 2] = bsBlock;
-        bspaces[9, 2] = bsBlock;
-        bspaces[10, 2] = bsBlock;
+        bspaces[0, 2] = BoardConstants.bsBlock;
+        bspaces[1, 2] = BoardConstants.bsBlock;
+        bspaces[2, 2] = BoardConstants.bsBlock;
+        bspaces[3, 2] = BoardConstants.bsBlock;
+        bspaces[4, 2] = BoardConstants.bsBlock;
+        bspaces[5, 2] = BoardConstants.bsHead;
+        bspaces[6, 2] = BoardConstants.bsBlock;
+        bspaces[7, 2] = BoardConstants.bsBlock;
+        bspaces[8, 2] = BoardConstants.bsBlock;
+        bspaces[9, 2] = BoardConstants.bsBlock;
+        bspaces[10, 2] = BoardConstants.bsBlock;
 
-        bspaces[0, 3] = bsBlock;
-        bspaces[1, 3] = bsBlock;
-        bspaces[2, 3] = bsEmpty;
-        bspaces[3, 3] = bsEmpty;
-        bspaces[4, 3] = bsBlock;
-        bspaces[5, 3] = bsBlock;
-        bspaces[6, 3] = bsBlock;
-        bspaces[7, 3] = bsEmpty;
-        bspaces[8, 3] = bsEmpty;
-        bspaces[9, 3] = bsBlock;
-        bspaces[10, 3] = bsBlock;
+        bspaces[0, 3] = BoardConstants.bsBlock;
+        bspaces[1, 3] = BoardConstants.bsBlock;
+        bspaces[2, 3] = BoardConstants.bsEmpty;
+        bspaces[3, 3] = BoardConstants.bsEmpty;
+        bspaces[4, 3] = BoardConstants.bsBlock;
+        bspaces[5, 3] = BoardConstants.bsBlock;
+        bspaces[6, 3] = BoardConstants.bsBlock;
+        bspaces[7, 3] = BoardConstants.bsEmpty;
+        bspaces[8, 3] = BoardConstants.bsEmpty;
+        bspaces[9, 3] = BoardConstants.bsBlock;
+        bspaces[10, 3] = BoardConstants.bsBlock;
 
-        bspaces[0, 4] = bsBlock;
-        bspaces[1, 4] = bsBlock;
-        bspaces[2, 4] = bsEmpty;
-        bspaces[3, 4] = bsEmpty;
-        bspaces[4, 4] = bsBlock;
-        bspaces[5, 4] = bsBlock;
-        bspaces[6, 4] = bsBlock;
-        bspaces[7, 4] = bsEmpty;
-        bspaces[8, 4] = bsEmpty;
-        bspaces[9, 4] = bsBlock;
-        bspaces[10, 4] = bsBlock;
+        bspaces[0, 4] = BoardConstants.bsBlock;
+        bspaces[1, 4] = BoardConstants.bsBlock;
+        bspaces[2, 4] = BoardConstants.bsEmpty;
+        bspaces[3, 4] = BoardConstants.bsEmpty;
+        bspaces[4, 4] = BoardConstants.bsBlock;
+        bspaces[5, 4] = BoardConstants.bsBlock;
+        bspaces[6, 4] = BoardConstants.bsBlock;
+        bspaces[7, 4] = BoardConstants.bsEmpty;
+        bspaces[8, 4] = BoardConstants.bsEmpty;
+        bspaces[9, 4] = BoardConstants.bsBlock;
+        bspaces[10, 4] = BoardConstants.bsBlock;
 
-        bspaces[0, 5] = bsBlock;
-        bspaces[1, 5] = bsBlock;
-        bspaces[2, 5] = bsEmpty;
-        bspaces[3, 5] = bsEmpty;
-        bspaces[4, 5] = bsBlock;
-        bspaces[5, 5] = bsBlock;
-        bspaces[6, 5] = bsBlock;
-        bspaces[7, 5] = bsEmpty;
-        bspaces[8, 5] = bsEmpty;
-        bspaces[9, 5] = bsBlock;
-        bspaces[10, 5] = bsBlock;
+        bspaces[0, 5] = BoardConstants.bsBlock;
+        bspaces[1, 5] = BoardConstants.bsBlock;
+        bspaces[2, 5] = BoardConstants.bsEmpty;
+        bspaces[3, 5] = BoardConstants.bsEmpty;
+        bspaces[4, 5] = BoardConstants.bsBlock;
+        bspaces[5, 5] = BoardConstants.bsBlock;
+        bspaces[6, 5] = BoardConstants.bsBlock;
+        bspaces[7, 5] = BoardConstants.bsEmpty;
+        bspaces[8, 5] = BoardConstants.bsEmpty;
+        bspaces[9, 5] = BoardConstants.bsBlock;
+        bspaces[10, 5] = BoardConstants.bsBlock;
 
-        bspaces[0, 6] = bsBlock;
-        bspaces[1, 6] = bsEmpty;
-        bspaces[2, 6] = bsEmpty;
-        bspaces[3, 6] = bsEmpty;
-        bspaces[4, 6] = bsEmpty;
-        bspaces[5, 6] = bsEmpty;
-        bspaces[6, 6] = bsEmpty;
-        bspaces[7, 6] = bsEmpty;
-        bspaces[8, 6] = bsEmpty;
-        bspaces[9, 6] = bsBlock;
-        bspaces[10, 6] = bsBlock;
+        bspaces[0, 6] = BoardConstants.bsBlock;
+        bspaces[1, 6] = BoardConstants.bsEmpty;
+        bspaces[2, 6] = BoardConstants.bsEmpty;
+        bspaces[3, 6] = BoardConstants.bsEmpty;
+        bspaces[4, 6] = BoardConstants.bsEmpty;
+        bspaces[5, 6] = BoardConstants.bsEmpty;
+        bspaces[6, 6] = BoardConstants.bsEmpty;
+        bspaces[7, 6] = BoardConstants.bsEmpty;
+        bspaces[8, 6] = BoardConstants.bsEmpty;
+        bspaces[9, 6] = BoardConstants.bsBlock;
+        bspaces[10, 6] = BoardConstants.bsBlock;
 
-        bspaces[0, 7] = bsBlock;
-        bspaces[1, 7] = bsBlock;
-        bspaces[2, 7] = bsBlock;
-        bspaces[3, 7] = bsBlock;
-        bspaces[4, 7] = bsBlock;
-        bspaces[5, 7] = bsBlock;
-        bspaces[6, 7] = bsBlock;
-        bspaces[7, 7] = bsBlock;
-        bspaces[8, 7] = bsBlock;
-        bspaces[9, 7] = bsBlock;
-        bspaces[10, 7] = bsBlock;
+        bspaces[0, 7] = BoardConstants.bsBlock;
+        bspaces[1, 7] = BoardConstants.bsBlock;
+        bspaces[2, 7] = BoardConstants.bsBlock;
+        bspaces[3, 7] = BoardConstants.bsBlock;
+        bspaces[4, 7] = BoardConstants.bsBlock;
+        bspaces[5, 7] = BoardConstants.bsBlock;
+        bspaces[6, 7] = BoardConstants.bsBlock;
+        bspaces[7, 7] = BoardConstants.bsBlock;
+        bspaces[8, 7] = BoardConstants.bsBlock;
+        bspaces[9, 7] = BoardConstants.bsBlock;
+        bspaces[10, 7] = BoardConstants.bsBlock;
 
     }
 

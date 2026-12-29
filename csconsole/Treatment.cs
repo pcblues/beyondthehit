@@ -147,7 +147,7 @@ internal class Treatment
     Treatment? lastTreatment;
     internal TreatmentType treatmentType;
 
-    
+
     internal Treatment(TreatmentTypeType treatmentTypeType)
     {
         // Set defaults
@@ -207,9 +207,7 @@ internal class Treatment
 
     internal string GetInformation(string spacer)
     {
-        string information = spacer + treatmentType.Title +
-            " (" + treatmentType.Character + ") " +
-            treatmentType.Description + Environment.NewLine;
+        string information = GetInformationShort(spacer)+ Environment.NewLine;
 		// TODO: show information depending on whether treatment is recharged or refilled or not
 		information += spacer + spacer +
 			$"{treatmentType.RechargeAction} Time: {rechargeTimeLeft}/{treatmentType.RechargeTime}" +
@@ -219,7 +217,7 @@ internal class Treatment
 			Environment.NewLine;
 		information += spacer + spacer +
 			$"Max Exhaustion: {treatmentType.MaxExhaustion}" +
-			 Environment.NewLine + Environment.NewLine;
+			 Environment.NewLine;
         return information;
     }
 }

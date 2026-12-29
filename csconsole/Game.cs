@@ -531,7 +531,6 @@ internal class Game
         else if (thisInput == KeyCodes.KEY_SPACE || thisInput == KeyCodes.KEY_ENTER)
         {
             thisInput = PlayerInput.DoAction;
-
         }
         return thisInput;
     }
@@ -623,7 +622,7 @@ internal class Game
                 if (treatmentHolder.holding.Count > 0)
                 {
                     Treatment treatment = treatmentHolder.holding[^1];
-                    desc += treatment.GetInformationShort("");
+                    desc += treatment.GetInformation(" ");
                 }
             }
         }
@@ -637,22 +636,21 @@ internal class Game
                 if (bodyPart.holding.Count > 0)
                 {
                     Treatment treatment = bodyPart.holding[^1];
-                    desc += treatment.GetInformationShort("");
+                    desc += treatment.GetInformation(" ");
                 }
             }
         }
 
         if (desc.Length == 0)
         {
-            desc = "Nothing";
+            desc = " Nothing";
         }
-        desc += Environment.NewLine;
         return desc;
     }
 
 
 
-    string GetSpaceDescriptionShort(int x, int y)
+/*     string GetSpaceDescriptionShort(int x, int y)
     {
         string desc = "";
 
@@ -690,7 +688,7 @@ internal class Game
 
         return desc;
     }
-
+ */
 
     string GetSpaceDescription(int x, int y)
     {
@@ -702,7 +700,6 @@ internal class Game
             desc = chair.title;
         }
 
-
         // check if treatmentholder here
         foreach (TreatmentHolder treatmentHolder in treatmentHolders)
         {
@@ -712,9 +709,7 @@ internal class Game
                 desc += treatmentHolder.GetInformation();
                 foreach (Treatment treatment in treatmentHolder.holding)
                 {
-                    //desc += "  - " + treatment.treatmentType.description+
-                    //Environment.NewLine;
-                    desc += treatment.GetInformation("    ");
+                    desc += Environment.NewLine + treatment.GetInformationShort("  ");
                 }
             }
         }
@@ -725,18 +720,17 @@ internal class Game
             if (bodyPart.startx == x &&
                 bodyPart.starty == y)
             {
-                desc = desc + bodyPart.space.description + Environment.NewLine;
+                desc += bodyPart.space.description ;
                 foreach (Treatment treatment in bodyPart.holding)
                 {
-                    desc = desc +
-                    treatment.treatmentType.Description +
-                    Environment.NewLine;
+                    desc += Environment.NewLine + treatment.GetInformationShort("  ") ;
                 }
             }
         }
 
         // check board space
         if (desc.Length == 0) desc = board.bspaces[x, y].description;
+        
         return desc;
     }
 
@@ -799,7 +793,7 @@ internal class Game
             information += "TREATMENT HOLDERS:" + Environment.NewLine + Environment.NewLine;
             foreach (TreatmentHolder treatmentHolder in treatmentHolders)
             {
-                information += treatmentHolder.GetInformation();
+                information += treatmentHolder.GetInformation() + Environment.NewLine;
 
                 foreach (Treatment treatment in treatmentHolder.holding)
                 {
@@ -856,16 +850,24 @@ internal class Game
             input == KeyCodes.KEY_2)
         {
             information += "PLAYER:" + Environment.NewLine + Environment.NewLine;
-            information += player.GetInformation(spacer);
-            information += "Player Position: " + player.spacex + "," +
-                    player.spacey + " - " + GetSpaceDescription(player.spacex, player.spacey) +
-                    Environment.NewLine;
-            information += "Player Facing: " + player.targetx + "," + player.targety +
-                    " - " + GetSpaceDescription(player.targetx, player.targety);
+            information += player.GetInformation(spacer,true);
             information += Environment.NewLine + Environment.NewLine;
         }
 
         return information;
+    }
+
+    string GetPlayerPositionInformation()
+    {
+        string result = "Player Position:    " + player.spacex + "," +
+            player.spacey + " - " + GetSpaceDescription(player.spacex, player.spacey) +
+            Environment.NewLine;
+        result += "Player Facing:      " + player.targetx + "," + player.targety +
+            " - " + GetSpaceDescription(player.targetx, player.targety)+
+            Environment.NewLine;
+        result += "Facing Treatment:   " + player.targetx + "," + player.targety +
+                    " -" + GetSpaceDescriptionTopTreatment(player.targetx, player.targety);
+        return result;
     }
 
     internal string GetTurnInfo()
@@ -873,33 +875,8 @@ internal class Game
         string information = "";
         information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;
         information += $"Game Turn:          {gameTurn}" + Environment.NewLine;
-        // TODO Should return from a player function like GameTurnInformation()
-        information += $"Player Exhaustion:  {player.exhaustion}";
-        string exhaustionChangeText = "";
-        if (player.lastPlayer != null)
-        {
-            // TODO Put into own helper function?
-            exhaustionChangeText = " (no change)";
-            int exhaustionChange = player.exhaustion - player.lastPlayer.exhaustion;
-            if (exhaustionChange != 0)
-            {
-                exhaustionChangeText = $" ({exhaustionChange})";
-            }
-        }
-        information += exhaustionChangeText + Environment.NewLine;
-        information += "Player Position:    " + player.spacex + "," +
-                    player.spacey + Environment.NewLine;
-        information += "Player Facing:      " + player.targetx + "," + player.targety +
-                    " - " + GetSpaceDescriptionShort(player.targetx, player.targety);
-        information += "Facing Treatment:   " + player.targetx + "," + player.targety +
-                    " - " + GetSpaceDescriptionTopTreatment(player.targetx, player.targety);
-        if (player.holding.Count > 0)
-        {
-            Treatment treatment = player.holding[0];
-            information += "Player Holding:     " + treatment.GetInformationShort("");
-        }
-        //information += Environment.NewLine;
-
+        information += GetPlayerPositionInformation() + Environment.NewLine;
+        information += player.GetInformation("",true);
         return information;
 
     }

@@ -32,14 +32,35 @@ internal class Player
         lastPlayer = (Player)MemberwiseClone();
     }
 
-    internal string GetInformation(string spacer)
+    
+    internal string GetInformation(string spacer, bool turnOnly)
     {
         string information = "";
-        information += "(" + playerChar + ")" + Environment.NewLine;
-        information += "[Other Player Information]" + Environment.NewLine;
-        foreach (Treatment treatment in holding)
+        information += $"Player Exhaustion:  {exhaustion}";
+        string exhaustionChangeText = "";
+        if (lastPlayer != null)
         {
-            information += treatment.GetInformation(spacer + spacer);
+            // TODO Put into own helper function?
+            exhaustionChangeText = " (no change)";
+            int exhaustionChange = exhaustion - lastPlayer.exhaustion;
+            if (exhaustionChange != 0)
+            {
+                exhaustionChangeText = $" ({exhaustionChange})";
+            }
+        }
+        information += exhaustionChangeText + Environment.NewLine;
+        if (holding.Count > 0)
+        {
+            Treatment treatment = holding[0];
+            information += "Player Holding:     " + treatment.GetInformationShort("");
+        }
+
+        if (!turnOnly)
+        {
+            foreach (Treatment treatment in holding)
+            {
+                information += treatment.GetInformation(spacer + spacer);
+            }
         }
         return information;
     }

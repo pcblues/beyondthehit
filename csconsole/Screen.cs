@@ -141,7 +141,7 @@ internal class Screen
         Console.WriteLine("7            Show Right Leg information");
         Console.WriteLine("8            Show Stomach information");
         Console.WriteLine("9            Show Heart information");
-        Console.WriteLine("0            Show Treatment Holder information");
+        Console.WriteLine("0            Show Treatment information");
         Console.WriteLine("");
 
     }

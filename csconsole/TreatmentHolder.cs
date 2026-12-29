@@ -231,7 +231,7 @@ internal class TreatmentHolder
     {
 
         string information = title + " (" + space.character +
-                ") " + description + Environment.NewLine;
+                ") " + description;
         return information;
     }
 

@@ -1,3 +1,4 @@
 [*.cs]
+dotnet_diagnostic.RCS1169.severity = silent
+dotnet_diagnostic.IDE0044.severity = silent
 dotnet_diagnostic.CA1822.severity = silent
-dotnet_diagnostic.RCS1179.severity = silent

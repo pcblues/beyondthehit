@@ -59,7 +59,7 @@ internal static class TreatmentCharacter
 {
     internal static string Bandage => "B";
     internal static string Gauze => "G";
-    internal static string Torniquet => "T";
+    internal static string Tourniquet => "T";
     internal static string Antibiotics => "A";
     internal static string Antiseptic => "S";
     internal static string Defib => "D";

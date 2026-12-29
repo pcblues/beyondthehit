@@ -112,23 +112,22 @@ internal class Game
     // Update the last version of objects we want to use for reporting
     void UpdateLastGameObjects()
     {
-        // TODO we should make these function calls to keep the last objects private
         // Player
-        player.lastPlayer = (Player)MemberwiseClone();
+        player.UpdateLast();
 
         // Patient
-        patient.lastPatient = (Patient)MemberwiseClone();
+        patient.UpdateLast();
 
         // BodyParts
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
-            bodyPart.lastBodyPart = (BodyPart)MemberwiseClone();
+            bodyPart.UpdateLast();
         }
 
         // Treatments
         foreach (Treatment treatment in treatments)
         {
-            treatment.lastTreatment = (Treatment)MemberwiseClone();
+            treatment.UpdateLast();
         }
 
     }
@@ -771,7 +770,7 @@ internal class Game
                 Environment.NewLine + Environment.NewLine;
             information += spacer + spacer + "Bandage:           B" + Environment.NewLine;
             information += spacer + spacer + "Gauze:             G" + Environment.NewLine;
-            information += spacer + spacer + "Torniquet:         T" + Environment.NewLine;
+            information += spacer + spacer + "Tourniquet:        T" + Environment.NewLine;
             information += spacer + spacer + "Antibiotics:       A" + Environment.NewLine;
             information += spacer + spacer + "Antiseptic:        S" + Environment.NewLine;
             information += spacer + spacer + "Defib:             D" + Environment.NewLine;
@@ -874,11 +873,25 @@ internal class Game
         string information = "";
         information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;
         information += $"Game Turn:          {gameTurn}" + Environment.NewLine;
+        // TODO Should return from a player function like GameTurnInformation()
+        information += $"Player Exhaustion:  {player.exhaustion}";
+        string exhaustionChangeText = "";
+        if (player.lastPlayer != null)
+        {
+            // TODO Put into own helper function?
+            exhaustionChangeText = " (no change)";
+            int exhaustionChange = player.exhaustion - player.lastPlayer.exhaustion;
+            if (exhaustionChange != 0)
+            {
+                exhaustionChangeText = $" ({exhaustionChange})";
+            }
+        }
+        information += exhaustionChangeText + Environment.NewLine;
         information += "Player Position:    " + player.spacex + "," +
                     player.spacey + Environment.NewLine;
         information += "Player Facing:      " + player.targetx + "," + player.targety +
                     " - " + GetSpaceDescriptionShort(player.targetx, player.targety);
-        information += "Treatment:          " + player.targetx + "," + player.targety +
+        information += "Facing Treatment:   " + player.targetx + "," + player.targety +
                     " - " + GetSpaceDescriptionTopTreatment(player.targetx, player.targety);
         if (player.holding.Count > 0)
         {
@@ -949,7 +962,7 @@ internal class Game
 
 		/* Chair affects Player */
 		// Exhaustion
-		if (player.isSitting && player.exhaustion >= 0)
+		if (player.isSitting && player.exhaustion > 0)
 		{
 			player.exhaustion--;
 		}

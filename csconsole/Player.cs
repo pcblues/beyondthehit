@@ -10,7 +10,7 @@ internal class Player
     internal string playerChar = PlayerCharacter.PlayerRight; // initial facing
     internal List<Treatment> holding = [];
     internal int holdingCapacity = 1;
-    internal double exhaustion;
+    internal int exhaustion;
     internal bool isSitting;
 
     internal Player? lastPlayer;
@@ -25,6 +25,11 @@ internal class Player
         lastSpacex = spacex;
         lastSpacey = spacey;
         exhaustion = 0;
+    }
+
+    internal void UpdateLast()
+    {
+        lastPlayer = (Player)MemberwiseClone();
     }
 
     internal string GetInformation(string spacer)

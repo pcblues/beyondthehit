@@ -63,7 +63,7 @@ internal class TreatmentType
             treatmentTypeType = TreatmentTypeType.Tourniquet;
             title = "Tourniquet";
             description = "Apply to limbs to cut blood supply.";
-            character = TreatmentCharacter.Torniquet;
+            character = TreatmentCharacter.Tourniquet;
 			rechargeTime = 0;
 			// todo: make tourniquet get dirty?
             effectiveTime = -1;
@@ -144,11 +144,10 @@ internal class Treatment
 	internal int rechargeTimeLeft = 0;
     internal int effectiveTimeLeft = 0;
 
-    internal Treatment? lastTreatment;
-
-
+    Treatment? lastTreatment;
     internal TreatmentType treatmentType;
 
+    
     internal Treatment(TreatmentTypeType treatmentTypeType)
     {
         // Set defaults
@@ -185,6 +184,12 @@ internal class Treatment
             effectiveTimeLeft = 0;
         }
     }
+
+    internal void UpdateLast()
+    {
+        lastTreatment = (Treatment)MemberwiseClone();
+    }
+
 
     // do we need these if they are carried by player, bodypart, treatmentholder?
     //internal BoardSpace space = new();

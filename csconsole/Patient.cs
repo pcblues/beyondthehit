@@ -70,7 +70,7 @@ internal class Patient
     internal int heartAttackProbability;
     internal List<BodyPart> bodyParts = [];
 
-    internal Patient? lastPatient;
+    Patient? lastPatient;
 
     internal Patient()
     {
@@ -94,6 +94,10 @@ internal class Patient
 
     }
 
+    internal void UpdateLast()
+    {
+        lastPatient = (Patient)MemberwiseClone();
+    }
 
     internal string PatientStatus()
     {
@@ -169,6 +173,7 @@ internal class InjuryType
 }
 
 
+// TODO Put this in its own file
 internal class BodyPart
 {
 
@@ -197,22 +202,8 @@ internal class BodyPart
     // define the treatments that a body part accepts
     internal List<TreatmentType> holds = [];
 
-    internal BodyPart? lastBodyPart;
+    BodyPart? lastBodyPart;
 
-
-    string BodyPartString(string spacer)
-    {
-        return
-            spacer + spacer + "Health: " + health.ToString() + "\n" +
-            spacer + spacer + "Is Alive: " + isAlive.ToString() + "\n" +
-            spacer + spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
-            spacer + spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
-            spacer + spacer + "Is Infected: " + isInfected.ToString() + "\n" +
-            spacer + spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
-            spacer + spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
-            spacer + spacer + "Infection Base Probability: " + injuryType.InfectionBaseProbability.ToString() + "\n" +
-            spacer + spacer + "Bleeding Base Probability: " + injuryType.BleedingBaseProbability.ToString();
-    }
 
     internal BodyPart(BodyPartType bpType)
     {
@@ -323,6 +314,26 @@ internal class BodyPart
         }
 
     }
+
+    internal void UpdateLast()
+    {
+        lastBodyPart = (BodyPart)MemberwiseClone();
+    }
+
+    string BodyPartString(string spacer)
+    {
+        return
+            spacer + spacer + "Health: " + health.ToString() + "\n" +
+            spacer + spacer + "Is Alive: " + isAlive.ToString() + "\n" +
+            spacer + spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
+            spacer + spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
+            spacer + spacer + "Is Infected: " + isInfected.ToString() + "\n" +
+            spacer + spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
+            spacer + spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
+            spacer + spacer + "Infection Base Probability: " + injuryType.InfectionBaseProbability.ToString() + "\n" +
+            spacer + spacer + "Bleeding Base Probability: " + injuryType.BleedingBaseProbability.ToString();
+    }
+
     internal string GetInformation(string spacer)
     {
         string information = "";

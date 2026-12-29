@@ -5,7 +5,13 @@ namespace beyondthehit;
 
 internal static class Helper
 {
-     internal static string GetChangeAmount(int thisAmount, int lastAmount, bool lastNull )
+    internal static int Roll100()
+    {
+        Random rand = new();
+        return rand.Next(101);
+    }
+
+    internal static string GetChangeAmount(int thisAmount, int lastAmount, bool lastNull )
     {
         /* 
             Usage:

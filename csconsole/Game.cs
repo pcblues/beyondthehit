@@ -1036,8 +1036,7 @@ internal class Game
             if (doNewBleedCheck && !bodyPart.isBleeding)
             {
                 // modify change of bleeding based on remaining effectiveness
-                Random rand = new();
-                int bleedChance = rand.Next(101);
+                int bleedChance = Helper.Roll100();
                 if (bleedChance <= bleedingProbability)
                 {
                     bodyPart.isBleeding = true;
@@ -1108,13 +1107,13 @@ internal class Game
             if (bodyPart.holding.Count > 0)
             {
                 Treatment treatment = bodyPart.holding[0];
-                TreatmentType treatmentType = treatment.treatmentType;
-                InjuryType injuryType = bodyPart.injuryType;
 				// Defibrillator
                 if (treatment.treatmentType.TreatmentTypeType is TreatmentTypeType.Defibrillator)
                 {
                     // if effective, start heart
+                    patient.havingHeartAttack = false;
                     patient.heartRate = PatientConstants.DefaultHeartRate;
+                    patient.bloodPressure = PatientConstants.DefaultBloodPressure;
                 }
             }
         }
@@ -1126,26 +1125,55 @@ internal class Game
             if (bodyPart.holding.Count > 0)
             {
                 Treatment treatment = bodyPart.holding[0];
-                TreatmentType treatmentType = treatment.treatmentType;
-                InjuryType injuryType = bodyPart.injuryType;
+                // Treatment in use 
+                if (treatment.treatmentType.EffectiveTime > 0 &&
+                    treatment.effectiveTimeLeft > 0)
+                {
+                    treatment.effectiveTimeLeft--;
+                }
+
+
             }
         }
 
         /* Patient affects Patient */
 
-        // Heart Attack 
-        // Blood Pressure to 0
-        // Heart Rate to 0
+        // Heart Attack
+        int modifyHeartAttackProbability = 
+            patient.bloodPressure < PatientConstants.LowBloodPressure ? 
+            PatientConstants.LowBloodPressure - patient.bloodPressure : 0;
+        int actualHeartAttackProbability = 
+            patient.heartAttackProbability + modifyHeartAttackProbability;
+        if (Helper.Roll100() <= actualHeartAttackProbability)
+        {
+            patient.havingHeartAttack = true;
+            patient.heartRate = 0;
+            patient.bloodPressure = 0;
+        }
 
         // Blood Pressure reduces Brain Oxygen
+        if (patient.bloodPressure == 0)
+        {
+            patient.brainOxygen -= PatientConstants.LoseBrainOxygen;
+        }
+        else
+        {
+            patient.brainOxygen ++;
+        }
 
+        if (patient.brainOxygen < PatientConstants.LackOfOxygen)
+        {
+            if (patient.brainFunction != BrainFunction.Dead)
+            {
+                patient.brainFunction = Patient.GetNextBrainFunction(patient.brainFunction);
+            }
+        }
 
         /* Player affects Player  */
         // Exhaustion handled already 
 
         /* Patient affects Game */
-        // Brain Function 0? Dead
-        if (patient.brainFunction == 0)
+        if (patient.brainFunction == BrainFunction.Dead)
         {
             gameOver = true;
         }
@@ -1156,6 +1184,7 @@ internal class Game
             gameTurn++;
         }
     }
+
 
     void GameReport()
     {

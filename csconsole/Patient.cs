@@ -1,6 +1,7 @@
 // File: Patient.cs
 // Author: 	Mark Osborne
 
+using static beyondthehit.BoardCharacter;
 namespace beyondthehit;
 
 enum InjuryTypeType
@@ -22,19 +23,31 @@ enum BodyPartType
     Heart,
 }
 
+enum BrainFunction
+{
+    Unconscious,
+    WillNotSmell,
+    WillNotWalk,
+    WillNotTalk,
+    HeavyBrainDamage,
+    Vegetable,
+    Dead
+}
+
 internal static class PatientConstants
 {
 
     // start values 
     internal static int DefaultBodyTemperature = 37;
     internal static int DefaultBloodPressure = 50;
-    internal static int DefaultBrainFunction = 80;
+    internal static BrainFunction DefaultBrainFunction = BrainFunction.Unconscious;
     internal static int DefaultBrainOxygen = 80;
     internal static int DefaultHeartRate = 50;
     internal static bool DefaultHasAntibiotic = false;
     internal static int DefaultAntibioticTimer = 0;
     internal static bool DefaultHasDefib = false;
     internal static int DefaultHeartAttackProbability = 10;
+    internal static bool DefaultHavingHeartAttack = false;
 
 
     // start positions
@@ -53,6 +66,11 @@ internal static class PatientConstants
     internal static int Heartx => 4;
     internal static int Hearty => 4;
 
+    // critical values
+    internal static int LackOfOxygen = 20;
+    internal static int LowBloodPressure = 20;
+    internal static int LoseBrainOxygen = 5;
+
 }
 
 internal class Patient
@@ -61,13 +79,15 @@ internal class Patient
 
     internal int bodyTemperature;
     internal int bloodPressure;
-    internal int brainFunction;
+    internal BrainFunction brainFunction;
     internal int brainOxygen;
     internal int heartRate;
     internal bool hasAntibiotic;
     internal int antibioticTimer;
     internal bool hasDefib;
     internal int heartAttackProbability;
+
+    internal bool havingHeartAttack;
     internal List<BodyPart> bodyParts = [];
 
     Patient? lastPatient;
@@ -83,6 +103,7 @@ internal class Patient
         antibioticTimer = PatientConstants.DefaultAntibioticTimer;
         hasDefib = PatientConstants.DefaultHasDefib;
         heartAttackProbability = PatientConstants.DefaultHeartAttackProbability;
+        havingHeartAttack = PatientConstants.DefaultHavingHeartAttack;
 
         // Add body parts
         bodyParts.Add(new BodyPart(BodyPartType.ArmLeft));
@@ -105,7 +126,7 @@ internal class Patient
         return
             "Body Temperature: " + bodyTemperature.ToString() + "\n" +
             "Blood Pressure: " + bloodPressure.ToString() + "\n" +
-            "Brain Function: " + brainFunction.ToString() + "\n" +
+            "Brain Function: " + DescribeBrainFunction(brainFunction) + "\n" +
             "Brain Oxygen: " + brainOxygen.ToString() + "\n" +
             "Heart Rate: " + heartRate.ToString() + "\n" +
             "Has Antibiotic: " + hasAntibiotic.ToString() + "\n" +
@@ -113,6 +134,34 @@ internal class Patient
             "Has Defib: " + hasDefib.ToString() + "\n" +
             "Heart Attack Probability: " + heartAttackProbability.ToString();
     }
+
+    internal static string DescribeBrainFunction(BrainFunction brainFunction) =>
+        brainFunction switch
+    {
+        BrainFunction.Unconscious => "Unconscious",
+        BrainFunction.WillNotSmell => "Will Not Smell Again",
+        BrainFunction.WillNotWalk => "Will Not Walk Again",
+        BrainFunction.WillNotTalk => "Will Not Talk Again",
+        BrainFunction.HeavyBrainDamage => "Heavily Brain-Damaged",
+        BrainFunction.Vegetable => "Persistent Vegetative State",
+        BrainFunction.Dead => "Dead",
+        _ => throw new ArgumentOutOfRangeException(nameof(brainFunction))
+    };
+
+    internal static BrainFunction GetNextBrainFunction(BrainFunction brainFunction) =>
+        brainFunction switch
+    {
+        BrainFunction.Unconscious => BrainFunction.WillNotSmell,
+        BrainFunction.WillNotSmell => BrainFunction.WillNotWalk,
+        BrainFunction.WillNotWalk => BrainFunction.WillNotTalk,
+        BrainFunction.WillNotTalk => BrainFunction.HeavyBrainDamage,
+        BrainFunction.HeavyBrainDamage => BrainFunction.Vegetable,
+        BrainFunction.Vegetable => BrainFunction.Dead,
+        _ => throw new ArgumentOutOfRangeException($"{brainFunction}")
+    };
+
+
+
     internal string GetInformation()
     {
         string information = "";

@@ -1114,6 +1114,7 @@ internal class Game
                 if (treatment.treatmentType.TreatmentTypeType is TreatmentTypeType.Defibrillator)
                 {
                     // if effective, start heart
+                    patient.heartRate = PatientConstants.DefaultHeartRate;
                 }
             }
         }

@@ -65,12 +65,12 @@ internal class TreatmentType
             description = "Apply to limbs to cut blood supply.";
             character = TreatmentCharacter.Tourniquet;
 			rechargeTime = 0;
-            effectiveTime = 5;
+            effectiveTime = 0;
             maxExhaustion = 7;
             exhaustsBy = 3;
             bodyPartDamage = 5;
             bleedStopper = true;
-			rechargeAction = "Wash";
+			rechargeAction = "No";
         }
         else if (treatmentType == TreatmentTypeType.Bandage)
         {

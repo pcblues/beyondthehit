@@ -30,7 +30,7 @@ internal static class PatientConstants
     internal static int DefaultBloodPressure = 50;
     internal static int DefaultBrainFunction = 80;
     internal static int DefaultBrainOxygen = 80;
-    internal static int DefaultHeartRate = 70;
+    internal static int DefaultHeartRate = 50;
     internal static bool DefaultHasAntibiotic = false;
     internal static int DefaultAntibioticTimer = 0;
     internal static bool DefaultHasDefib = false;

@@ -23,6 +23,12 @@ internal class TreatmentType
 	internal int ExhaustsBy { get => exhaustsBy; }
 	internal string RechargeAction {get => rechargeAction;}
 
+	internal TreatmentTypeType TreatmentTypeType{get => treatmentTypeType;}
+    internal string Title{get => title;}
+    internal string Description{get => description;}
+    internal string Character{get => character;}
+
+	
     int rechargeTime = 0;
     int maxExhaustion = 10000;
     int effectiveTime = 0;
@@ -30,12 +36,12 @@ internal class TreatmentType
     string rechargeAction = "";
 
 
-    internal TreatmentTypeType treatmentTypeType;
-    internal string title;
-    internal string description;
-    internal string character;
+    TreatmentTypeType treatmentTypeType;
+    string title;
+    string description;
+    string character;
     // TODO: does it stop injury getting worse?
-    internal int treatmentStem;
+    int treatmentStem;
 
     
     internal TreatmentType()
@@ -192,17 +198,17 @@ internal class Treatment
 
     internal string GetInformationShort(string spacer)
     {
-        string information = spacer + treatmentType.title +
-            " (" + treatmentType.character + ") " +
-            treatmentType.description;
+        string information = spacer + treatmentType.Title +
+            " (" + treatmentType.Character + ") " +
+            treatmentType.Description;
         return information;
     }
 
     internal string GetInformation(string spacer)
     {
-        string information = spacer + treatmentType.title +
-            " (" + treatmentType.character + ") " +
-            treatmentType.description + Environment.NewLine;
+        string information = spacer + treatmentType.Title +
+            " (" + treatmentType.Character + ") " +
+            treatmentType.Description + Environment.NewLine;
 		// TODO: show information depending on whether treatment is recharged or refilled or not
 		information += spacer + spacer + 
 			$"{treatmentType.RechargeAction} Time: {rechargeTimeLeft}/{treatmentType.RechargeTime}" + 

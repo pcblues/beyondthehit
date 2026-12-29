@@ -61,7 +61,7 @@ internal class Screen
                 foreach (Treatment treatment in bodyPart.holding)
                 {
                     dboard[bodyPart.startx, bodyPart.starty] =
-                    treatment.treatmentType.character;
+                    treatment.treatmentType.Character;
                 }
 
             }
@@ -76,7 +76,7 @@ internal class Screen
                 foreach (Treatment treatment in treatmentHolder.holding)
                 {
                     dboard[treatmentHolder.startx, treatmentHolder.starty] =
-                    treatment.treatmentType.character;
+                    treatment.treatmentType.Character;
                 }
 
             }
@@ -95,7 +95,7 @@ internal class Screen
             foreach (Treatment treatment in game.player.holding)
             {
                 dboard[game.player.targetx, game.player.targety] =
-            treatment.treatmentType.character;
+            treatment.treatmentType.Character;
             }
         }
 

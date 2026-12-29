@@ -135,7 +135,7 @@ internal class Game
         {
             // assume player only holds one treatment
             treatment = player.holding[^1];
-            lastPlayerActionStatus = "You can't put the " + treatment.treatmentType.title + " there.";
+            lastPlayerActionStatus = "You can't put the " + treatment.treatmentType.Title + " there.";
             // process the passing from player to target (treatment holders or body parts only)
             foreach (TreatmentHolder treatmentHolder in treatmentHolders)
             {
@@ -149,7 +149,7 @@ internal class Game
                         bool canAccept = false;
                         foreach (TreatmentType treatmentType in treatmentHolder.holds)
                         {
-                            if (treatmentType.treatmentTypeType == treatment.treatmentType.treatmentTypeType)
+                            if (treatmentType.TreatmentTypeType == treatment.treatmentType.TreatmentTypeType)
                             {
                                 canAccept = true;
                             }
@@ -161,7 +161,7 @@ internal class Game
                             {
                                 player.holding.Remove(treatment);
                                 treatmentHolder.holding.Add(treatment);
-                                lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
+                                lastPlayerActionStatus = "Put " + treatment.treatmentType.Title +
                                 treatmentHolder.putAdjective + treatmentHolder.title;
                                 countingTurn = true;
 								player.exhaustion += treatmentHolder.exhaustsBy;
@@ -169,12 +169,14 @@ internal class Game
                             else
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
-                                $" Sit down and wait to get your exhaustion under {treatmentHolder.maxExhaustion + 1}";
+                                " Sit down and wait to get your exhaustion under " +
+                                $"{ treatmentHolder.maxExhaustion + 1}";
 							}
                         }
                         else
                         {
-                            lastPlayerActionStatus = "You can't put a " + treatment.treatmentType.title + " there.";
+                            lastPlayerActionStatus = "You can't put a " + 
+                            treatment.treatmentType.Title + " there.";
                         }
                     }
                     else
@@ -196,7 +198,8 @@ internal class Game
                         bool canAccept = false;
                         foreach (TreatmentType treatmentType in bodyPart.holds)
                         {
-                            if (treatmentType.treatmentTypeType == treatment.treatmentType.treatmentTypeType)
+                            if (treatmentType.TreatmentTypeType == 
+                                treatment.treatmentType.TreatmentTypeType)
                             {
                                 canAccept = true;
                             }
@@ -210,7 +213,7 @@ internal class Game
                                 bodyPart.holding.Add(treatment);
                                 countingTurn = true;
                                 // TODO: fix adjectives based on treatmentholder?
-                                lastPlayerActionStatus = "Put " + treatment.treatmentType.title +
+                                lastPlayerActionStatus = "Put " + treatment.treatmentType.Title +
                                 " on " + bodyPart.title;
     							player.exhaustion += treatment.treatmentType.ExhaustsBy;
                         }
@@ -223,7 +226,8 @@ internal class Game
                         }
                         else
                         {
-                            lastPlayerActionStatus = "You can't put a " + treatment.treatmentType.title + " there.";
+                            lastPlayerActionStatus = "You can't put a " + 
+                            treatment.treatmentType.Title + " there.";
                         }
                     }
                     else
@@ -259,7 +263,7 @@ internal class Game
                             treatmentHolder.holding.Remove(treatment);
                             player.holding.Add(treatment);
                             lastPlayerActionStatus = "Picked up " +
-                            treatment.treatmentType.title + " from " + treatmentHolder.title;
+                            treatment.treatmentType.Title + " from " + treatmentHolder.title;
                         }
                     }
                 }
@@ -274,7 +278,7 @@ internal class Game
                             treatment = bodyPart.holding[^1];
                             bodyPart.holding.Remove(treatment);
                             player.holding.Add(treatment);
-                            lastPlayerActionStatus = "Removed " + treatment.treatmentType.title +
+                            lastPlayerActionStatus = "Removed " + treatment.treatmentType.Title +
                             " from " + bodyPart.title;
                         }
                     }
@@ -334,7 +338,8 @@ internal class Game
 
                 if (mightmove)
                 {
-                    // update lastSpacex even if no move to show when stationary, like a pad of paper
+                    // update lastSpacex even if no move to show when stationary, 
+                    // like a pad of paper
                     player.lastSpacex = player.spacex;
                     player.lastSpacey = player.spacey;
 
@@ -353,7 +358,8 @@ internal class Game
 
                         // Cycle the treatments
                         // Only do this if you didn't move or change direction from last time 
-                        bool moved = (player.spacex != player.lastSpacex) || (player.spacey != player.lastSpacey);
+                        bool moved = (player.spacex != player.lastSpacex) ||
+                            (player.spacey != player.lastSpacey);
 
                         // get the target space
                         int targetx = player.spacex + possiblex;
@@ -388,7 +394,8 @@ internal class Game
                             // if more than one holding, remove the bottom and add to the top
                             foreach (TreatmentHolder treatmentHolder in treatmentHolders)
                             {
-                                if ((treatmentHolder.startx == targetx) && (treatmentHolder.starty == targety))
+                                if ((treatmentHolder.startx == targetx) &&
+                                    (treatmentHolder.starty == targety))
                                 {
                                     if (treatmentHolder.holding.Count > 1)
                                     {
@@ -675,7 +682,7 @@ internal class Game
                 foreach (Treatment treatment in bodyPart.holding)
                 {
                     desc = desc +
-                    treatment.treatmentType.description +
+                    treatment.treatmentType.Description +
                     Environment.NewLine;
                 }
             }
@@ -706,19 +713,22 @@ internal class Game
             information += spacer + spacer + "Leg:               / \\" + Environment.NewLine;
             information += spacer + spacer + "Heart:             &" + Environment.NewLine;
             information += spacer + spacer + "Stomach:           o" + Environment.NewLine;
-            information += Environment.NewLine + spacer + "TREATMENT HOLDERS: " + Environment.NewLine;
+            information += Environment.NewLine + spacer + "TREATMENT HOLDERS: " + 
+                Environment.NewLine;
             information += spacer + spacer + "Bench:             =" + Environment.NewLine;
             information += spacer + spacer + "Microwave:         m" + Environment.NewLine;
             information += spacer + spacer + "Sink:              s" + Environment.NewLine;
             information += spacer + spacer + "Treatment Area:    1 2 3 4" + Environment.NewLine;
-            information += Environment.NewLine + spacer + "TREATMENTS: " + Environment.NewLine + Environment.NewLine;
+            information += Environment.NewLine + spacer + "TREATMENTS: " + 
+                Environment.NewLine + Environment.NewLine;
             information += spacer + spacer + "Bandage:           B" + Environment.NewLine;
             information += spacer + spacer + "Gauze:             G" + Environment.NewLine;
             information += spacer + spacer + "Torniquet:         T" + Environment.NewLine;
             information += spacer + spacer + "Antibiotics:       A" + Environment.NewLine;
             information += spacer + spacer + "Antiseptic:        S" + Environment.NewLine;
             information += spacer + spacer + "Defib:             D" + Environment.NewLine;
-            information += Environment.NewLine + spacer + "PLAYER: " + Environment.NewLine + Environment.NewLine;
+            information += Environment.NewLine + spacer + "PLAYER: " + Environment.NewLine +
+                Environment.NewLine;
             information += spacer + spacer + "Player:            < > ^ v" + Environment.NewLine;
             information += Environment.NewLine + Environment.NewLine;
 
@@ -871,7 +881,8 @@ internal class Game
                 if (treatmentHolder.holding.Count > 1)
                 {
 					Treatment treatment = treatmentHolder.holding[0];
-					if (treatment.treatmentType.treatmentTypeType is TreatmentTypeType.Defibrillator)
+                    if (treatment.treatmentType.TreatmentTypeType 
+                        is TreatmentTypeType.Defibrillator)
 					{
 						if (treatment.rechargeTimeLeft > 0)
 						{
@@ -908,7 +919,7 @@ internal class Game
                 TreatmentType treatmentType = treatment.treatmentType;
 				InjuryType injuryType = bodyPart.injuryType;
 				// Bandage/Gauze
-				//if (treatment.treatmentType)
+				// if (treatment.treatmentType.TreatmentTypeType )
 				// Defibrillator
 				// Tourniquet
             }

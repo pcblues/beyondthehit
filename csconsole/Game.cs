@@ -908,7 +908,7 @@ internal class Game
 
 
 
-        /* Patient-BodyPart-Treament affects BodyPart */
+        /* Patient-BodyPart-Treatment affects BodyPart */
 
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
@@ -919,14 +919,31 @@ internal class Game
                 TreatmentType treatmentType = treatment.treatmentType;
 				InjuryType injuryType = bodyPart.injuryType;
 				// Bandage/Gauze
-				// if (treatment.treatmentType.TreatmentTypeType )
-				// Defibrillator
-				// Tourniquet
+                if (treatment.treatmentType.TreatmentTypeType is 
+                    TreatmentTypeType.Bandage or TreatmentTypeType.Gauze)
+                {
+                    // if effective, block bleeding
+                    if (treatment.effectiveTimeLeft > 0)
+                    {
+                        bodyPart.isBleeding = false;
+                    }
+                }
+                // Tourniquet
+                if (treatment.treatmentType.TreatmentTypeType is TreatmentTypeType.Tourniquet)
+                {
+                    // if effective, block bleeding, damage body part
+                    if (treatment.effectiveTimeLeft > 0)
+                    {
+                        bodyPart.isBleeding = false;
+                        bodyPart.health -= treatment.treatmentType.BodyPartDamage;
+                    }
+                }
+                
             }
         }
 
 
-        /* Patient-BodyPart-Treament affects Treatment */
+        /* Patient-BodyPart affects BodyPart */
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
             // assume only one treatment per bodypart?
@@ -936,6 +953,8 @@ internal class Game
                 TreatmentType treatmentType = treatment.treatmentType;
                 InjuryType injuryType = bodyPart.injuryType;
             }
+        // Start Bleeding
+        // Start being Infected
         }
 
 
@@ -952,23 +971,6 @@ internal class Game
             }
         }
 
-        /* Patient-BodyPart affects BodyPart */
-
-        foreach (BodyPart bodyPart in patient.bodyParts)
-        {
-            // assume only one treatment per bodypart?
-            if (bodyPart.holding.Count > 0)
-            {
-                Treatment treatment = bodyPart.holding[0];
-                TreatmentType treatmentType = treatment.treatmentType;
-                InjuryType injuryType = bodyPart.injuryType;
-            }
-        }
-        // We want impact of this to start next turn so treatment has a chance to work
-        // at least once
-
-        // Start Bleeding
-        // Start being Infected
 
         /* Patient-BodyPart-Treatment affects Patient */
 
@@ -980,10 +982,25 @@ internal class Game
                 Treatment treatment = bodyPart.holding[0];
                 TreatmentType treatmentType = treatment.treatmentType;
                 InjuryType injuryType = bodyPart.injuryType;
+				// Defibrillator
+                if (treatment.treatmentType.TreatmentTypeType is TreatmentTypeType.Defibrillator)
+                {
+                    // if effective, start heart
+                }
             }
         }
 
-        // Defib 
+        /* Patient-BodyPart-Treament affects Treatment */
+        foreach (BodyPart bodyPart in patient.bodyParts)
+        {
+            // assume only one treatment per bodypart?
+            if (bodyPart.holding.Count > 0)
+            {
+                Treatment treatment = bodyPart.holding[0];
+                TreatmentType treatmentType = treatment.treatmentType;
+                InjuryType injuryType = bodyPart.injuryType;
+            }
+        }
 
         /* Patient affects Patient */
 
@@ -995,7 +1012,7 @@ internal class Game
 
 
         /* Player affects Player  */
-        // Exhaustion
+        // Exhaustion handled already 
 
         /* Patient affects Game */
         // Brain Function 0? Dead

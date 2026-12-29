@@ -26,7 +26,8 @@ internal class TreatmentType
 	internal TreatmentTypeType TreatmentTypeType{get => treatmentTypeType;}
     internal string Title{get => title;}
     internal string Description{get => description;}
-    internal string Character{get => character;}
+    internal string Character { get => character; }
+    internal int BodyPartDamage { get => bodyPartDamage;}
 
 	
     int rechargeTime = 0;
@@ -34,6 +35,7 @@ internal class TreatmentType
     int effectiveTime = 0;
     int exhaustsBy = 0;
     string rechargeAction = "";
+    int bodyPartDamage = 0;
 
 
     TreatmentTypeType treatmentTypeType;
@@ -69,7 +71,8 @@ internal class TreatmentType
 			// todo: make tourniquet get dirty?
             effectiveTime = -1;
             maxExhaustion = 7;
-			exhaustsBy = 3;
+            exhaustsBy = 3;
+            bodyPartDamage = 5;
         }
         else if (treatmentType == TreatmentTypeType.Bandage)
         {

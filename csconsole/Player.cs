@@ -44,28 +44,44 @@ internal class Player
             information += Environment.NewLine;
         }
 
-        information+= $"Player Exhaustion:  {exhaustion}";
-        string exhaustionChangeText = "";
-        if (lastPlayer != null)
-        {
-            // TODO Put into own helper function?
-            exhaustionChangeText = " (no change)";
-            int exhaustionChange = exhaustion - lastPlayer.exhaustion;
-            string exhaustionChangeSign = "";
-            if (exhaustionChange > 0)
-            {
-                exhaustionChangeSign = "+";
-            }
-            if (exhaustionChange != 0)
-            {
-                exhaustionChangeText = $" ({exhaustionChangeSign}{exhaustionChange})";
-            }
-        }
-        information += exhaustionChangeText;
+        information += $"Player Exhaustion:  {exhaustion}";
+
+        information += GetChangeAmount(
+            exhaustion,
+            lastPlayer == null ? exhaustion : lastPlayer.exhaustion,
+            lastPlayer == null);
 
         return information;
     }
 
+    internal string GetChangeAmount(int thisAmount, int lastAmount, bool lastNull )
+    {
+        /* 
+            Usage:
+            
+            information += GetChangeAmount(
+            exhaustion,
+            lastPlayer == null ? exhaustion : lastPlayer.exhaustion,
+            lastPlayer == null);
+         */
+
+        string changeText = "";
+        if (!lastNull)
+        {
+            changeText = " (no change)";
+            int change = thisAmount - lastAmount;
+            string changeSign = "";
+            if (change > 0)
+            {
+                changeSign = "+";
+            }
+            if (change != 0)
+            {
+                changeText = $" ({changeSign}{change})";
+            }
+        }
+        return changeText;
+    }
 }
 
 

@@ -247,7 +247,7 @@ internal class Game
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
                                 " Sit down and wait to get your exhaustion under" +
-                                $" {treatment.treatmentType.MaxExhaustion + 1}";
+                                $" {treatment.treatmentType.MaxExhaustion + 1}.";
                             }
                         }
                         else

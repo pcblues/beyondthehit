@@ -122,11 +122,21 @@ internal class Patient
 
 internal class InjuryType
 {
+    internal int BleedRate { get => bleedRate;}
+    internal int InfectionRate { get => infectionRate;}
+    internal int InfectionBaseProbability { get => infectionBaseProbability;}
+    internal int BleedingBaseProbability { get => bleedingBaseProbability;}
+    internal string Description { get => description;}
+    internal double UntreatedDamage { get => untreatedDamage;}
 
 
-
-    internal string description = "";
-    internal double untreatedDamage = 0;
+    // note currently same for each type of injury
+    int bleedRate = 50;
+    int infectionRate = 10;
+    int infectionBaseProbability = 10;
+    int bleedingBaseProbability = 10;
+    string description = "";
+    double untreatedDamage = 0;
 
 
     internal InjuryType(InjuryTypeType injuryType)
@@ -177,15 +187,11 @@ internal class BodyPart
     internal InjuryType injuryType;
     internal int startx;
     internal int starty;
-    internal double health = 50;
+    internal int health = 50;
     internal bool isAlive = true;
     internal bool isBleeding = true;
     internal bool isTourniqued = false;
     internal bool isInfected = false;
-    internal double bleedRate = 50;
-    internal double infectionRate = 10;
-    internal double infectionBaseProbability = 10;
-    internal double bleedingBaseProbability = 10;
     internal List<Treatment> holding = [];
     internal int holdingCapacity = 1;
 
@@ -201,10 +207,10 @@ internal class BodyPart
             spacer + spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
             spacer + spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
             spacer + spacer + "Is Infected: " + isInfected.ToString() + "\n" +
-            spacer + spacer + "Bleed Rate: " + bleedRate.ToString() + "\n" +
-            spacer + spacer + "Infection Rate: " + infectionRate.ToString() + "\n" +
-            spacer + spacer + "Infection Base Probability: " + infectionBaseProbability.ToString() + "\n" +
-            spacer + spacer + "Bleeding Base Probability: " + bleedingBaseProbability.ToString();
+            spacer + spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
+            spacer + spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
+            spacer + spacer + "Infection Base Probability: " + injuryType.InfectionBaseProbability.ToString() + "\n" +
+            spacer + spacer + "Bleeding Base Probability: " + injuryType.BleedingBaseProbability.ToString();
     }
 
     internal BodyPart(BodyPartType bpType)
@@ -218,7 +224,7 @@ internal class BodyPart
             title = "Stomach";
             injuryType = new InjuryType(InjuryTypeType.Puncture);
             space.character = BoardCharacter.Stomach;
-            space.description = title + " - " + injuryType.description;
+            space.description = title + " - " + injuryType.Description;
             space.spaceType = SpaceType.Stomach;
             startx = PatientConstants.Stomachx;
             starty = PatientConstants.Stomachy;
@@ -248,7 +254,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.Gash);
             space.character = BoardCharacter.ArmLeft;
             title = "Left Arm";
-            space.description = title + " - " + injuryType.description;
+            space.description = title + " - " + injuryType.Description;
             space.spaceType = SpaceType.ArmLeft;
             startx = PatientConstants.ArmLeftx;
             starty = PatientConstants.ArmLefty;
@@ -266,7 +272,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.Gash);
             space.character = BoardCharacter.ArmRight;
             title = "Right Arm";
-            space.description = title + " - " + injuryType.description;
+            space.description = title + " - " + injuryType.Description;
             space.spaceType = SpaceType.ArmRight;
 
             startx = PatientConstants.ArmRightx;
@@ -285,7 +291,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.CompoundFracture);
             space.character = BoardCharacter.LegLeft;
             title = "Left Leg";
-            space.description = title + " - " + injuryType.description;
+            space.description = title + " - " + injuryType.Description;
             space.spaceType = SpaceType.LegLeft;
             startx = PatientConstants.LegLeftx;
             starty = PatientConstants.LegLefty;
@@ -303,7 +309,7 @@ internal class BodyPart
             injuryType = new InjuryType(InjuryTypeType.Gash);
             space.character = BoardCharacter.LegRight;
             title = "Right Leg";
-            space.description = title + " - " + injuryType.description;
+            space.description = title + " - " + injuryType.Description;
             space.spaceType = SpaceType.LegRight;
             startx = PatientConstants.LegRightx;
             starty = PatientConstants.LegRighty;

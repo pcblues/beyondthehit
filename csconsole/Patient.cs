@@ -120,17 +120,20 @@ internal class Patient
         lastPatient = (Patient)MemberwiseClone();
     }
 
-    internal string PatientStatus()
+    internal string PatientStatus(GameLevel gameLevel)
     {
+        string level2Info = gameLevel == GameLevel.Level2 ?
+            "Body Temperature: " + bodyTemperature.ToString() + "\n" +
+            "Has Antibiotic: " + hasAntibiotic.ToString() + "\n" +
+            "Antibiotic Timer: " + antibioticTimer.ToString() + "\n" : "";
 
         return
-            "Body Temperature: " + bodyTemperature.ToString() + "\n" +
+            level2Info+
+            // TODO Which of these are not necessary for Level 2?
             "Blood Pressure: " + bloodPressure.ToString() + "\n" +
-            "Brain Function: " + DescribeBrainFunction(brainFunction) + "\n" +
-            "Brain Oxygen: " + brainOxygen.ToString() + "\n" +
             "Heart Rate: " + heartRate.ToString() + "\n" +
-            "Has Antibiotic: " + hasAntibiotic.ToString() + "\n" +
-            "Antibiotic Timer: " + antibioticTimer.ToString() + "\n" +
+            "Brain Oxygen: " + brainOxygen.ToString() + "\n" +
+            "Brain Function: " + DescribeBrainFunction(brainFunction) + "\n" +
             "Has Defib: " + hasDefib.ToString() + "\n" +
             "Heart Attack Probability: " + heartAttackProbability.ToString();
     }
@@ -162,10 +165,10 @@ internal class Patient
 
 
 
-    internal string GetInformation()
+    internal string GetInformation(GameLevel gameLevel)
     {
         string information = "";
-        information += PatientStatus() + Environment.NewLine;
+        information += PatientStatus(gameLevel) + Environment.NewLine;
         return information;
 
     }
@@ -370,26 +373,36 @@ internal class BodyPart
         lastBodyPart = (BodyPart)MemberwiseClone();
     }
 
-    string BodyPartString(string spacer)
+    string BodyPartString(string spacer, GameLevel gameLevel)
     {
+        string level1Info = gameLevel == GameLevel.Level1 ?
+            spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
+            spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
+            spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
+            spacer + "Bleeding Base Probability: " +
+                injuryType.BleedingBaseProbability.ToString() : "";
+
+        string level2Info = gameLevel == GameLevel.Level2 ?
+            spacer + "Is Infected: " + isInfected.ToString() + "\n" +
+            spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
+            spacer + "Infection Base Probability: " +
+                injuryType.InfectionBaseProbability.ToString() : "" ;
+
         return
             spacer + "Health: " + health.ToString() + "\n" +
             spacer + "Is Alive: " + isAlive.ToString() + "\n" +
-            spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
-            spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
-            spacer + "Is Infected: " + isInfected.ToString() + "\n" +
-            spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
-            spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
-            spacer + "Infection Base Probability: " + injuryType.InfectionBaseProbability.ToString() + "\n" +
-            spacer + "Bleeding Base Probability: " + injuryType.BleedingBaseProbability.ToString();
+            level1Info +
+            level2Info;
+
+
     }
 
-    internal string GetInformation(string spacer)
+    internal string GetInformation(string spacer, GameLevel gameLevel)
     {
         string information = "";
         information += space.description +
             " (" + space.character + ")" + Environment.NewLine;
-        information += BodyPartString(spacer) ;
+        information += BodyPartString(spacer, gameLevel) ;
         foreach (Treatment treatment in holding)
         {
             information += Environment.NewLine + treatment.GetInformation(spacer);

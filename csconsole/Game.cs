@@ -14,10 +14,16 @@ internal static class PlayerInput
     internal static int DoAction => 6;
 }
 
-internal static class GameConstants
+enum GameLevel
 {
-    internal static int Level1 => 1;
-    internal static int Level2 => 2;
+    Level1,
+    Level2
+}
+
+static class GameConstants
+{
+    internal static int Level1Turns = 20;
+    internal static int Level2Turns = 20;
 }
 
 internal class Game
@@ -40,7 +46,7 @@ internal class Game
 
     internal Board board;
 
-    internal int currentLevel = GameConstants.Level1;
+    internal GameLevel currentLevel = GameLevel.Level1;
 
     int input;
     int lastInput;
@@ -543,7 +549,7 @@ internal class Game
 
     void InitTreatmentPlacement()
     {
-        if (currentLevel == GameConstants.Level1)
+        if (currentLevel == GameLevel.Level1)
         {
             // Available level 1
             // Tourniquet
@@ -585,7 +591,7 @@ internal class Game
 
 
         }
-        if (currentLevel == GameConstants.Level2)
+        if (currentLevel == GameLevel.Level2)
         {
             // Available level 2
             // Antiseptic
@@ -818,7 +824,7 @@ internal class Game
             input == KeyCodes.KEY_3)
         {
             information += "PATIENT:" + Environment.NewLine + Environment.NewLine;
-            information += patient.GetInformation();
+            information += patient.GetInformation(currentLevel);
             information += Environment.NewLine;
         }
 
@@ -851,7 +857,7 @@ internal class Game
                 bodyPart.bodyPartType == BodyPartType.Heart)
                 )
             {
-                information += bodyPart.GetInformation(spacer);
+                information += bodyPart.GetInformation(spacer,currentLevel);
             }
         }
 
@@ -1179,6 +1185,19 @@ internal class Game
         }
 
         // has the end of level or game conditions been met?
+        if (currentLevel == GameLevel.Level1 && gameTurn == GameConstants.Level1Turns) 
+        {
+            // end game for now
+            gameOver = true;
+            // TODO set up next level
+
+        }
+
+        if (currentLevel == GameLevel.Level2 && gameTurn == GameConstants.Level2Turns )
+        {
+            gameOver = true;
+        }
+
         if (!gameOver && countingTurn)
         {
             gameTurn++;
@@ -1190,8 +1209,11 @@ internal class Game
     {
         // show the results
         Console.WriteLine("");
-        Console.WriteLine("");
         Console.WriteLine("GAME OVER");
+        Console.WriteLine("");
+        // Number of turns or Turn Info?
+        
+        // Player stats
     }
 
 }

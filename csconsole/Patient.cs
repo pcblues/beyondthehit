@@ -418,7 +418,7 @@ internal class BodyPart
                 lastBodyPart == null ?
                 isBleeding : lastBodyPart.isBleeding,
                 lastBodyPart == null) + "\n" +
-            spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
+            spacer + "Is Tourniqued: " + isTourniqued.ToString() + 
                 Helper.GetChangeBool(
                 isTourniqued,
                 lastBodyPart == null ?

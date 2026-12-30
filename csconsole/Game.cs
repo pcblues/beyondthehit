@@ -905,6 +905,7 @@ internal class Game
         {
             information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;
         }
+        information += GetReportableChanges() + Environment.NewLine + Environment.NewLine;
         information += $"Game Turn:          {gameTurn}" + Environment.NewLine;
         information += GetPlayerPositionInformation() + Environment.NewLine;
         information += player.GetInformation("", true);
@@ -1251,6 +1252,15 @@ internal class Game
         // Number of turns or Turn Info?
 
         // Player stats
+    }
+
+    string GetReportableChanges()
+    {
+        // check for changes - anything other than no change
+        string changes = "";
+
+
+        return changes;
     }
 
 }

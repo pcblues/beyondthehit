@@ -119,22 +119,57 @@ internal class Patient
 
     internal string PatientStatus(GameLevel gameLevel)
     {
+
         string level1Info = gameLevel == GameLevel.Level1 ?
-            "Blood Pressure: " + bloodPressure.ToString() + "\n" +
-            "Heart Rate: " + heartRate.ToString() + "\n" +
+            "Blood Pressure: " + bloodPressure.ToString() +
+            Helper.GetChangeAmount(
+                bloodPressure,
+                lastPatient == null ?
+                bloodPressure : lastPatient.bloodPressure,
+                lastPatient == null) +
+             "\n" +
+            "Heart Rate: " + heartRate.ToString() +
+            Helper.GetChangeAmount(
+                heartRate,
+                lastPatient == null ?
+                heartRate : lastPatient.heartRate,
+                lastPatient == null) +
+            "\n" +
             "Heart Attack Probability: " + heartAttackProbability.ToString() +
                  "\n" +
-            "Brain Oxygen: " + brainOxygen.ToString() + "\n" : "";
+            "Brain Oxygen: " + brainOxygen.ToString() +
+            Helper.GetChangeAmount(
+                brainOxygen,
+                lastPatient == null ?
+                brainOxygen : lastPatient.brainOxygen,
+                lastPatient == null) +
+            "\n" : "";
 
         string level2Info = gameLevel == GameLevel.Level2 ?
-            "Body Temperature: " + bodyTemperature.ToString() + "\n" +
-            "Has Antibiotic: " + hasAntibiotic.ToString() + "\n" +
+            "Body Temperature: " + bodyTemperature.ToString() +
+            Helper.GetChangeAmount(
+                bodyTemperature,
+                lastPatient == null ?
+                bodyTemperature : lastPatient.bodyTemperature,
+                lastPatient == null) +
+             "\n" +
+            "Has Antibiotic: " + hasAntibiotic.ToString() +
+            Helper.GetChangeBool(
+                hasAntibiotic,
+                lastPatient == null ?
+                hasAntibiotic : lastPatient.hasAntibiotic,
+                lastPatient == null) + "\n" +
             "Antibiotic Timer: " + antibioticTimer.ToString() + "\n" : "";
 
         return
             level1Info +
             level2Info +
-            "Brain Function: " + DescribeBrainFunction(brainFunction);
+            "Brain Function: " + DescribeBrainFunction(brainFunction) +
+            Helper.GetChangeBrainFunction(
+            brainFunction,
+            lastPatient == null ?
+            brainFunction : lastPatient.brainFunction,
+            lastPatient == null);
     }
 
     internal static string DescribeBrainFunction(BrainFunction brainFunction) =>
@@ -227,7 +262,7 @@ internal class InjuryType
 }
 
 
-// TODO Put this in its own file
+// TODO Put this in its own file? Maybe justified to be here.
 internal class BodyPart
 {
 
@@ -377,14 +412,29 @@ internal class BodyPart
     string BodyPartString(string spacer, GameLevel gameLevel)
     {
         string level1Info = gameLevel == GameLevel.Level1 ?
-            spacer + "Is Bleeding: " + isBleeding.ToString() + "\n" +
+            spacer + "Is Bleeding: " + isBleeding.ToString() +
+                Helper.GetChangeBool(
+                isBleeding,
+                lastBodyPart == null ?
+                isBleeding : lastBodyPart.isBleeding,
+                lastBodyPart == null) + "\n" +
             spacer + "Is Tourniqued: " + isTourniqued.ToString() + "\n" +
+                Helper.GetChangeBool(
+                isTourniqued,
+                lastBodyPart == null ?
+                isTourniqued : lastBodyPart.isTourniqued,
+                lastBodyPart == null) + "\n" +
             spacer + "Bleed Rate: " + injuryType.BleedRate.ToString() + "\n" +
             spacer + "Bleeding Base Probability: " +
                 injuryType.BleedingBaseProbability.ToString() : "";
 
         string level2Info = gameLevel == GameLevel.Level2 ?
-            spacer + "Is Infected: " + isInfected.ToString() + "\n" +
+            spacer + "Is Infected: " + isInfected.ToString() + 
+                Helper.GetChangeBool(
+                isInfected,
+                lastBodyPart == null ?
+                isInfected : lastBodyPart.isInfected,
+                lastBodyPart == null) + "\n" +
             spacer + "Infection Rate: " + injuryType.InfectionRate.ToString() + "\n" +
             spacer + "Infection Base Probability: " +
                 injuryType.InfectionBaseProbability.ToString() : "" ;

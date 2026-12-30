@@ -29,24 +29,24 @@ static class GameConstants
 internal class Game
 {
 
-    internal bool countingTurn = false;
-    internal DateTime startTime = DateTime.Now;
-    internal double timeElapsed = 0;
+    bool countingTurn = false;
+    DateTime startTime = DateTime.Now;
+    double timeElapsed = 0;
 
-    internal bool showHints = false;
+    bool showHints = false;
 
-    internal bool gameOver = false;
+    bool gameOver = false;
 
     internal bool showHelp = false;
     internal bool showBoard = false;
 
-    internal UIScreen uiscreen;
+    UIScreen uiscreen;
 
-    internal Screen screen;
+    Screen screen;
 
     internal Board board;
 
-    internal GameLevel currentLevel = GameLevel.Level1;
+    GameLevel currentLevel = GameLevel.Level1;
 
     int input;
     int lastInput;
@@ -54,19 +54,19 @@ internal class Game
     // turn-based game info
     int gameTurn = 1;
 
-    internal string lastPlayerActionStatus = "";
+    string lastPlayerActionStatus = "";
 
 
     internal Player player = new();
     internal Patient patient = new();
 
 
-    internal List<TreatmentType> treatmentTypes = [];
-    internal List<Treatment> treatments = [];
+
+    List<Treatment> treatments = [];
     internal List<TreatmentHolder> treatmentHolders = [];
     internal Chair chair = new();
 
-    internal string debugMsg = "";
+    string debugMsg = "";
 
     internal Game()
     {
@@ -160,7 +160,7 @@ internal class Game
         // are they at their limit?
         // can they accept this type?
 
-		// PUTTING TREATMENT
+        // PUTTING TREATMENT
 
         Treatment treatment;
         if (player.holding.Count > 0)
@@ -196,14 +196,14 @@ internal class Game
                                 lastPlayerActionStatus = treatment.treatmentType.Title +
                                 " put" + treatmentHolder.putAdjective + treatmentHolder.title;
                                 countingTurn = true;
-								player.exhaustion += treatmentHolder.exhaustsBy;
+                                player.exhaustion += treatmentHolder.exhaustsBy;
                             }
                             else
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
                                 " Sit down and wait to get your exhaustion under " +
-                                $"{ treatmentHolder.maxExhaustion + 1}.";
-							}
+                                $"{treatmentHolder.maxExhaustion + 1}.";
+                            }
                         }
                         else
                         {
@@ -247,8 +247,8 @@ internal class Game
                                 // TODO: fix adjectives based on treatmentholder?
                                 lastPlayerActionStatus = treatment.treatmentType.Title +
                                 " put on " + bodyPart.title;
-    							player.exhaustion += treatment.treatmentType.ExhaustsBy;
-                        }
+                                player.exhaustion += treatment.treatmentType.ExhaustsBy;
+                            }
                             else
                             {
                                 lastPlayerActionStatus = "You are too exhausted." +
@@ -269,9 +269,9 @@ internal class Game
                 }
             }
 
-		}
+        }
 
-		// PICKING UP TREATMENT
+        // PICKING UP TREATMENT
 
         else    // if you are not holding an item, then act on the item you are facing
         {
@@ -479,7 +479,7 @@ internal class Game
                     player.playerChar = PlayerCharacter.PlayerUp;
                 }
 
-				// handle player on chair space (face right, isSitting)
+                // handle player on chair space (face right, isSitting)
                 if ((player.spacex == ChairConstants.Chairx) &&
                     (player.spacey == ChairConstants.Chairy))
                 {
@@ -487,11 +487,11 @@ internal class Game
                     player.playerChar = PlayerCharacter.PlayerRight;
                     player.targetx = player.spacex + 1;
                     player.targety = player.spacey + 0;
-				}
-				else
-				{
-					player.isSitting = false;
-				}
+                }
+                else
+                {
+                    player.isSitting = false;
+                }
 
             }
 
@@ -596,6 +596,7 @@ internal class Game
             // Available level 2
             // Antiseptic
             // Antibiotics
+            // no Tourniquet, Defibrillator
         }
 
     }
@@ -632,7 +633,7 @@ internal class Game
                     // when more than one treatment, display short version of rest
                     if (treatmentHolder.holding.Count > 1)
                     {
-                        for (int i = treatmentHolder.holding.Count-2; i>=0; i--)
+                        for (int i = treatmentHolder.holding.Count - 2; i >= 0; i--)
                         {
                             treatment = treatmentHolder.holding[i];
                             desc += Environment.NewLine + treatment.GetInformationShort("    ");
@@ -655,7 +656,7 @@ internal class Game
                     // when more than one treatment, display short version of rest
                     if (bodyPart.holding.Count > 1)
                     {
-                        for (int i = bodyPart.holding.Count-2; i>=0; i--)
+                        for (int i = bodyPart.holding.Count - 2; i >= 0; i--)
                         {
                             treatment = bodyPart.holding[i];
                             desc += Environment.NewLine + treatment.GetInformationShort("    ");
@@ -674,45 +675,45 @@ internal class Game
 
 
 
-/*     string GetSpaceDescriptionShort(int x, int y)
-    {
-        string desc = "";
-
-        // check if chair
-        if (chair.startx == x && chair.starty == y)
+    /*     string GetSpaceDescriptionShort(int x, int y)
         {
-            desc = chair.title + Environment.NewLine;
-        }
+            string desc = "";
 
-        // check if treatmentholder here
-        foreach (TreatmentHolder treatmentHolder in treatmentHolders)
-        {
-            if (treatmentHolder.startx == x &&
-                treatmentHolder.starty == y)
+            // check if chair
+            if (chair.startx == x && chair.starty == y)
             {
-                desc += treatmentHolder.GetInformation();
+                desc = chair.title + Environment.NewLine;
             }
-        }
 
-        // check if bodypart here
-        foreach (BodyPart bodyPart in patient.bodyParts)
-        {
-            if (bodyPart.startx == x &&
-                bodyPart.starty == y)
+            // check if treatmentholder here
+            foreach (TreatmentHolder treatmentHolder in treatmentHolders)
             {
-                desc = desc + bodyPart.space.description + Environment.NewLine;
+                if (treatmentHolder.startx == x &&
+                    treatmentHolder.starty == y)
+                {
+                    desc += treatmentHolder.GetInformation();
+                }
             }
-        }
 
-        // check board space
-        if (desc.Length == 0)
-        {
-            desc = board.bspaces[x, y].description + Environment.NewLine;
-        }
+            // check if bodypart here
+            foreach (BodyPart bodyPart in patient.bodyParts)
+            {
+                if (bodyPart.startx == x &&
+                    bodyPart.starty == y)
+                {
+                    desc = desc + bodyPart.space.description + Environment.NewLine;
+                }
+            }
 
-        return desc;
-    }
- */
+            // check board space
+            if (desc.Length == 0)
+            {
+                desc = board.bspaces[x, y].description + Environment.NewLine;
+            }
+
+            return desc;
+        }
+     */
 
     string GetSpaceDescription(int x, int y)
     {
@@ -740,13 +741,13 @@ internal class Game
             if (bodyPart.startx == x &&
                 bodyPart.starty == y)
             {
-                desc += bodyPart.space.description ;
+                desc += bodyPart.space.description;
             }
         }
 
         // check board space
         if (desc.Length == 0) desc = board.bspaces[x, y].description;
-        
+
         return desc;
     }
 
@@ -857,27 +858,27 @@ internal class Game
                 bodyPart.bodyPartType == BodyPartType.Heart)
                 )
             {
-                information += bodyPart.GetInformation(spacer,currentLevel);
+                information += bodyPart.GetInformation(spacer, currentLevel);
             }
         }
 
-/*         // Need an extra line here for layout
-        if (input == KeyCodes.KEY_TICK ||
-            input == KeyCodes.KEY_4 ||
-            input == KeyCodes.KEY_5 ||
-            input == KeyCodes.KEY_6 ||
-            input == KeyCodes.KEY_7 ||
-            input == KeyCodes.KEY_8 ||
-            input == KeyCodes.KEY_9)
-        {
-            information += Environment.NewLine;
-        }
- */
+        /*         // Need an extra line here for layout
+                if (input == KeyCodes.KEY_TICK ||
+                    input == KeyCodes.KEY_4 ||
+                    input == KeyCodes.KEY_5 ||
+                    input == KeyCodes.KEY_6 ||
+                    input == KeyCodes.KEY_7 ||
+                    input == KeyCodes.KEY_8 ||
+                    input == KeyCodes.KEY_9)
+                {
+                    information += Environment.NewLine;
+                }
+         */
         if (input == KeyCodes.KEY_TICK ||
             input == KeyCodes.KEY_2)
         {
             information += "PLAYER:" + Environment.NewLine + Environment.NewLine;
-            information += player.GetInformation(spacer,true);
+            information += player.GetInformation(spacer, true);
             information += Environment.NewLine + Environment.NewLine;
         }
 
@@ -890,7 +891,7 @@ internal class Game
             player.spacey + " - " + GetSpaceDescription(player.spacex, player.spacey) +
             Environment.NewLine;
         result += "Player Facing:      " + player.targetx + "," + player.targety +
-            " - " + GetSpaceDescription(player.targetx, player.targety)+
+            " - " + GetSpaceDescription(player.targetx, player.targety) +
             Environment.NewLine;
         result += "Treatments Facing:  " + player.targetx + "," + player.targety +
                     GetSpaceDescriptionTopTreatment(player.targetx, player.targety);
@@ -902,11 +903,11 @@ internal class Game
         string information = "";
         if (lastPlayerActionStatus != "")
         {
-            information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;            
+            information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;
         }
         information += $"Game Turn:          {gameTurn}" + Environment.NewLine;
         information += GetPlayerPositionInformation() + Environment.NewLine;
-        information += player.GetInformation("",true);
+        information += player.GetInformation("", true);
         return information;
 
     }
@@ -925,9 +926,9 @@ internal class Game
         // change the values of treatmentholders
         foreach (TreatmentHolder treatmentHolder in treatmentHolders)
         {
-			// sink or microwave
-        	// refill over time mechanic
-			// "is" is a compile-time check
+            // sink or microwave
+            // refill over time mechanic
+            // "is" is a compile-time check
             if (treatmentHolder.TreatmentHolderType is
                 TreatmentHolderTypeType.Sink or TreatmentHolderTypeType.Microwave)
             {
@@ -941,25 +942,28 @@ internal class Game
                 }
             }
 
-			// Defibrillator
-			// recharged when ready mechanic
+
+            // recharged when ready mechanic
             // TODO: reset recharge time when defib is used
-            if (treatmentHolder.TreatmentHolderType is TreatmentHolderTypeType.Bench )
+            if (treatmentHolder.TreatmentHolderType is TreatmentHolderTypeType.Bench)
             {
                 if (treatmentHolder.holding.Count > 1)
                 {
-					Treatment treatment = treatmentHolder.holding[0];
+                    Treatment treatment = treatmentHolder.holding[0];
+
+                    // Defibrillator
                     if (treatment.treatmentType.TreatmentTypeType
                         is TreatmentTypeType.Defibrillator)
-					{
-						if (treatment.rechargeTimeLeft > 0)
-						{
-							treatment.rechargeTimeLeft--;
-						} else
-						{
-							treatment.effectiveTimeLeft = treatment.treatmentType.EffectiveTime;
-						}
-					}
+                    {
+                        if (treatment.rechargeTimeLeft > 0)
+                        {
+                            treatment.rechargeTimeLeft--;
+                        }
+                        else
+                        {
+                            treatment.effectiveTimeLeft = treatment.treatmentType.EffectiveTime;
+                        }
+                    }
                 }
             }
         }
@@ -967,12 +971,12 @@ internal class Game
 
 
 
-		/* Chair affects Player */
-		// Exhaustion
-		if (player.isSitting && player.exhaustion > 0)
-		{
-			player.exhaustion--;
-		}
+        /* Chair affects Player */
+        // Exhaustion
+        if (player.isSitting && player.exhaustion > 0)
+        {
+            player.exhaustion--;
+        }
 
 
 
@@ -985,8 +989,8 @@ internal class Game
             {
                 Treatment treatment = bodyPart.holding[0];
                 TreatmentType treatmentType = treatment.treatmentType;
-				InjuryType injuryType = bodyPart.injuryType;
-				// Bandage/Gauze
+                InjuryType injuryType = bodyPart.injuryType;
+                // Bandage/Gauze
                 if (treatment.treatmentType.TreatmentTypeType is
                     TreatmentTypeType.Bandage or TreatmentTypeType.Gauze)
                 {
@@ -1015,6 +1019,7 @@ internal class Game
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
 
+            
             // Could start bleeding again
             bool doNewBleedCheck = true;
             int bleedingProbability = bodyPart.injuryType.BleedingBaseProbability;
@@ -1024,14 +1029,17 @@ internal class Game
             {
                 Treatment treatment = bodyPart.holding[0];
 
-                if (treatment.treatmentType.BleedStopper)
+                if (currentLevel == GameLevel.Level1)
                 {
-                    doNewBleedCheck = false;
-                }
-                else
-                {
-                // bleeding probability affected by effectiveness of treatment
-                bleedingProbability -= treatment.effectiveTimeLeft;
+                    if (treatment.treatmentType.BleedStopper)
+                    {
+                        doNewBleedCheck = false;
+                    }
+                    else
+                    {
+                        // bleeding probability affected by effectiveness of treatment
+                        bleedingProbability -= treatment.effectiveTimeLeft;
+                    }
                 }
 
                 // Damage from treatment
@@ -1039,22 +1047,28 @@ internal class Game
             }
 
             // Start Bleeding?
-            if (doNewBleedCheck && !bodyPart.isBleeding)
+            if (currentLevel == GameLevel.Level1)
             {
-                // modify change of bleeding based on remaining effectiveness
-                int bleedChance = Helper.Roll100();
-                if (bleedChance <= bleedingProbability)
+                if (doNewBleedCheck && !bodyPart.isBleeding)
                 {
-                    bodyPart.isBleeding = true;
+                    // modify change of bleeding based on remaining effectiveness
+                    int bleedChance = Helper.Roll100();
+                    if (bleedChance <= bleedingProbability)
+                    {
+                        bodyPart.isBleeding = true;
+                    }
+                }
+
+                // Damage from injury
+                if (bodyPart.isBleeding)
+                {
+                    bodyPart.health -= bodyPart.injuryType.UntreatedDamage;
                 }
             }
+
             // Start being Infected?
 
-            // Damage from injury
-            if (bodyPart.isBleeding)
-            {
-                bodyPart.health -= bodyPart.injuryType.UntreatedDamage;
-            }
+            
 
             // Check BodyPart alive
             if (bodyPart.health <= 0)
@@ -1072,10 +1086,15 @@ internal class Game
             if (bodyPart.holding.Count > 0)
             {
                 Treatment treatment = bodyPart.holding[0];
-                // bleeding ruins the effectiveness of the treatment
-                if (bodyPart.isBleeding)
+
+
+                if (currentLevel == GameLevel.Level1)
                 {
-                    treatment.effectiveTimeLeft=0;
+                    // bleeding ruins the effectiveness of the treatment
+                    if (bodyPart.isBleeding)
+                    {
+                        treatment.effectiveTimeLeft = 0;
+                    }
                 }
             }
         }
@@ -1083,25 +1102,33 @@ internal class Game
 
         /* Patient-BodyPart affects Patient */
 
-        int numberBleedingParts=0;
-
-        foreach (BodyPart bodyPart in patient.bodyParts)
+        if (currentLevel == GameLevel.Level1)
         {
-            if (bodyPart.isBleeding)
+            int numberBleedingParts = 0;
+
+            foreach (BodyPart bodyPart in patient.bodyParts)
             {
-                numberBleedingParts++;
+                if (bodyPart.isBleeding)
+                {
+                    numberBleedingParts++;
+                }
+
             }
 
+            // bloodPressure goes down by number of bleeds or up by one
+            if (numberBleedingParts > 0)
+            {
+                patient.bloodPressure -= numberBleedingParts;
+            }
+            else
+            {
+                patient.bloodPressure++;
+            }
         }
 
-        // bloodPressure goes down by number of bleeds or up by one
-        if (numberBleedingParts > 0)
+        if (currentLevel == GameLevel.Level2)
         {
-            patient.bloodPressure-=numberBleedingParts;
-        }
-        else
-        {
-            patient.bloodPressure ++;
+            // Sum of infection affects temperature
         }
 
 
@@ -1113,18 +1140,22 @@ internal class Game
             if (bodyPart.holding.Count > 0)
             {
                 Treatment treatment = bodyPart.holding[0];
-				// Defibrillator
-                if (treatment.treatmentType.TreatmentTypeType is TreatmentTypeType.Defibrillator)
+                if (currentLevel == GameLevel.Level1)
                 {
-                    // if effective, start heart
-                    patient.havingHeartAttack = false;
-                    patient.heartRate = PatientConstants.DefaultHeartRate;
-                    patient.bloodPressure = PatientConstants.DefaultBloodPressure;
+                    // Defibrillator
+                    if (treatment.treatmentType.TreatmentTypeType is TreatmentTypeType.Defibrillator)
+                    {
+                        // if effective, start heart
+                        patient.havingHeartAttack = false;
+                        patient.heartRate = PatientConstants.DefaultHeartRate;
+                        patient.bloodPressure = PatientConstants.DefaultBloodPressure;
+                    }
                 }
             }
         }
 
         /* Patient-BodyPart-Treament affects Treatment */
+
         foreach (BodyPart bodyPart in patient.bodyParts)
         {
             // assume only one treatment per bodypart?
@@ -1137,42 +1168,48 @@ internal class Game
                 {
                     treatment.effectiveTimeLeft--;
                 }
-
-
             }
         }
 
         /* Patient affects Patient */
 
-        // Heart Attack
-        int modifyHeartAttackProbability = 
-            patient.bloodPressure < PatientConstants.LowBloodPressure ? 
-            PatientConstants.LowBloodPressure - patient.bloodPressure : 0;
-        int actualHeartAttackProbability = 
-            patient.heartAttackProbability + modifyHeartAttackProbability;
-        if (Helper.Roll100() <= actualHeartAttackProbability)
+        if (currentLevel == GameLevel.Level1)
         {
-            patient.havingHeartAttack = true;
-            patient.heartRate = 0;
-            patient.bloodPressure = 0;
-        }
-
-        // Blood Pressure reduces Brain Oxygen
-        if (patient.bloodPressure == 0)
-        {
-            patient.brainOxygen -= PatientConstants.LoseBrainOxygen;
-        }
-        else
-        {
-            patient.brainOxygen ++;
-        }
-
-        if (patient.brainOxygen < PatientConstants.LackOfOxygen)
-        {
-            if (patient.brainFunction != BrainFunction.Dead)
+            // Heart Attack
+            int modifyHeartAttackProbability =
+                patient.bloodPressure < PatientConstants.LowBloodPressure ?
+                PatientConstants.LowBloodPressure - patient.bloodPressure : 0;
+            int actualHeartAttackProbability =
+                patient.heartAttackProbability + modifyHeartAttackProbability;
+            if (Helper.Roll100() <= actualHeartAttackProbability)
             {
-                patient.brainFunction = Patient.GetNextBrainFunction(patient.brainFunction);
+                patient.havingHeartAttack = true;
+                patient.heartRate = 0;
+                patient.bloodPressure = 0;
             }
+
+            // Blood Pressure reduces Brain Oxygen
+            if (patient.bloodPressure == 0)
+            {
+                patient.brainOxygen -= PatientConstants.LoseBrainOxygen;
+            }
+            else
+            {
+                patient.brainOxygen++;
+            }
+
+            if (patient.brainOxygen < PatientConstants.LackOfOxygen)
+            {
+                if (patient.brainFunction != BrainFunction.Dead)
+                {
+                    patient.brainFunction = Patient.GetNextBrainFunction(patient.brainFunction);
+                }
+            }
+        }
+
+        if (currentLevel == GameLevel.Level2)
+        {
+            // temperature affects brainfunction
         }
 
         /* Player affects Player  */
@@ -1185,7 +1222,7 @@ internal class Game
         }
 
         // has the end of level or game conditions been met?
-        if (currentLevel == GameLevel.Level1 && gameTurn == GameConstants.Level1Turns) 
+        if (currentLevel == GameLevel.Level1 && gameTurn == GameConstants.Level1Turns)
         {
             // end game for now
             gameOver = true;
@@ -1193,7 +1230,7 @@ internal class Game
 
         }
 
-        if (currentLevel == GameLevel.Level2 && gameTurn == GameConstants.Level2Turns )
+        if (currentLevel == GameLevel.Level2 && gameTurn == GameConstants.Level2Turns)
         {
             gameOver = true;
         }
@@ -1212,7 +1249,7 @@ internal class Game
         Console.WriteLine("GAME OVER");
         Console.WriteLine("");
         // Number of turns or Turn Info?
-        
+
         // Player stats
     }
 

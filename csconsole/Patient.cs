@@ -45,7 +45,6 @@ internal static class PatientConstants
     internal static int DefaultHeartRate = 50;
     internal static bool DefaultHasAntibiotic = false;
     internal static int DefaultAntibioticTimer = 0;
-    internal static bool DefaultHasDefib = false;
     internal static int DefaultHeartAttackProbability = 10;
     internal static bool DefaultHavingHeartAttack = false;
 
@@ -84,7 +83,6 @@ internal class Patient
     internal int heartRate;
     internal bool hasAntibiotic;
     internal int antibioticTimer;
-    internal bool hasDefib;
     internal int heartAttackProbability;
 
     internal bool havingHeartAttack;
@@ -101,7 +99,6 @@ internal class Patient
         heartRate = PatientConstants.DefaultHeartRate;
         hasAntibiotic = PatientConstants.DefaultHasAntibiotic;
         antibioticTimer = PatientConstants.DefaultAntibioticTimer;
-        hasDefib = PatientConstants.DefaultHasDefib;
         heartAttackProbability = PatientConstants.DefaultHeartAttackProbability;
         havingHeartAttack = PatientConstants.DefaultHavingHeartAttack;
 
@@ -122,20 +119,22 @@ internal class Patient
 
     internal string PatientStatus(GameLevel gameLevel)
     {
+        string level1Info = gameLevel == GameLevel.Level1 ?
+            "Blood Pressure: " + bloodPressure.ToString() + "\n" +
+            "Heart Rate: " + heartRate.ToString() + "\n" +
+            "Heart Attack Probability: " + heartAttackProbability.ToString() +
+                 "\n" +
+            "Brain Oxygen: " + brainOxygen.ToString() + "\n" : "";
+
         string level2Info = gameLevel == GameLevel.Level2 ?
             "Body Temperature: " + bodyTemperature.ToString() + "\n" +
             "Has Antibiotic: " + hasAntibiotic.ToString() + "\n" +
             "Antibiotic Timer: " + antibioticTimer.ToString() + "\n" : "";
 
         return
-            level2Info+
-            // TODO Which of these are not necessary for Level 2?
-            "Blood Pressure: " + bloodPressure.ToString() + "\n" +
-            "Heart Rate: " + heartRate.ToString() + "\n" +
-            "Brain Oxygen: " + brainOxygen.ToString() + "\n" +
-            "Brain Function: " + DescribeBrainFunction(brainFunction) + "\n" +
-            "Has Defib: " + hasDefib.ToString() + "\n" +
-            "Heart Attack Probability: " + heartAttackProbability.ToString();
+            level1Info +
+            level2Info +
+            "Brain Function: " + DescribeBrainFunction(brainFunction);
     }
 
     internal static string DescribeBrainFunction(BrainFunction brainFunction) =>
@@ -183,7 +182,8 @@ internal class InjuryType
     internal int InfectionBaseProbability { get => infectionBaseProbability;}
     internal int BleedingBaseProbability { get => bleedingBaseProbability;}
     internal string Description { get => description;}
-    internal int UntreatedDamage { get => untreatedDamage;}
+    internal int UntreatedDamage { get => untreatedDamage; }
+    internal int UntreatedInfection { get => untreatedInfection;}
 
 
     // note currently same for each type of injury
@@ -193,6 +193,7 @@ internal class InjuryType
     int bleedingBaseProbability = 10;
     string description = "";
     int untreatedDamage = 0;
+    int untreatedInfection = 10;
 
 
     internal InjuryType(InjuryTypeType injuryType)

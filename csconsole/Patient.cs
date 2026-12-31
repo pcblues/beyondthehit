@@ -137,7 +137,7 @@ internal class Patient
             "\n" +
             "Heart Attack Probability: " + heartAttackProbability.ToString() +
                  "\n" +
-            "Brain Oxygen:           " + brainOxygen.ToString() +
+            "Brain Oxygen:             " + brainOxygen.ToString() +
             Helper.GetChangeAmount(
                 brainOxygen,
                 lastPatient == null ?
@@ -164,7 +164,9 @@ internal class Patient
         return
             level1Info +
             level2Info +
-            "Brain Function:     " + DescribeBrainFunction(brainFunction) +
+            "Brain Function:           " + 
+            DescribeBrainFunction(brainFunction);
+
             Helper.GetChangeBrainFunction(
             brainFunction,
             lastPatient == null ?

@@ -918,6 +918,7 @@ internal class Game
         information += "GAME:" + Environment.NewLine;
         information += $"Game Turn:          {gameTurn}" + Environment.NewLine;
         information += GetPlayerPositionInformation() + Environment.NewLine;
+        information += Environment.NewLine + "PLAYER:" + Environment.NewLine;
         information += player.GetInformation("", true) + Environment.NewLine;
         information += Environment.NewLine+"PATIENT:" + Environment.NewLine;
         information += patient.PatientStatus(currentLevel);

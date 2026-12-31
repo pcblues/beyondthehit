@@ -25,8 +25,10 @@ Since it is easy to get bogged down in any of the aspects of the game's  develop
     - Having to learn how to use a new graphic engine just to print out debug info and a simple version of the game screen made me realise the game should be working before I worry about the UI.
     - So we are back in C# where I refactored the constants into their own enum and static class types as required.
 4. Implement the mechanics
-    - YOU ARE HERE
 5. Refactor the working game
+    - YOU ARE HERE
+    - So do you write tests or perform them with a pen and paper
+    - I am moving code around to make it better. 
     - Probably a good idea before upgrading the graphics, etc.
     - I want sensible and organised game code to plug into a game engine.
 6. Make graphics, sound and music

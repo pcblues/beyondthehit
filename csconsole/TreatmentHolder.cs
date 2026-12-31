@@ -116,7 +116,7 @@ internal class TreatmentHolder
         {
             TreatmentHolderType = TreatmentHolderTypeType.Sink;
             title = "Sink";
-            description = "Cleann the Gauze and Bandages here";
+            description = "Clean the Gauze and Bandages here";
             putAdjective = " in ";
             space.spaceType = SpaceType.Sink;
             space.character = BoardCharacter.Sink;

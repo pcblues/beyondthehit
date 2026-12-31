@@ -22,8 +22,11 @@ enum GameLevel
 
 static class GameConstants
 {
-    internal static int Level1Turns = 20;
-    internal static int Level2Turns = 20;
+    // Note: Limit changed for ability to test.
+    internal static int Level1Turns = 10000;
+    //internal static int Level1Turns = 20;
+    internal static int Level2Turns = 10000;
+    //internal static int Level2Turns = 20;
 }
 
 internal class Game
@@ -903,12 +906,21 @@ internal class Game
         string information = "";
         if (lastPlayerActionStatus != "")
         {
-            information += lastPlayerActionStatus + Environment.NewLine + Environment.NewLine;
+            information += "STATUS:" + Environment.NewLine;
+            if (lastPlayerActionStatus != "")
+            {
+                information += lastPlayerActionStatus + Environment.NewLine;
+            }
+            information +=  Environment.NewLine;
+            
         }
-        information += GetReportableChanges() + Environment.NewLine + Environment.NewLine;
+     
+        information += "GAME:" + Environment.NewLine;
         information += $"Game Turn:          {gameTurn}" + Environment.NewLine;
         information += GetPlayerPositionInformation() + Environment.NewLine;
-        information += player.GetInformation("", true);
+        information += player.GetInformation("", true) + Environment.NewLine;
+        information += Environment.NewLine+"PATIENT:" + Environment.NewLine;
+        information += patient.PatientStatus(currentLevel);
         return information;
 
     }
@@ -1187,6 +1199,7 @@ internal class Game
                 patient.havingHeartAttack = true;
                 patient.heartRate = 0;
                 patient.bloodPressure = 0;
+                lastPlayerActionStatus = "Patient is having a heart attack.";
             }
 
             // Blood Pressure reduces Brain Oxygen
@@ -1254,14 +1267,6 @@ internal class Game
         // Player stats
     }
 
-    string GetReportableChanges()
-    {
-        // check for changes - anything other than no change
-        string changes = "";
-
-
-        return changes;
-    }
 
 }
 

@@ -121,14 +121,14 @@ internal class Patient
     {
 
         string level1Info = gameLevel == GameLevel.Level1 ?
-            "Blood Pressure: " + bloodPressure.ToString() +
+            "Blood Pressure:           " + bloodPressure.ToString() +
             Helper.GetChangeAmount(
                 bloodPressure,
                 lastPatient == null ?
                 bloodPressure : lastPatient.bloodPressure,
                 lastPatient == null) +
              "\n" +
-            "Heart Rate: " + heartRate.ToString() +
+            "Heart Rate:               " + heartRate.ToString() +
             Helper.GetChangeAmount(
                 heartRate,
                 lastPatient == null ?
@@ -137,7 +137,7 @@ internal class Patient
             "\n" +
             "Heart Attack Probability: " + heartAttackProbability.ToString() +
                  "\n" +
-            "Brain Oxygen: " + brainOxygen.ToString() +
+            "Brain Oxygen:           " + brainOxygen.ToString() +
             Helper.GetChangeAmount(
                 brainOxygen,
                 lastPatient == null ?
@@ -164,7 +164,7 @@ internal class Patient
         return
             level1Info +
             level2Info +
-            "Brain Function: " + DescribeBrainFunction(brainFunction) +
+            "Brain Function:     " + DescribeBrainFunction(brainFunction) +
             Helper.GetChangeBrainFunction(
             brainFunction,
             lastPatient == null ?
